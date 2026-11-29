@@ -43,7 +43,7 @@ navbar-links:
   Resources:
   - Book: https://github.com/renling/ConsensusAlgorithms/
   - Course: course
-avatar: "/img/DTblog.png"
+avatar: "/img/DTblog-large-text.png"
 round-avatar: false
 navbar-col: "#F5F5F5"
 navbar-text-col: "#404040"
