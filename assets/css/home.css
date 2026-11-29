@@ -1,17 +1,19 @@
-.home-brand {
-  margin: 0 auto 1.5rem;
-  max-width: 20rem;
+.navbar-custom.top-nav-regular .avatar-container {
+  width: 16rem;
+  bottom: -7.5rem;
 }
 
-.home-brand img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 0.75rem;
+.navbar-custom.top-nav-regular:has(.avatar-container) ~ header > .intro-header {
+  margin-top: 11.5rem;
 }
 
-@media (max-width: 575px) {
-  .home-brand {
-    max-width: 16rem;
+@media (min-width: 1200px) {
+  .navbar-custom.top-nav-regular .avatar-container {
+    width: 20rem;
+    bottom: -5rem;
+  }
+
+  .navbar-custom.top-nav-regular:has(.avatar-container) ~ header > .intro-header {
+    margin-top: 11rem;
   }
 }
