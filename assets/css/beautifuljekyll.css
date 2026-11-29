@@ -374,6 +374,7 @@ img {
 }
 .navbar-custom .avatar-container .avatar-img {
   width: 100%;
+  border-radius: 0.75rem;
   {% unless site.round-avatar == false %}
     border-radius: 50%;
   {% endunless %}

@@ -7,7 +7,7 @@
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 0;
+  border-radius: 0.75rem;
 }
 
 @media (max-width: 575px) {
