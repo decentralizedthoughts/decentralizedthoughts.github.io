@@ -1,6 +1,6 @@
 .home-brand {
-  margin: 0 auto 2rem;
-  max-width: 32rem;
+  margin: 0 auto 1.5rem;
+  max-width: 20rem;
 }
 
 .home-brand img {
@@ -8,4 +8,10 @@
   width: 100%;
   height: auto;
   border-radius: 0;
+}
+
+@media (max-width: 575px) {
+  .home-brand {
+    max-width: 16rem;
+  }
 }
