@@ -1,0 +1,11 @@
+.home-brand {
+  margin: 0 auto 2rem;
+  max-width: 32rem;
+}
+
+.home-brand img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0;
+}
