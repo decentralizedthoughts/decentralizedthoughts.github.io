@@ -6,6 +6,8 @@ tags:
 author: Ittai Abraham
 continue_reading:
   - /2023-01-12-what-are-blockchains-useful-for-really/
+chapters:
+  - /2026-11-27-chapter-bitcoin/
 ---
 
 ## TL;DR: A blockchain is a trusted coordination mechanism.

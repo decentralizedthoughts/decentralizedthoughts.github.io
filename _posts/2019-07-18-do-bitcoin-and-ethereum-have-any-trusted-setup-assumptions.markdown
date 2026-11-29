@@ -9,6 +9,8 @@ background:
   - /2019-07-19-setup-assumptions/
 continue_reading:
   - /2019-09-13-dont-trust-checkpoint/
+chapters:
+  - /2026-11-27-chapter-bitcoin/
 ---
 
 <!--

@@ -9,6 +9,8 @@ background:
   - /2019-10-15-consensus-for-state-machine-replication/
 continue_reading:
   - /2023-09-30-scaling/
+chapters:
+  - /2026-11-27-chapter-bitcoin/
 ---
 
 If anyone asks you: *how can I **scale**  my State Machine Replication (Blockchain) system?*

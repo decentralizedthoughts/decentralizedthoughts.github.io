@@ -5,6 +5,10 @@ tags:
 - blockchain
 - incentives
 author: Kartik Nayak, Sarisht Wadhwa, Jannis Stoeter, Fan Zhang
+chapters:
+  - /2026-11-27-chapter-bitcoin/
+background:
+  - /2020-08-28-what-is-a-cryptographic-hash-function/
 ---
 
 Hashed Time-locked Contracts (HTLC) find many useful applications in the L2 Layer such as the [lightning network](https://lightning.network/lightning-network-paper.pdf) and [atomic swaps](https://arxiv.org/abs/1801.09515#:~:text=An%20atomic%20cross%2Dchain%20swap,example%2C%20trading%20bitcoin%20for%20ether). In this post, we will focus on discussing protocols for implementing HTLC when taking into consideration incentives for parties in the system. We will discuss a line of work --- [WHF'19](https://eprint.iacr.org/2019/748.pdf), [MAD-HTLC](https://arxiv.org/pdf/2006.12031.pdf), [He-HTLC](https://eprint.iacr.org/2022/546.pdf) --- towards developing an HTLC protocol secure in the presence of rational parties.

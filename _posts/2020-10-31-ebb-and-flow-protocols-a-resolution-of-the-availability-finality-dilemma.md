@@ -8,6 +8,10 @@ background:
   - /2019-06-01-2019-5-31-models/
   - /2019-11-29-Analysis-Nakamoto/
   - /2019-06-23-what-is-the-difference-between/
+chapters:
+  - /2026-11-27-chapter-bitcoin/
+continue_reading:
+  - /2022-03-03-blockchain-resource-pools-and-a-cap-esque-impossibility-result/
 ---
 
 <p align="center">

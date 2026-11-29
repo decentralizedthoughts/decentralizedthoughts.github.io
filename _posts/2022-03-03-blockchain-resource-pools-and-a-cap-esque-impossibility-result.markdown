@@ -8,6 +8,10 @@ tags:
 author: Andrew Lewis-Pye, Tim Roughgarden
 chapters:
   - /2026-06-28-chapter-lower-bounds/
+  - /2026-11-27-chapter-bitcoin/
+background:
+  - /2021-10-15-Nakamoto-Consensus/
+  - /2020-11-01-ebb-and-flow-protocols-a-resolution-of-the-availability-finality-dilemma/
 ---
 
 The consensus layers of different blockchain protocols can look very

@@ -10,6 +10,8 @@ background:
 continue_reading:
   - /2026-04-23-latency-of-censorship-resistance/
   - /2026-04-27-beyond-CR/
+chapters:
+  - /2026-11-27-chapter-bitcoin/
 ---
 
 **Chain Quality (CQ)** is a core blockchain property. Roughly speaking, it says:

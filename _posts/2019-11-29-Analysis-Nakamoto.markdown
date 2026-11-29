@@ -10,6 +10,8 @@ background:
 continue_reading:
   - /2023-10-30-Analysis-Nakamoto/
   - /2020-02-26-selfish-mining/
+chapters:
+  - /2026-11-27-chapter-bitcoin/
 ---
 
 Bitcoin's underlying consensus protocol, now known as *Nakamoto consensus*, is an extremely simple and elegant solution to the Byzantine consensus problem. One may expect this simple protocol to come with a simple security proof. But that turns out not to be the case. The Bitcoin white paper did not provide a proof. Several academic papers (e.g. [Garay, Kiayias, Leonardos](https://eprint.iacr.org/2014/765), and [Pass, Seeman, shelat](https://eprint.iacr.org/2016/454) and [Kiffer, Rajaraman, shelat](https://dl.acm.org/citation.cfm?id=3243814)) later presented rigorous proofs. These proofs are fairly complicated even for experts and quite hard for practitioners, beginners, and students to follow.

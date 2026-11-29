@@ -78,4 +78,6 @@ Another novelty of Bitcoin is its UTXO model.
 Instead of account balances, the ledger's state is the set of *unspent transaction outputs* (UTXOs): funds that past transactions created, each of which its owner can spend once.
 
 [Set Replication](https://decentralizedthoughts.github.io/2022-12-27-set-replication/) observes that transfers of UTXOs do not need a total order and shows how to replicate a UTXO set.
+[He-HTLC: Revisiting Incentives in HTLC](https://decentralizedthoughts.github.io/2022-08-12-hehtlc/) examines how miner incentives affect hashed time-locked contracts, a building block for the Lightning Network and atomic swaps.
+
 Every transaction is public, so Bitcoin offers little privacy; by contrast, the e-cash in [Simple Payment Systems with Unlinkability](https://decentralizedthoughts.github.io/2026-01-21-simple-payment/) hides who paid whom.
