@@ -1,14 +1,14 @@
 {
   "source": "ga4",
-  "fetched_at": "2026-11-30T19:10:57Z",
+  "fetched_at": "2026-12-01T08:30:46Z",
   "items": [
     {
       "path": "/2026-11-27-chapter-bitcoin/",
-      "views": 232
+      "views": 247
     },
     {
       "path": "/2026-06-28-chapter-lower-bounds/",
-      "views": 110
+      "views": 111
     },
     {
       "path": "/start-here/",
@@ -20,11 +20,11 @@
     },
     {
       "path": "/2026-05-25-chapter-simplex/",
-      "views": 73
+      "views": 70
     },
     {
       "path": "/2019-06-25-on-the-impossibility-of-byzantine-agreement-for-n-equals-3f-in-partial-synchrony/",
-      "views": 71
+      "views": 69
     }
   ]
 }
