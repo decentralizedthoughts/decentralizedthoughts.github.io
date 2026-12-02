@@ -15,7 +15,7 @@ continue_reading:
   - /2026-11-08-beyond-leaderless-consensus/
 ---
 
-**TL;DR:** We give a simple, unified proof that consensus with one mobile crash in synchrony, or one crash in asynchrony, inevitably admits infinite executions. The proof uses a single reduction to a *mobile delay adversary*, a weaker but expressive fault model and then shows that every consensus protocol resilient to it must fail to terminate. This approach streamlines the classic FLP83 and SW89 results and highlights the close connection between asynchrony and mobile faults.
+**TL;DR:** We prove one lower bound in a model where the network can delay one sender's outgoing messages per round. A one-round pivot argument gives a fair execution in which consensus fails to terminate. An asynchronous protocol can run on that delivery schedule directly. For a synchronous protocol, discard packets that arrive after their sending round. The protocol then sees a at most one sender omit packets in each round, as allowed by the mobile-crash model. These two reductions give the FLP83 and SW89 results.
 
 In a consensus protocol, each party begins with an input (with at least two possible values, such as 0 or 1) and must eventually output a decision value that satisfies the following properties:
 
