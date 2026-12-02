@@ -35,34 +35,34 @@ We prove both results via *reduction* to a common weaker adversary we call the *
 
 Fix a deterministic protocol for $n\geq 2$ parties. A *configuration* records all parties' states and the undelivered messages at a round boundary. In each round the parties first send, then receive. A reply to a message received in this round can first be sent in the next round. Self-messages are local. Fix an order for simultaneous deliveries at each recipient.
 
-***Definition 1***: For a configuration $C$ let $E(C)$ be the *failure-free extension* that starts with configuration $C$ and runs in lockstep synchrony with no failures. At the end of the first round, deliver all messages pending at $C$ and all messages sent in that round. Thereafter every message arrives in the round it is sent.
+***Definition 1***: For a configuration $C$ let $E(C)$ be the *failure-free extension* that starts with configuration $C$ and runs in lockstep synchrony with no failures. If $C$ is the start of round $k$, deliver everything in flight at the end of round $k$, including the messages just sent in that round. Thereafter every message arrives in the round it is sent.
 
 ***Definition 2***: For a configuration $C$, let $val(C)$ be the decision value in the execution $E(C)$.
 
 Note that $val(C)$ is well-defined if $E(C)$ reaches a decision - if it does not terminate then we have found a non-terminating execution.
 
-***Definition 3***: For a configuration $S$ and a party $p$, let $E(S-p)$ be the execution in which $p$ crashes at $S$, before its next send, and all other parties run in lockstep. All messages already pending at $S$, including those sent by $p$, are delivered at the first delivery step, just as in $E(S)$.
+***Definition 3***: For a configuration $S$ and a party $p$, let $E(S-p)$ be the execution in which $p$ crashes at $S$, before its first send of that round. All other parties run as in $E(S)$. The network delivers messages already in flight at $S$ on the same schedule as in $E(S)$, including messages sent by $p$.
 
 ***Definition 4***: Let $val(S-p)$ be the common decision of the parties other than $p$ in $E(S-p)$.
 
 If the other parties do not terminate in $E(S-p)$, this one-crash execution already proves the lower bound.
 
-**Silence from $S$ to $C$.** Let $S$ be the configuration where the pause starts and $C$ the current configuration on the same execution. We say that $p$ has been *silent from $S$ to $C$* if $C$ is reached from $S$ by zero or more rounds following these rules.
+**Delaying messages from $p$.** Let $S$ be the start of round $k$ and let $C$ be the start of round $t\geq k$ on the same execution. To reach $C$ from $S$, run rounds $k,\ldots,t-1$ in lockstep with the following delivery rule.
 
-* Deliver all messages already pending at $S$, including $p$'s, at the end of the first round after $S$.
-* In each round from $S$ up to $C$, withhold every new message $p$ sends to another party. Deliver all other new messages at the end of their sending round.
+* **Sent before round $k$.** Any message still in flight at $S$ arrives at the end of round $k$, whoever sent it.
+* **Sent in round $k$ or later.** Hold every message $p$ sends to another party through the end of round $t-1$. Everybody else's messages arrive in their sending round.
 
-Party $p$ continues to receive, compute, and send. Every other party has the same view through $C$ as at the corresponding boundary of $E(S-p)$. When $S=C$, zero rounds have elapsed and the silence condition holds automatically.
+For example, if $p$ sent $m$ in round $k-1$ and sends $m'$ in round $k$, a recipient still waiting for $m$ gets it at the end of round $k$, while $m'$ is held. Party $p$ keeps receiving, computing, and sending. Every other party has the same view through $C$ as in $E(S-p)$. When $S=C$, zero rounds have elapsed.
 
-**Definition of a $p$-pivot.** With $S$ as the start of the pause, $C$ is a $p$-pivot if $p$ has been silent from $S$ to $C$ and
+**Definition of a $p$-pivot.** Configuration $C$ is a $p$-pivot relative to $S$ if it is reached by delaying messages from $p$ as above and
 
 $$val(C) \neq val(S-p).$$
 
-The two values have explicit witnesses. Release everything at $C$ to get $val(C)$. Keep the same pause going and the other parties decide $val(S-p)$. A *fresh* pivot has $S=C$, so its condition is exactly $val(C)\neq val(C-p)$.
+The two values have explicit witnesses. Release everything at $C$ to get $val(C)$. Continue to hold every message $p$ sends from $S$ onward and the other parties decide $val(S-p)$. A *fresh* pivot has $S=C$, so its condition is exactly $val(C)\neq val(C-p)$.
 
 ## Mobile delay adversary
 
-We use a mobile delay adversary that pauses one sender $p$ at a time. During the pause it can keep $p$ silent for one more round, or end the pause in that round. To end the pause, it releases $p$'s accumulated messages to a prefix of the recipients and delivers the rest in the next round. A new pause can start in that next round. Messages already pending when a pause starts are always delivered at its first delivery step. If a pause lasts forever, termination is required of the other parties.
+The mobile delay adversary delays the outgoing messages of one sender $p$ at a time. Each round it can keep holding these messages or let $p$'s outgoing communication *heal*. In the healing round it releases the accumulated messages to a prefix of the recipients. The rest arrive in the next round, even if the adversary starts delaying another sender then. If delivery from $p$ never resumes, termination is required of the other parties.
 
 We use the usual round convention of one packet per sender and recipient, which can carry several messages. Order the recipients by $p$'s sends in the current round, adding recipients with no current packet at the end. Thus the packets from the current round that arrive on time form a prefix of its sends. Within each sender-recipient link, release messages in send order.
 
@@ -82,9 +82,9 @@ If this value is 1 then $C_{i-1}$ is an $i$-pivot configuration and similarly if
 
 ***Lemma 2.*** *Every $p$-pivot has a one-round extension to a pivot.*
 
-*Proof.* Let $C$ be a $p$-pivot whose pause started at $S$, and let $b=val(S-p)$. Consider two successors of $C$. In $D$, keep $p$ silent for one more round. In $A$, release everything. Since $A$ is the first round of $E(C)$, $val(A)=val(C)\neq b$.
+*Proof.* Let $C$ be a $p$-pivot relative to $S$, and let $b=val(S-p)$. Consider two successors of $C$. In $D$, hold $p$'s messages for one more round. In $A$, release everything. Since $A$ is the first round of $E(C)$, $val(A)=val(C)\neq b$.
 
-**Case 1. Keep $p$.** If $val(D)\neq b$, take $D$. Party $p$ has been silent from $S$ to $D$, so $D$ is a $p$-pivot with the same starting point $S$.
+**Case 1. Keep $p$.** If $val(D)\neq b$, take $D$. Messages from $p$ have now been held from $S$ through $D$, so $D$ is a $p$-pivot relative to the same $S$.
 
 **Case 2. Find a fresh pivot.** Otherwise $val(D)=b$, so $val(D)\neq val(A)$. List the other parties as $q_1,\ldots,q_{n-1}$ in this round's recipient order. Let $D_j$ be the successor in which we release everything $p$ has sent since $S$ to the first $j$ recipients and hold the rest for one more round. Messages pending at $S$ follow the same delivery rule in every successor. Thus $D_0=D$ and $D_{n-1}=A$ as configurations at the end of the round.
 
@@ -92,13 +92,13 @@ Some adjacent pair $D_{j-1},D_j$ has different failure-free values. Let $q=q_j$.
 
 $$val(D_{j-1}-q)=val(D_j-q).$$
 
-One of $D_{j-1},D_j$ has a failure-free value different from this common value. Take that successor as a fresh $q$-pivot. The old pause ends here, so all its remaining messages are delivered in the next round.
+One of $D_{j-1},D_j$ has a failure-free value different from this common value. Take that successor as a fresh $q$-pivot. Delivery from $p$ heals, so any remaining messages from $p$ arrive in the next round.
 
-Iterate Lemma 2 from the fresh pivot in Lemma 1. Every pause ends after finitely many rounds. Indeed, if we kept $p$ silent, some other party would eventually decide $b$ in $E(S-p)$. At that boundary releasing everything would also give $b$, so Case 1 could not continue. Thus every message in the infinite execution is eventually delivered. At every pivot, either bit can still be decided in a finite continuation. For the silent continuation, release the held messages after another party decides $b$. Uniform agreement therefore rules out any decision at the pivot.
+Iterate Lemma 2 from the fresh pivot in Lemma 1. Delivery from each pivot heals after finitely many rounds. Indeed, if we kept holding $p$'s outgoing messages, some other party would eventually decide $b$ in $E(S-p)$. At that boundary releasing everything would also give $b$, so Case 1 could not continue. Thus every message in the infinite execution is eventually delivered. At every pivot, either bit can still be decided in a finite continuation. For the continuation that holds $p$'s messages, release them after another party decides $b$. Uniform agreement therefore rules out any decision at the pivot.
 
 ### Pictorial view of Lemma 2
 
-In the figure the pause starts at $S=C_k$. After $\ell-1$ rounds of Case 1, keeping $p$ silent for one more round would change the failure-free value from 1 to 0. This is Case 2. The bottom row shows the two deliveries that differ only in whether $q$ hears from $p$.
+In the figure the network starts delaying messages from $p$ at $S=C_k$. After $\ell-1$ rounds of Case 1, holding them for one more round would change the failure-free value from 1 to 0. This is Case 2. The bottom row shows the two deliveries that differ only in whether $q$ hears from $p$.
 
 ![Sketch of Lemma 2](/uploads/zoominginmobile.JPG)
 
@@ -118,11 +118,11 @@ The following claims are almost immediate, we provide them for completeness:
 
 **Claim 1**: If there is a protocol that is resilient to one crash in asynchrony, then there is a protocol resilient to one mobile delay in lock step.
 
-*Proof of claim 1*: In every finite pause, the asynchronous network can reproduce the specified delays. If a pause of $p$ lasts forever, crash $p$ at its starting boundary $S$. All messages already sent at $S$ are delivered, and no other party ever sees a message $p$ sends after $S$. This reproduces the views of all other parties.
+*Proof of claim 1*: The asynchronous network can reproduce every finite message delay. If delivery from $p$ never resumes, crash $p$ at $S$, before its first send of that round. Messages sent before $S$ still arrive. The other parties see exactly the same messages as when the network holds everything $p$ sends from $S$ onward.
 
 **Claim 2**: If there is a protocol that is resilient to one mobile crash in synchrony, then there is a protocol resilient to one mobile delay in lock step.
 
-*Proof of claim 2*: A mobile crash adversary is strictly stronger: it erases all messages sent after the crash, whereas mobile delay merely postpones them. So a mobile crash protocol can be transformed into a mobile delay protocol, by instructing parties to ignore any message they receive late and running the original protocol (thus simulating crashes).
+*Proof of claim 2*: Tag each packet with its sending round and have recipients ignore late packets. During a round of Case 1, all of $p$'s sends to other parties are omitted. In the healing round, only a prefix of $p$'s current-round sends arrives on time. This is the pattern a synchronous mobile send fault produces when it occurs between two sends. In the asynchronous execution, $p$ takes every step and the network simply delays the remaining packets.
 
 The theorems at the top of this post follow from Claims 1 and 2 and the existence of infinite execution in the mobile delay lock-step model.
 
