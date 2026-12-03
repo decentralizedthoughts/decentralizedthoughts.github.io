@@ -15,135 +15,101 @@ continue_reading:
   - /2026-11-08-beyond-leaderless-consensus/
 ---
 
-**TL;DR:** We give a simple, unified proof that consensus with one mobile crash in synchrony, or one crash in asynchrony, inevitably admits infinite executions. The proof uses a single reduction to a *mobile delay adversary*, a weaker but expressive fault model and then shows that every consensus protocol resilient to it must fail to terminate. This approach streamlines the classic FLP83 and SW89 results and highlights the close connection between asynchrony and mobile faults.
+**TL;DR:** Fischer, Lynch, and Paterson showed that consensus can fail to terminate in asynchrony when one party may crash permanently. Santoro and Widmayer showed the same in synchrony with a mobile crash. In each round, at most one party can crash partway through its sends, and the party that crashes can change from round to round.
+
+Our proof uses a model in which all parties keep running. The network can delay the outgoing messages of one sender at a time. We prove a lower bound for this *mobile delay adversary* using a one round pivot argument. Two short reductions then give the two crash results.
 
 In a consensus protocol, each party begins with an input (with at least two possible values, such as 0 or 1) and must eventually output a decision value that satisfies the following properties:
 
-* **Uniform Agreement**: all decision values are the same.
+* **Agreement**: all decision values from eventually non-faulty parties are the same.
 * **Validity**: if all inputs are the same, then this is the output value.
 
 The third property is **Termination**. Two influential lower bounds, both recognized by [Dijkstra prizes](https://www.podc.org/dijkstra/) (awarded in [2001](https://www.podc.org/influential/2001-influential-paper/) and [2024](https://www.podc.org/2024-edsger-w-dijkstra-prize-in-distributed-computing/)), establish fundamental limits on termination:
 
-**Theorem [[FLP83](https://decentralizedthoughts.github.io/2019-12-15-asynchrony-uncommitted-lower-bound/)]**: any protocol solving consensus in an asynchronous model that is resilient to one crash failure must have an infinite execution.
+**Theorem [[FLP83](https://decentralizedthoughts.github.io/2019-12-15-asynchrony-uncommitted-lower-bound/)]**: any protocol solving consensus in an asynchronous model that is resilient to one crash failure must have an infinite execution in which consensus never terminates.
 
-**Theorem [[SW89](https://dl.acm.org/doi/10.5555/73228.73254)]**: any protocol solving consensus in a synchronous model that is resilient to one mobile crash failure must have an infinite execution.
+**Theorem [[SW89](https://dl.acm.org/doi/10.5555/73228.73254)]**: any protocol solving consensus in a synchronous model that is resilient to one mobile crash failure must have an infinite execution in which consensus never terminates.
 
-We prove both results via *reduction* to a common weaker adversary we call the ***mobile delay adversary*** in synchrony with a single failure and then prove that any consensus protocol resilient to it must have infinite executions. This gives a rather simple and unified proof, for both a **single mobile crash in synchrony** and a **single crash in asynchrony**.
+We prove both results using a common weaker adversary, the *mobile delay adversary*, which can delay one sender’s outgoing messages at a time. We first prove that any consensus protocol resilient to this adversary has a nonterminating execution. Two short reductions then give the results for a single mobile crash in synchrony and a single crash in asynchrony.
 
-
-## Definitions 
-
-A *configuration* is a set of all the states of all the parties and the set of currently undelivered messages.
-
-***Definition 1***: For a configuration $C$ let $E(C)$ be the *failure-free extension* that starts with configuration $C$ and runs in lockstep synchrony with no failures. In particular, all pending messages in $C$ arrive immediately, and all messages sent after that arrive after one lockstep delay.
-
-***Definition 2***: For a configuration $C$, let $val(C)$ be the decision value in the execution $E(C)$.
-
-Note that $val(C)$ is well-defined if $E(C)$ reaches a decision - if it does not terminate then we have found a non-terminating execution.
-
-***Definition 3***: For a configuration $C$ and a party $p$, let $E(C-p)$ be the execution that starts with configuration $C$, crashes $p$, and then runs in lockstep synchrony with no failures. In particular, all pending messages in $C$ arrive immediately, and all message sent after $p$ crashes arrive after one lockstep delay.
-
-***Definition 4***: For a configuration $C$, let $val(C-p)$ be the decision value in the execution $E(C-p)$.
-
-Similarly, $val(C-p)$ is well-defined if $E(C-p)$ reaches a decision - if it does not terminate then we have found a non-terminating execution.
-
-We are now ready for a key definition:
-
-***Definition of a $p$-pivot configuration:*** For a party $p$ we say that a configuration $C$ is a $p$-pivot if $val(C) \neq val (C-p)$.
-
-In words, a $p$-pivot configuration is a configuration where the decision value of its failure-free extension is *different* from the decision value of its extension where no party sees any message from $p$ after $C$ and all others are failure-free. Compared to the definition of bi-valency, this definition is more explicit and constructive in terms of the extensions that lead to opposing decision values.
 
 ## Mobile delay adversary
 
-The mobile delay adversary with one failure, in lockstep, at each round, can choose one party to *delay* some of its messages. Once a party is delayed, its remaining outgoing messages suffer one additional round of delay. The adversary may delay a party at any point in a round. For example, delaying all its outgoing messages, or just its last one.
+All parties run in lockstep. In each round, they first send messages and then receive them. For simplicity, assume each party sends one message to each other party in each round. Messages arrive in the round they are sent unless the adversary delays them. Each recipient receives messages from a given sender in send order.
 
-Note that the adversary can continue to delay the same party for any finite number of rounds and this is essentially equivalent to crashing the party.
+At the start of a round, the adversary may **heal** a party and **corrupt** a party. At most one party is corrupt at a time. A corrupt party $p$ keeps following the protocol, but the adversary delays the messages $p$ sends to other parties.
+
+In $p$’s last corrupt round, the adversary chooses a prefix of the recipients in $p$’s send order for that round. The prefix may be empty. At the end of the round, each recipient in the prefix receives every message $p$ sent to it during the corruption, including that round’s message.
+
+When the adversary heals $p$ at the start of the next round, all remaining messages from $p$ arrive by the end of that round. The adversary may corrupt another party in that same round.
+
+## Definitions
+
+A *configuration* records the states of all parties and the undelivered messages at the start of a round.
+
+- **$E(C)$.** Heal any corrupt party at $C$, then run in lockstep with no further corruptions. Let $val(C)$ be the decision value in $E(C)$.
+- **$E(C-p)$.** Heal any corrupt party at $C$, then corrupt $p$ and never heal it. Let $val(C-p)$ be the common decision of the parties other than $p$ in $E(C-p)$.
+
+If some party never decides in $E(C)$, or some party other than $p$ never decides in $E(C-p)$, we already have a nonterminating execution.
+
+**Pivot.** A configuration $C$ is a $p$-pivot relative to $S$ if $C$ occurs in $E(S-p)$ and
+
+$$val(C) \neq val(S-p).$$
+
+**Claim.** If $C$ is a pivot, then no party has decided in $C$, even under non-uniform agreement.
+
+*Proof.* Suppose a party has already decided $v$ in $C$. Since $C$ is a $p$-pivot relative to $S$, its two continuations give different decision values, $val(C)$ and $val(S-p)$. Choose one in which a party decides a value different from $v$. After that decision, heal any corrupt party and make no further corruptions. Both deciders are now eventually non-faulty, yet they decided differently. This contradicts agreement.
 
 ## Mobile delay adversary lower bound
-
-Not surprisingly, we start by showing that some initial configuration must be a $p$-pivot configuration.
 
 ***Lemma 1***: *Any consensus protocol that is resilient to at least 1 mobile delay failure has a $p$-pivot initial configuration.*
 
 *Proof*: For $0 \leq i \le n$ let $C_i$ be the initial configuration where parties 1 to $i$ have input 1 (empty set for $i=0$) and the rest have input 0.  By validity, $val(C_0)=0$ and $val(C_n)=1$. The (trivial) [one-dimensional Sperner's Lemma](https://en.wikipedia.org/wiki/Sperner%27s_lemma#One-dimensional_case) then implies that there exists $1 \le i \le n$ and two adjacent configurations such that $val(C_{i-1}) =0$ and $val(C_{i})=1$.
 
-Note that the only difference between $E(C_{i-1})$ and $E(C_i)$ is the initial value of party $i$. Consider executions where party $i$ crashes (is delayed forever) at the beginning of the execution. Since there is no way to know the state of party $i$, we have
+The initial configurations $C_{i-1}$ and $C_i$ differ only in party $i$'s input. If $i$ crashes before sending, every other party has the same view in both executions. Hence
 
 $$val(C_{i-1}-i)=val(C_i-i)$$
 
 If this value is 1 then $C_{i-1}$ is an $i$-pivot configuration and similarly if this value is 0 then $C_i$ is an $i$-pivot configuration. This completes the proof.
 
-We now show that we can always extend a $p$-pivot configuration $C$ by $\ell \geq 1$ rounds to a $p'$-pivot configuration $C'$, thus creating an infinite execution. In each *round* of this infinite execution, all parties progress in lockstep except for at most one party which we may delay its outgoing messages for a finite time.
+***Lemma 2.*** *Let $C$ be a $p$-pivot relative to $S$ at the start of round $t$. The mobile delay adversary can extend $C$ by one round to a configuration $C'$ such that either*
 
-***Lemma 2***: *If $C$ is a $p$-pivot configuration at the beginning of round $k$, then there is an extension of $C$ to $C'$ by $\ell \geq 1$ rounds in the mobile delay model where $C'$ is a $p'$-pivot configuration.*
+1. *$C'$ is a $p$-pivot relative to the same $S$, or*
+2. *$C'$ is a $q$-pivot relative to $C'$ for some $q\ne p$.*
 
-*Proof*: Given a $p$-pivot configuration $C$ at the beginning of round $k$:
+*Proof.* Let $b=val(S-p)$. Consider two configurations at the start of round $t+1$. To obtain $A$, deliver all pending messages at the end of round $t$, including those sent in round $t$. To obtain $D$, delay for one more round all messages $p$ has sent to other parties since $S$, and deliver all other pending messages. The first round of $E(C)$ ends at $A$, so $val(A)=val(C)\neq b$.
 
-For any $\ell$, let $C_{k+\ell}$ be the configuration that extends $C$ for $\ell$ rounds of lock step with no failures except for party $p$. For party $p$, any outgoing message at $C$ is immediately delivered, but all other outgoing messages that $p$ sends afterwards are delayed and arrive only at the end of round $k+\ell$.
+**Case 1. Keep $p$.** If $val(D)\neq b$, take $D$. We have delayed $p$'s messages for one more round, so $D$ is a $p$-pivot relative to the same $S$.
 
-Observe that the view of any party $\neq p$ after $C$ but before $C_{k+\ell}$ is as if party $p$ crashed after $C$.
+**Case 2. Switch to a new pivot.** Otherwise $val(D)=b$, so $val(D)\neq val(A)$. List the other parties as $q_1,\ldots,q_{n-1}$ in the recipient order for round $t$. To obtain $D_j$, start with the deliveries in $D$ and also deliver all messages $p$ has sent since $S$ to recipients $q_1,\ldots,q_j$. Then $D_0=D$ and $D_{n-1}=A$.
 
-Since $C$ is a $p$-pivot configuration, there must be some finite delay $L$ such that all parties decide $val(C-p) \neq val(C)$ in $C_{k+L}$. On the other hand, $val(C_{k+0})=val(C)$.
+For some $j$, $val(D_{j-1})\neq val(D_j)$. Let $q=q_j$. Only $q$ receives different messages in round $t$. It sends the same messages in both executions because it sends before it receives. The only messages pending in one configuration and already delivered in the other are addressed to $q$. If $q$ crashes before its first send in round $t+1$, every other party has the same view in both executions. Hence
 
-The (trivial) [one-dimensional Sperner's Lemma](https://en.wikipedia.org/wiki/Sperner%27s_lemma#One-dimensional_case) implies that there exists $1 \le \ell \le L$ and two adjacent configurations such that $val(C_{k+\ell -1}) \neq val(C_{k+\ell})$.
+$$val(D_{j-1}-q)=val(D_j-q).$$
 
-Denote $D=C_{k+\ell}$, and so $val(D) = val(C-p) \neq val(C) = val(C_{k+\ell-1})$.
+Choose $C'\in\{D_{j-1},D_j\}$ such that $val(C')\neq val(C'-q)$. In $C'$, any messages $p$ sent from $S$ through round $t$ to recipients outside the chosen prefix are still pending. For round $t+1$, take $q$ as the pivot and set $S=C'$. Note that all pending messages from $p$ arrive at the end of that round.
 
-Consider the $n+1$ configurations $D_0,D_1,\dots,D_n$ where $D_j$ is the configuration that extends $C_{k+\ell-1}$ by one round, in which the adversary causes $p$'s outgoing messages to arrive to the parties $\{i \mid 0<i\le j\}$, and delays all other $p$'s outgoing messages by one round. 
+Iterate Lemma 2 from the initial pivot given by Lemma 1. Every round starts at a pivot, so by the claim no party ever decides.
 
-By definition, $D_0$ is equal to $D$. Hence $val(D_0)=val(D) \neq val(C)$.
-
-Also by definition, $D_n$ is equal to $C_{k+\ell-1}$. Hence $val(D_n)=val(C_{k+\ell-1})=val(C)$.
-
-The (trivial) [one-dimensional Sperner's Lemma](https://en.wikipedia.org/wiki/Sperner%27s_lemma#One-dimensional_case) implies that there exists $1 \le q \le n$ and two adjacent configurations such that $val(D_{q-1}) \neq val(D_{q})$.
-
-The only difference between $D_{q-1}$ and $D_q$ is the state of party $q$ that either receives the messages from $p$ to $q$ or does not receive it in round $k+\ell$. In both worlds, consider the extension where $q$'s outgoing messages are delayed forever from round $k+\ell+1$. 
-
-As in Lemma 1, the executions  $E(D_{q-1} - q)$ and $E(D_{q} -q)$ are indistinguishable for all non-$q$ parties. Because in both worlds no party hears from party $q$ in round $k+\ell+1$ or later so it does not matter what message party $q$ received in round $k+\ell$.
-
-So
-
-$$
-val(D_{q-1} - q)=val(D_q - q)
-$$ 
-
-Without loss of generality, if this value is 1, then $D_{q-1}$ is a $q$-pivot configuration at the beginning of round $k+\ell+1$. Otherwise, if this value is 0 then $D_q$ is a $q$-pivot configuration at the beginning of round $k+\ell+1$. This completes the proof.
-
-### Pictorial view of Lemma 2
-
-At a high level, Lemma 2 begins with a pivot $p$, where the value flips between $C$ and $C-p$. It then zooms in to the critical round $\ell$, where the value flips between $C_{k+\ell-1}$ and $C_{k+\ell}$. Finally, it zooms in to the critical party $q$, where the value flips between $D_q$ and $D_{q-1}$. 
-
-![Sketch of Lemma 2](/uploads/zoominginmobile.JPG)
-
-
-
-## Extending the proof to non-uniform agreement
-
-Consider the execution which proceeds through an infinite series of pivot configurations. Assume by way of contradiction that some round $k$ in this execution is the first round in which at least two different parties decide on a value before the beginning of round $k$.
-
-Let $C$ be the $p$-pivot configuration in the beginning of round $k$. At least one of the two deciding parties is not the pivot $p$ of the round $k$. If party $q\neq p$ decided $val(C)$ before the beginning of round $k$, crash $p$ in round $k$ to reach a contradiction. Otherwise, party $q$ decides $val(C-p)$, in which case we continue the execution without faults to reach the contradiction.
-
-Note that this argument above holds for non-uniform agreement:
-
-* **Agreement**: all decision values from eventually non-faulty parties are the same.
+If Case 1 kept the same pivot $p$ forever, the execution from $S$ would follow $E(S-p)$. Some party $q\ne p$ would decide in a finite round $r$. Then $q$ would already have decided at the start of round $r+1$, contradicting the claim since that configuration is a pivot. Thus every corruption lasts finitely many rounds, and every message is eventually delivered.
 
 ## Reductions from mobile delay to asynchrony and mobile crash
 
-The following claims are almost immediate, we provide them for completeness:
-
 **Claim 1**: If there is a protocol that is resilient to one crash in asynchrony, then there is a protocol resilient to one mobile delay in lock step.
 
-*Proof of claim 1*: Assume there is an asynchronous protocol that is resilient to $1$ crash and let there be some adversary to the mobile delay protocol. If messages from party $q$ are delayed for any finite amount in the mobile delay setting, we can simulate this via an asynchronous environment that delays these messages by that amount. If a party is indefinitely delayed at some point in the execution, then the asynchronous adversary can simulate this by crashing this party at that point in the execution. Since this is a possible execution in the asynchronous environment, the protocol is resilient to this (arbitrary) mobile delay adversary.
+*Proof of claim 1*: The asynchronous network can reproduce every finite message delay. If delivery from $p$ never resumes, crash $p$ at $S$, before its first send of that round. Messages sent before $S$ still arrive. The other parties see exactly the same messages as when the network delays every message $p$ sends from $S$ onward.
 
 **Claim 2**: If there is a protocol that is resilient to one mobile crash in synchrony, then there is a protocol resilient to one mobile delay in lock step.
 
-*Proof of claim 2*: A mobile crash adversary is strictly stronger: it erases all messages sent after the crash, whereas mobile delay merely postpones them. So a mobile crash protocol can be transformed into a mobile delay protocol, by instructing parties to ignore any message they receive late and running the original protocol (thus simulating crashes).
+*Proof of claim 2*: Tag each message with its sending round. Each recipient ignores messages that arrive after their sending round. In each round, all messages from senders other than $p$ arrive on time. The messages from $p$ that arrive on time form a prefix of its sends, possibly empty. If all arrive on time, the round is failure-free. Otherwise, the protocol sees exactly what it would see if $p$ crashed just before its first omitted send.
 
 The theorems at the top of this post follow from Claims 1 and 2 and the existence of infinite execution in the mobile delay lock-step model.
 
 ## Related work and acknowledgments
 
 Our proof initially followed the [Layered Analysis of Consensus, 2002](http://courses.csail.mit.edu/6.897/fall04/papers/Moses/layering.pdf) by [Moses and Rajsbaum](https://epubs.siam.org/doi/10.1137/S0097539799364006), with simplifications for maintaining just two configurations. Following feedback from [Gafni and Losa](https://dl.acm.org/doi/abs/10.1007/978-3-031-44274-2_6), we adopt the insights of [Time is not a Healer, but it Sure Makes Hindsight 20:20, 2023](https://arxiv.org/abs/2305.02295) which is based on the work of [Volzer, 2004](https://citeseerx.ist.psu.edu/document?repid=rep1&type=pdf&doi=043ac773bfcc3adb84dcdad6e726f2096a742f5b) and maintains just one configuration. 
+
+Ling Ren gives a round by round proof using bivalency in [Section 4.2 of his book](https://github.com/renling/ConsensusAlgorithms/blob/main/ConsensusAlgorithms.pdf).
 
 Gafni and Losa prove an even stronger result, showing that synchronous single mobile crash and asynchronous single crash are equivalent in the sense that they can simulate each other (and showing two additional equivalent models).
 
@@ -153,7 +119,9 @@ Gafni and Losa prove an even stronger result, showing that synchronous single mo
 * The mobile delay adversary is used as a base for reductions to both the mobile crash and the asynchronous case. This highlights how little asynchrony is needed and the deep connection between asynchrony and mobile faults. 
 * Compared to the FLP proof via [bi-valency](https://decentralizedthoughts.github.io/2019-12-15-asynchrony-uncommitted-lower-bound/), this proof is more constructive in showing a fair execution. The FLP notion of [bi-valency](https://citeseerx.ist.psu.edu/document?repid=rep1&type=pdf&doi=043ac773bfcc3adb84dcdad6e726f2096a742f5b) may not be the most natural definition for proving these results.
 * Compared to the *Almost Same but Failure Free different* notion of our post on [early stopping](https://decentralizedthoughts.github.io/2024-01-28-early-stopping-lower-bounds/), here we maintain just one configuration instead of two. However, the proofs are very similar. It currently seems that early stopping needs to maintain two configurations because it needs to reason about a configuration that is one round in the future.
-* The constructive round by round nature of this proof approach shows that all the adversary needs to do is guess the pivot and its action (which can be done with probability $1/2n$ each round). This immediately implies that any protocol—even a randomized one, or one that uses cryptographic techniques—that runs for at most $c$ rounds must have an error probability of at least $(2n)^{-c} (1/2)$.
+* The constructive round by round nature of this proof approach shows that all the adversary needs to do is guess the pivot and its action (which can be done with probability $1/2n$ each round). This implies that any protocol—even a randomized one, or one that uses cryptographic techniques—that runs for at most $c$ rounds must have an error probability of at least $(2n)^{-c} (1/2)$.
+
+* *Multiple messages per recipient.* Lemma 2 still holds. In Case 2, list $p$'s messages to other parties from $S$ through round $t$ in send order. In $D_j$, deliver the first $j$ at the end of round $t$ and the rest at the end of round $t+1$. For some $j$, $val(D_{j-1})\neq val(D_j)$. Only the recipient of the $j$th message sees a difference, so take that party as $q$.
 
 * This post is part of our collection of lower bounds. See the [Lower Bounds chapter](https://decentralizedthoughts.github.io/2026-06-28-chapter-lower-bounds/) for more results and proof techniques.
 
