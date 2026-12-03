@@ -1,30 +1,30 @@
 {
   "source": "ga4",
-  "fetched_at": "2026-12-02T15:05:16Z",
+  "fetched_at": "2026-12-03T07:17:11Z",
   "items": [
     {
       "path": "/2026-11-27-chapter-bitcoin/",
-      "views": 248
+      "views": 252
     },
     {
       "path": "/2026-06-28-chapter-lower-bounds/",
-      "views": 111
+      "views": 109
     },
     {
       "path": "/2020-12-22-what-is-a-merkle-tree/",
-      "views": 80
+      "views": 78
     },
     {
       "path": "/start-here/",
-      "views": 76
+      "views": 70
     },
     {
       "path": "/2019-06-25-on-the-impossibility-of-byzantine-agreement-for-n-equals-3f-in-partial-synchrony/",
-      "views": 66
+      "views": 62
     },
     {
       "path": "/2026-05-25-chapter-simplex/",
-      "views": 62
+      "views": 61
     }
   ]
 }
