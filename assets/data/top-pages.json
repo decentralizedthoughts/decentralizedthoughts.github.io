@@ -1,30 +1,30 @@
 {
   "source": "ga4",
-  "fetched_at": "2026-12-06T00:00:14Z",
+  "fetched_at": "2026-12-06T15:38:50Z",
   "items": [
     {
       "path": "/2026-11-27-chapter-bitcoin/",
-      "views": 275
+      "views": 278
     },
     {
       "path": "/2026-06-28-chapter-lower-bounds/",
-      "views": 107
-    },
-    {
-      "path": "/2020-12-22-what-is-a-merkle-tree/",
-      "views": 75
-    },
-    {
-      "path": "/2026-05-25-chapter-simplex/",
-      "views": 70
+      "views": 106
     },
     {
       "path": "/start-here/",
-      "views": 67
+      "views": 73
     },
     {
-      "path": "/2019-06-01-2019-5-31-models/",
-      "views": 54
+      "path": "/2020-12-22-what-is-a-merkle-tree/",
+      "views": 71
+    },
+    {
+      "path": "/2026-05-25-chapter-simplex/",
+      "views": 66
+    },
+    {
+      "path": "/2020-02-26-selfish-mining/",
+      "views": 56
     }
   ]
 }
