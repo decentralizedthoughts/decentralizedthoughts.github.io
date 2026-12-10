@@ -1,30 +1,30 @@
 {
   "source": "ga4",
-  "fetched_at": "2026-12-09T20:56:42Z",
+  "fetched_at": "2026-12-10T07:36:08Z",
   "items": [
     {
       "path": "/2026-11-27-chapter-bitcoin/",
-      "views": 282
+      "views": 283
     },
     {
       "path": "/2026-06-28-chapter-lower-bounds/",
-      "views": 109
+      "views": 108
+    },
+    {
+      "path": "/2020-12-22-what-is-a-merkle-tree/",
+      "views": 71
     },
     {
       "path": "/2026-05-25-chapter-simplex/",
       "views": 69
     },
     {
-      "path": "/2020-12-22-what-is-a-merkle-tree/",
-      "views": 66
-    },
-    {
       "path": "/2020-02-26-selfish-mining/",
-      "views": 57
+      "views": 60
     },
     {
-      "path": "/2020-12-12-raft-liveness-full-omission/",
-      "views": 52
+      "path": "/2026-12-07-post-quantum-bitcoin-without-a-soft-fork/",
+      "views": 55
     }
   ]
 }
