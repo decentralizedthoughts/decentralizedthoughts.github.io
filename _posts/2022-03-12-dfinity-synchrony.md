@@ -82,8 +82,8 @@ Suppose that $2$ is the first replica to transition from iteration-$(k-1),$ then
 - 2 sends $C(B_{k-1})$ to all and transitions to iteration $k.$
 - 2 proposes a new block $B_k$ and waits for $2\Delta$ time.
 - 1 receives $C(B_{k-1})$ within $\Delta$ time of 2's transition and also transitions to iteration $k.$
-- 1 proposes a new block $B'_k$ and waits for $2\Delta$ time.
-- 2 receives $B'_k$ within $\Delta$ time after 1 sent it and votes only for that block, since $1$ has the lowest rank.
+- 1 proposes a new block $B^{\prime}_k$ and waits for $2\Delta$ time.
+- 2 receives $B^{\prime}_k$ within $\Delta$ time after 1 sent it and votes only for that block, since $1$ has the lowest rank.
 
 <figure>
 <p align="center">
@@ -92,7 +92,7 @@ Suppose that $2$ is the first replica to transition from iteration-$(k-1),$ then
 <figcaption align = "center"><b>Figure 2: View of iteration-$k$ when the leader is honest. Proposals by 2 have been omitted for clarity.</b></figcaption>
 </figure>
 
-Since 2 only votes for 1's block and 1 also only votes for its block, $B'_k$ is the only block that receives $t+1 = 2$ votes in iteration $k.$ It will thus be the uniquely certified block.
+Since 2 only votes for 1's block and 1 also only votes for its block, $B^{\prime}_k$ is the only block that receives $t+1 = 2$ votes in iteration $k.$ It will thus be the uniquely certified block.
 
 A good question to ask here would be whether a Byzantine replica could also get a block certified in iteration-$k.$ The answer is: no, since it cannot fake its rank and since we showed that even the first honest party to transition receives an honest leader's block before starting to vote.
 
@@ -116,12 +116,12 @@ $\hat{1}, 2, 3$
 
 Suppose we have the following order of events:
 
-- 1 proposes a block $B_k$ to 2 and a different block $B'_k$ to 3.
-- After the $2\Delta$ time wait, 2 will vote for $B_k$ and 3 will vote for $B'_k.$ Both will send their votes to 1. 
-- 1 votes for both $B_k$ and $B'_k.$
-- Now, both $B'_k$ and $B_k$ have received $n-t$ votes, such that we have certificates for both.
-- 1 will send $C(B_k)$ to 2 and $C(B'_k)$ to 3.
-- Upon receiving $C(B_k)$ and $C(B'_k),$ 2 and 3 will transition to iteration-$(k+1).$
+- 1 proposes a block $B_k$ to 2 and a different block $B^{\prime}_k$ to 3.
+- After the $2\Delta$ time wait, 2 will vote for $B_k$ and 3 will vote for $B^{\prime}_k.$ Both will send their votes to 1.
+- 1 votes for both $B_k$ and $B^{\prime}_k.$
+- Now, both $B^{\prime}_k$ and $B_k$ have received $n-t$ votes, such that we have certificates for both.
+- 1 will send $C(B_k)$ to 2 and $C(B^{\prime}_k)$ to 3.
+- Upon receiving $C(B_k)$ and $C(B^{\prime}_k),$ 2 and 3 will transition to iteration-$(k+1).$
 
 <figure>
 <p align="center">
@@ -136,7 +136,7 @@ A slightly different scenario where this can happen is when a Byzantine leader i
 
 *Scenario 3: A Byzantine leader delays progress.*
 
-Suppose we are in the very unlucky situation and all $t-$lowest ranked replicas are Byzantine. In this case, a feasible strategy for the attacker could be to have the $t$-lowest-ranked replica propose a block $B_k$ to a single honest party, which will vote for the block and broadcast it. Yet, before the vote reaches the last honest replica, the $(t-1)$-lowest-ranked replica proposes a new block $B'_k$ to that honest replica. Consequently, when $n= 2t+1$, $B_k$ will only receive $2t+1 - t - 1 = t$ votes and will not be certified. Observe, however, that even in this unlikely case, the adversary can delay progress by at most $O(t\Delta)$ time. Eventually, the lowest-ranked replica will need to propose a block, and that block will be certified.
+Suppose we are in the very unlucky situation and all $t-$lowest ranked replicas are Byzantine. In this case, a feasible strategy for the attacker could be to have the $t$-lowest-ranked replica propose a block $B_k$ to a single honest party, which will vote for the block and broadcast it. Yet, before the vote reaches the last honest replica, the $(t-1)$-lowest-ranked replica proposes a new block $B^{\prime}_k$ to that honest replica. Consequently, when $n= 2t+1$, $B_k$ will only receive $2t+1 - t - 1 = t$ votes and will not be certified. Observe, however, that even in this unlikely case, the adversary can delay progress by at most $O(t\Delta)$ time. Eventually, the lowest-ranked replica will need to propose a block, and that block will be certified.
 
 **Liveness.** We can see how Invariants I and II together ensure liveness. Invariant I ensures that the protocol can commit to a chain of blocks with an honest leader. Invariant II ensures that we will move on from a Byzantine leader until we get an honest one.
 
@@ -149,7 +149,7 @@ We will thus use the commit rule as our third and last protocol invariant:
 ## Complexity Metrics
 **Latency.** Finally, let's look at the expected latency of committing a block:
 
-In this context, we can observe a very neat feature of the protocol: all operations except for the initial wait of $2\Delta$ can occur at the actual network speed. As far as we know, this is the first work that explores progress at actual network speed under the synchrony assumption. When the actual network delay is $<< \Delta,$ we expect each iteration to last $2\Delta$ time. Since every iteration has a new random leader, we can expect to have an honest leader within two iterations, after which it takes exactly two iterations to commit the block. Thus, the expected latency in this case is $2 \times 2\Delta + 2 \times 2\Delta = 8\Delta$.
+In this context, we can observe a very neat feature of the protocol: all operations except for the initial wait of $2\Delta$ can occur at the actual network speed. As far as we know, this is the first work that explores progress at actual network speed under the synchrony assumption. When the actual network delay is $\ll \Delta,$ we expect each iteration to last $2\Delta$ time. Since every iteration has a new random leader, we can expect to have an honest leader within two iterations, after which it takes exactly two iterations to commit the block. Thus, the expected latency in this case is $2 \times 2\Delta + 2 \times 2\Delta = 8\Delta$.
 
 When the network delay is close to $\Delta$, each iteration first incurs the initial $2\Delta$ wait time. In the case in which the adversary controls the replicas with $t-$lowest ranks, which happens with probability $2^{t+1},$ all other operations take at most $(t+1)\Delta$ time. Thus, in expectation, we would need to wait for another $2\Delta$ per iteration. This results in an expected latency to commit of: $2 \times 4\Delta + 4\Delta + 2\Delta = 14 \Delta.$ Note that we can commit immediately after the initial $2\Delta$ wait in iteration-$k+2,$ when iteration-$k$ had an honest leader.
 

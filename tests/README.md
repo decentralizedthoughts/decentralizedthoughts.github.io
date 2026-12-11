@@ -7,6 +7,17 @@ refresh is required**, including when changing chapter or reading-link metadata.
 CI still builds the entire site and checks internal links, assets, and navigation
 metadata. A broken link or invalid metadata can still fail those checks.
 
+Before pushing a post with equations, run the inline math check on each edited
+post:
+
+```sh
+bundle exec ruby tools/check_post_math.rb _posts/YYYY-MM-DD-your-post.md
+```
+
+Preview the rendered post and spot-check inline and display equations in the
+browser. CI runs the inline check on changed posts to catch TeX that Markdown
+alters during conversion.
+
 ## Layout regression tests
 
 HTML snapshots cover three fixed fixture pages, rendered with the real

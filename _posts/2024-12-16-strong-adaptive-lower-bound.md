@@ -67,7 +67,7 @@ Define three events on these random tapes and the choice of $p$:
 * $C$: every party in $U$ outputs 0 in World 1.
 * $D$: the hypothetical no-message execution of $p$, using the same random tape and initial setup, does not output 0.
 
-Recall that we set $k=\lceil f/2\rceil$ and $m=\lfloor f/2\rfloor$: $k=|V|$ is the number of initially faulty parties, and $m$ is the number of incoming messages each of them ignores. Markov's inequality gives
+Recall that we set $k=\lceil f/2\rceil$ and $m=\lfloor f/2\rfloor$: $k=\lvert V\rvert$ is the number of initially faulty parties, and $m$ is the number of incoming messages each of them ignores. Markov's inequality gives
 
 $$
 \Pr[\neg S]=\Pr[M_p\geq m+1]
@@ -79,7 +79,7 @@ The honest sender has input 0 in World 1, so correctness gives $\Pr[C]\geq1-\eps
 
 ### World 2: omit at the sender
 
-This adversary chooses $p$ uniformly from $V$, leaves $p$ honest, and corrupts $V\setminus\{p\}$. Messages between members of $V$ are still omitted; every such message has a corrupt endpoint.
+This adversary chooses $p$ uniformly from $V$, leaves $p$ honest, and corrupts $V\setminus\lbrace p\rbrace$. Messages between members of $V$ are still omitted; every such message has a corrupt endpoint.
 
 For each of the first $m$ attempted messages from $U$ to $p$, the adversary corrupts its sender, if necessary, and removes that message before delivery. Let $W\subseteq U$ be the set of senders corrupted this way. These parties follow the protocol otherwise. In particular, attempts after the first $m$ are delivered normally, even if their senders are already corrupt.
 

@@ -6,6 +6,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: '3.1'
@@ -32,6 +34,16 @@ jobs:
           python3 tools/check_site.py
       - name: Check chapter and reading metadata
         run: ruby tools/check_post_links.rb
+      - name: Check inline math in changed posts
+        shell: bash
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [[ "$BASE_SHA" =~ ^0+$ ]]; then
+            BASE_SHA=$(git hash-object -t tree /dev/null)
+          fi
+          git diff --name-only --diff-filter=ACMR -z "$BASE_SHA" HEAD -- '_posts/*.md' '_posts/*.markdown' |
+            xargs -0 -r bundle exec ruby tools/check_post_math.rb
       - name: Check layout fixture snapshots
         run: bundle exec python3 tools/check_snapshots.py
       - name: Upload artifact

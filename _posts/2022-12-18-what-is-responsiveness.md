@@ -37,7 +37,7 @@ Can we obtain responsiveness for every execution of consensus in the synchronous
 
 *First condition*: when considering a broadcast protocol, the sender/leader in the broadcast needs to be non-faulty; otherwise, trivially, a faulty party would not send the message within the bounded delay $\Delta$ causing the latency to be $> \Delta$. 
 
-*Second condition*: The bane of responsiveness in the Byzantine model is the *split brain attack* where one party commits to $v$ and another party commits to $v' \neq v$.
+*Second condition*: The bane of responsiveness in the Byzantine model is the *split brain attack* where one party commits to $v$ and another party commits to $v^{\prime} \neq v$.
 
 To avoid this attack, a responsive commit strategy needs to hear from a majority of honest parties. So at least $>f+ (n-f)/2 = (n+f)/2$ parties, where $f$ denotes the number of Byzantine parties.
 
@@ -63,7 +63,7 @@ These protocols have the maximal resilience and in addition provide responsivene
 
 #### Responsiveness in the multi-shot case
 
-When designing protocols for multi-shot consensus, the conditions for responsiveness are a function of exactly how the protocol is designed. For a view-based protocol that performs one consensus per view and switches views, every say $10\Delta$ timeout, then to do $k$ decisions, even if all parties are non-faulty, would take $O(\Delta k)$ time even if the actual network delays are $<< \Delta$. The question naturally extends to whether we can achieve responsive [log replication](https://decentralizedthoughts.github.io/2022-11-19-from-single-shot-to-smr/).
+When designing protocols for multi-shot consensus, the conditions for responsiveness are a function of exactly how the protocol is designed. For a view-based protocol that performs one consensus per view and switches views, every say $10\Delta$ timeout, then to do $k$ decisions, even if all parties are non-faulty, would take $O(\Delta k)$ time even if the actual network delays are $\ll \Delta$. The question naturally extends to whether we can achieve responsive [log replication](https://decentralizedthoughts.github.io/2022-11-19-from-single-shot-to-smr/).
 
 **Responsiveness for log replication**: an execution is responsive if the actual network delays are at most $\delta$ then to drive $k$ decisions the total latency is $O(k \delta)$.
 
