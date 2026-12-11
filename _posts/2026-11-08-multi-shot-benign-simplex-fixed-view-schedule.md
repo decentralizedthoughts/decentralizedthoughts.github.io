@@ -22,7 +22,7 @@ In this post we give a state machine replication protocol for partial synchrony 
 
 ## Model
 
-There are $n>2f$ parties, at most $f$ with omission failures. Faulty parties follow the protocol but may omit sending or receiving messages. A message sent at time $t$ between non-faulty parties arrives before $\max\{GST,t\}+\delta$, where $\delta\leq\Delta$.
+There are $n>2f$ parties, at most $f$ with omission failures. Faulty parties follow the protocol but may omit sending or receiving messages. A message sent at time $t$ between non-faulty parties arrives before $\max\lbrace GST,t\rbrace+\delta$, where $\delta\leq\Delta$.
 
 Clocks are perfectly synchronized. View $v=1,2,\ldots$ starts at time
 

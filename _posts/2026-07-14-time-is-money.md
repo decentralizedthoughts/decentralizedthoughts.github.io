@@ -20,7 +20,7 @@ We start with a typical example of front-running. On a blockchain, people trade 
 <img src="/uploads/opportunity.png" alt="An arbitrage opportunity" width="488">
 </p>
 
-<p align="center" style="font-size: 0.75em"><em>An arbitrage opportunity worth $R = 20$. The user publishes $\mathrm{TX\_U}$ with bid $9$; the validator orders by bid, so her arbitrage trade captures the reward.</em></p>
+<p align="center" style="font-size: 0.75em"><em>An arbitrage opportunity worth $R = 20$. The user publishes $\text{TX_U}$ with bid $9$; the validator orders by bid, so her arbitrage trade captures the reward.</em></p>
 
 
 But before validators order it in the blockchain, the transaction is visible to everyone, including an attacker, who submits the same trade and pays the validator to place her own transaction ahead of the user's. The attacker's transaction executes first and earns $R$, while the user, who found the opportunity, earns nothing.
@@ -33,7 +33,7 @@ In practical systems like [Ethereum](https://ethereum.org/en/whitepaper/) and [S
 <img src="/uploads/front-running.png" alt="An attacker front-runs the user" width="488">
 </p>
 
-<p align="center" style="font-size: 0.75em"><em>Front-running. The attacker copies the trade as $\mathrm{TX\_A}$ with a higher bid of $10$. Ordering by bid places it ahead of $\mathrm{TX\_U}$, so the attacker seizes the reward and the user earns nothing.</em></p>
+<p align="center" style="font-size: 0.75em"><em>Front-running. The attacker copies the trade as $\text{TX_A}$ with a higher bid of $10$. Ordering by bid places it ahead of $\text{TX_U}$, so the attacker seizes the reward and the user earns nothing.</em></p>
 
 <!-- We return to this arbitrage once the mechanism is in place. -->
 
@@ -97,7 +97,7 @@ The result is never positive, so no bid earns the attacker anything: She stays o
 <img src="/uploads/precede.png" alt="Entry deterrence with PRECEDE" width="560">
 </p>
 
-<p align="center" style="font-size: 0.75em"><em>Entry deterrence. The user publishes a single $\mathrm{TX\_U}$ with bid $R/2 = 10$. Any attacker who competes earns revenue $\le 0$, so she abstains, and $\mathrm{TX\_U}$ captures the reward.</em></p>
+<p align="center" style="font-size: 0.75em"><em>Entry deterrence. The user publishes a single $\text{TX_U}$ with bid $R/2 = 10$. Any attacker who competes earns revenue $\le 0$, so she abstains, and $\text{TX_U}$ captures the reward.</em></p>
 
 
 ## Generalization and Results
@@ -119,7 +119,7 @@ But this condition already holds due to the anti-spam bound above.
 
 **Game and Equilibrium.** Existence of the deterrence bid is not enough: Rational players might prefer to deviate. We model the competition as a sequential game in which the user and the attacker act in alternating turns, each observing all earlier moves. The attacker moves last, reflecting her advantage in observing and reacting to others' transactions, whether from lower network latency or from controlling the set of placed transactions as the validator. 
 
-The deterrence strategy, with the attacker abstaining in response, is a subgame-perfect equilibrium whenever $k \ge \max\{2,\ \exp(1/\gamma)/\gamma\}$, regardless of the game's length. This bound is only sufficient and far from tight: We have no closed form for the exact threshold, but our numerical analysis shows it is either already covered by the anti-spam bound or above it by at most $0.2$, hence very close to the anti-spam bound in every case.
+The deterrence strategy, with the attacker abstaining in response, is a subgame-perfect equilibrium whenever $k \ge \max\lbrace 2,\ \exp(1/\gamma)/\gamma\rbrace$, regardless of the game's length. This bound is only sufficient and far from tight: We have no closed form for the exact threshold, but our numerical analysis shows it is either already covered by the anti-spam bound or above it by at most $0.2$, hence very close to the anti-spam bound in every case.
 
 
 ## Takeaways

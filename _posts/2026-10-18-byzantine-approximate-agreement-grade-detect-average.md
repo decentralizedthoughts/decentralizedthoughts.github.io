@@ -42,7 +42,7 @@ Let $R$ be the smallest positive integer with $R^R\ge1/\epsilon$. Every honest p
 
 ## Gradecast in three rounds
 
-In each gradecast instance, a designated sender $q$ sends a value. Every honest receiver outputs $(\mathit{value},\mathit{grade})$, where $\mathit{grade}\in\{0,1,2\}$ and $\mathit{value}=\bot$ when the grade is zero. The three-round protocol below first sends the designated sender's value, then applies the two rounds of our [graded consensus protocol][dt-gc].
+In each gradecast instance, a designated sender $q$ sends a value. Every honest receiver outputs $(\mathit{value},\mathit{grade})$, where $\mathit{grade}\in\lbrace 0,1,2\rbrace$ and $\mathit{value}=\bot$ when the grade is zero. The three-round protocol below first sends the designated sender's value, then applies the two rounds of our [graded consensus protocol][dt-gc].
 
 For repeated gradecasts, party $i$ maintains a set $\mathrm{bad}_i$ of parties it has identified as Byzantine, initially empty. During an iteration, it ignores messages **from** parties in this set. The set remains fixed throughout all gradecast instances in that iteration. Parties may have different sets.
 

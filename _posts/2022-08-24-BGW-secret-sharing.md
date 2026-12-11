@@ -48,7 +48,7 @@ Instead of sharing some degree-$f$ polynomial $g(x)$, the dealer shares a bi-var
 
 The **Share protocol** has five rounds: share, exchange sub-shares, publicly complain, publicly resolve, and publicly accept.
 
-1. **Dealer sends rows and columns**: The dealer, given $s$, uniformly chooses coefficients $a_{i,j}$ for all $i,j \in \{0,\dots, f\}$ except for $a_{0,0}$.
+1. **Dealer sends rows and columns**: The dealer, given $s$, uniformly chooses coefficients $a_{i,j}$ for all $i,j \in \lbrace 0,\dots, f\rbrace$ except for $a_{0,0}$.
     It defines a bi-variate polynomial of degree at most $f$:
     
     $$
@@ -102,21 +102,21 @@ So the view of the adversary reveals nothing about $s$. Note that whenever the h
 
 #### More proof detail  
   
-Fix a set $I \subset N$ such that $\|I\|=f$ are the parties controlled by the adversary. Let $V_I= \{ p(i,j) \mid i,j \in I \} \cup \{ p(0,i), p(i,0) \mid i \in I \}$ and observe that $V_I$ completely defines the view of the adversary and that $\|V_I\|=f^2+2f$.
+Fix a set $I \subset N$ such that $\lvert I\rvert=f$ are the parties controlled by the adversary. Let $V_I= \lbrace  p(i,j) \mid i,j \in I \rbrace \cup \lbrace  p(0,i), p(i,0) \mid i \in I \rbrace$ and observe that $V_I$ completely defines the view of the adversary and that $\lvert V_I\rvert=f^2+2f$.
   
 Observe that a bi-variate polynomial where each variable has degree at most $f$ has $(f+1)^2$ coefficients.
 
 Fix a secret $s$ and consider the function $\phi: \mathbb{F}^{f^2+2f} \to V_I$ that maps the remaining coefficients of $p$ to the points that the adversary sees. The domain and co-domain have equal cardinality. So in order to prove that $\phi$ is one-to-one all we need is to prove that $\phi$ is a bijection.
 
 
-Assume that $\phi( \vec{a} )=\phi( \vec{b} )$, and consider the bi-variate polynomial $p'$ of degree at most $f$ with coefficients $0, ( \vec{a} - \vec{b} )$. For any $j \in I \cup \{0\}$, consider the univariate polynomial $p'(j,x)$. Observe that for any $i\in I$ we have $p'(j,i) = 0$ (because $\phi( \vec{a} ) = \phi( \vec{b} )$). Hence $p'(j,x)$ is the zero polynomial.
-Similarly, for any $j \in I \cup \{0\}$, $p'(x,j)$ is the zero polynomial.
+Assume that $\phi( \vec{a} )=\phi( \vec{b} )$, and consider the bi-variate polynomial $p^{\prime}$ of degree at most $f$ with coefficients $0, ( \vec{a} - \vec{b} )$. For any $j \in I \cup \lbrace 0\rbrace$, consider the univariate polynomial $p^{\prime}(j,x)$. Observe that for any $i\in I$ we have $p^{\prime}(j,i) = 0$ (because $\phi( \vec{a} ) = \phi( \vec{b} )$). Hence $p^{\prime}(j,x)$ is the zero polynomial.
+Similarly, for any $j \in I \cup \lbrace 0\rbrace$, $p^{\prime}(x,j)$ is the zero polynomial.
 
 
-Now consider any $k$ and the univariate polynomial $p'(k,x)$. Since $p'(k,i)=0$ for all $i\in I \cup \{0\}$, it follows that $p'(k,x)$ is the zero polynomial.
-Similarly, $p'(x,k)$ is the zero polynomial.
+Now consider any $k$ and the univariate polynomial $p^{\prime}(k,x)$. Since $p^{\prime}(k,i)=0$ for all $i\in I \cup \lbrace 0\rbrace$, it follows that $p^{\prime}(k,x)$ is the zero polynomial.
+Similarly, $p^{\prime}(x,k)$ is the zero polynomial.
 
-Hence $p'$ is the zero polynomial, so $a=b$, and therefore $\phi$ is a bijection.
+Hence $p^{\prime}$ is the zero polynomial, so $a=b$, and therefore $\phi$ is a bijection.
 
 Since $\phi$ is one-to-one, then for any secret $s$, the  uniform distribution on the $f^2+2f$ remaining coefficients induces a uniform distribution on $V_I$. 
 

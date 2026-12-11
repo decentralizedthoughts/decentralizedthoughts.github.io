@@ -27,7 +27,7 @@ Every party starts with a rational input in $[0,1]$. Everyone knows the same par
 
 In this omission model, convex validity refers to the inputs of all parties. In the Byzantine model, it refers only to honest parties' inputs.
 
-For each protocol, let $B_r$ be the set of parties that have aborted by the end of iteration $r$, and let $G_r=\{1,\ldots,n\}\setminus B_r$ be the set of parties that have not aborted. Initially, $B_0=\varnothing$ and $G_0=\{1,\ldots,n\}$. A party with omissions remains in $G_r$ until it aborts. These sets are used only in the proof; parties do not maintain them.
+For each protocol, let $B_r$ be the set of parties that have aborted by the end of iteration $r$, and let $G_r=\lbrace 1,\ldots,n\rbrace\setminus B_r$ be the set of parties that have not aborted. Initially, $B_0=\varnothing$ and $G_0=\lbrace 1,\ldots,n\rbrace$. A party with omissions remains in $G_r$ until it aborts. These sets are used only in the proof; parties do not maintain them.
 
 Let $X_r$ be the multiset of current values of parties in $G_r$, with $X_0$ containing all initial inputs. As before,
 

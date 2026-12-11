@@ -18,7 +18,7 @@ For a map of the surrounding Simplex line, see the [Simplex chapter](https://dec
 
 1. Many modern systems use the following definition of [Partial Synchrony](https://decentralizedthoughts.github.io/2019-06-01-2019-5-31-models/):
 
-    > **Bounded Partial Synchrony (BPS)**: A message sent at time $t$ arrives by time at most $\max\{t, GST\}+\Delta$
+    > **Bounded Partial Synchrony (BPS)**: A message sent at time $t$ arrives by time at most $\max\lbrace t, GST\rbrace+\Delta$
 
 
     This definition implicitly assumes that messages sent before $GST$ are delayed but not lost, and that they all arrive by time $GST+\Delta$.
@@ -50,7 +50,7 @@ In **Simplex**, however, the situation is more subtle. Safety in Simplex is main
 
 How does a party in Simplex ensure that it has access to these interim skip certificates? 
 
-1. In bounded partial synchrony, any message sent at time $t$ by an honest party arrives by time $\max\{t, GST\}+\Delta$. Thus, after GST, the party would receive all the skip certificates for all the previous views. There may exist an unbounded number of skip certificates sent before GST, but they will all arrive by time $GST+\Delta$. Hence, the party can always collect these skip certificates without resending any messages. This results in a communication complexity of $O(n^2)$ words per view because these skip certificates can be amortized to messages sent in previous views.
+1. In bounded partial synchrony, any message sent at time $t$ by an honest party arrives by time $\max\lbrace t, GST\rbrace+\Delta$. Thus, after GST, the party would receive all the skip certificates for all the previous views. There may exist an unbounded number of skip certificates sent before GST, but they will all arrive by time $GST+\Delta$. Hence, the party can always collect these skip certificates without resending any messages. This results in a communication complexity of $O(n^2)$ words per view because these skip certificates can be amortized to messages sent in previous views.
 2. In unbounded partial synchrony though, this does not hold. There may exist an unbounded number of skip certificates sent before GST with unbounded delay. So an honest leader after $GST$ may not obtain these skip certificates in a timely manner, hindering performance significantly. The naive way of overcoming this requires resending an unbounded number of messages after $GST$, resulting, in the worst case, in an **unbounded communication complexity** in a view. Moreover, this resending of messages may cause an additional delay in the view.
 3. In lossy partial synchrony, Simplex as presented (without resends) is not even eventually live. As in UPS, the naive way to resend certificates after GST in LPS requires **unbounded communication complexity** in a view.
 

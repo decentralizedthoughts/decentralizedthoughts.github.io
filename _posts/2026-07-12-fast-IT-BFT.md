@@ -69,8 +69,8 @@ $$
 The messages in view $v$ are
 
 1. $\langle\mathrm{Propose},v,C^+,w\rangle$;
-2. Vote$(v,g,C)$ for a chain $C$ and $g\in\{1,2\}$; and
-3. Bot$(v,g)$ for $g\in\{1,2\}$.
+2. Vote$(v,g,C)$ for a chain $C$ and $g\in\lbrace 1,2\rbrace$; and
+3. Bot$(v,g)$ for $g\in\lbrace 1,2\rbrace$.
 
 Every message threshold counts distinct senders.
 
@@ -130,7 +130,7 @@ a proposal $\langle\mathrm{Propose},v,C^+,w\rangle$, $C^+=C\circ B$ must be a
 valid one-block extension of $C$. When $w=0$, $C=G$; when $w>0$, view $w$
 supplies $C$. Write $C\preceq D$ when $C$ is a prefix of $D$.
 
-For $Z\in\{\mathrm{L2},\mathrm{R2}\}$, a party has $Z$ for
+For $Z\in\lbrace \mathrm{L2},\mathrm{R2}\rbrace$, a party has $Z$ for
 $(v,C^+,w)$ when
 
 1. $0\leq w<v$;
@@ -246,9 +246,9 @@ rule 2 or follows an earlier $\mathrm{X2}_v(C)$ under rule 7. Tracing earlier
 messages must therefore end at an honest Vote$(v,1,C)$ sent under rule 2.
 
 Now induct on the view of that rule 2 vote. Its proposal has
-$C=C'\circ B$, where $B$ is valid after $C'$. If $w=0$, then $C'=G$. If
-$w>0$, the proposal's R2 includes $\mathrm{R2}_w(C')$, which traces to an
-honest rule 2 vote for $C'$ in the earlier view $w$. By induction, $C'$ is
+$C=C^{\prime}\circ B$, where $B$ is valid after $C^{\prime}$. If $w=0$, then $C^{\prime}=G$. If
+$w>0$, the proposal's R2 includes $\mathrm{R2}_w(C^{\prime})$, which traces to an
+honest rule 2 vote for $C^{\prime}$ in the earlier view $w$. By induction, $C^{\prime}$ is
 valid from genesis, and therefore so is $C$.
 
 ### Claim 2: Safety in a View

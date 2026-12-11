@@ -37,7 +37,7 @@ The protocol uses a fixed sparse graph on the parties, known to everyone.
 
 **Lemma**: There is a graph $G$ with $n$ vertices with maximum degree $O(\sqrt n\log n)$, such that any two disjoint sets of $\sqrt n$ vertices are joined by an edge of $G$.
 
-*Proof*. Let $G$ be the union of $m=3\sqrt n\ln n$ independent uniformly random permutations $\pi_1,\ldots,\pi_m$ of the vertices: add an edge $\{v,\pi_j(v)\}$ for every $v$ and $j$, ignoring self-loops. The degree of $G$ is at most $2m$. Fix disjoint $X,Y$ of size $\sqrt n$ (larger sets only help). A single permutation maps no element of $X$ into $Y$ with probability at most $(1-1/\sqrt n)^{\sqrt n}\le e^{-1}$, so no edge joins $X$ and $Y$ with probability at most $e^{-m}=n^{-3\sqrt n}$. A union bound over the at most $n^{2\sqrt n}$ choices of $X$ and $Y$ shows that $G$ has the property with positive probability.
+*Proof*. Let $G$ be the union of $m=3\sqrt n\ln n$ independent uniformly random permutations $\pi_1,\ldots,\pi_m$ of the vertices: add an edge $\lbrace v,\pi_j(v)\rbrace$ for every $v$ and $j$, ignoring self-loops. The degree of $G$ is at most $2m$. Fix disjoint $X,Y$ of size $\sqrt n$ (larger sets only help). A single permutation maps no element of $X$ into $Y$ with probability at most $(1-1/\sqrt n)^{\sqrt n}\le e^{-1}$, so no edge joins $X$ and $Y$ with probability at most $e^{-m}=n^{-3\sqrt n}$. A union bound over the at most $n^{2\sqrt n}$ choices of $X$ and $Y$ shows that $G$ has the property with positive probability.
 
 Let each vertex be a party. We write $N(p)$ for the neighbors of party $p$ in $G$.
 

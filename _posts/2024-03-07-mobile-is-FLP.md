@@ -72,10 +72,10 @@ $$val(C_{i-1}-i)=val(C_i-i)$$
 
 If this value is 1 then $C_{i-1}$ is an $i$-pivot configuration and similarly if this value is 0 then $C_i$ is an $i$-pivot configuration. This completes the proof.
 
-***Lemma 2.*** *Let $C$ be a $p$-pivot relative to $S$ at the start of round $t$. The mobile delay adversary can extend $C$ by one round to a configuration $C'$ such that either*
+***Lemma 2.*** *Let $C$ be a $p$-pivot relative to $S$ at the start of round $t$. The mobile delay adversary can extend $C$ by one round to a configuration $C^{\prime}$ such that either*
 
-1. *$C'$ is a $p$-pivot relative to the same $S$, or*
-2. *$C'$ is a $q$-pivot relative to $C'$ for some $q\ne p$.*
+1. *$C^{\prime}$ is a $p$-pivot relative to the same $S$, or*
+2. *$C^{\prime}$ is a $q$-pivot relative to $C^{\prime}$ for some $q\ne p$.*
 
 *Proof.* Let $b=val(S-p)$. Consider two configurations at the start of round $t+1$. To obtain $A$, deliver all pending messages at the end of round $t$, including those sent in round $t$. To obtain $D$, delay for one more round all messages $p$ has sent to other parties since $S$, and deliver all other pending messages. The first round of $E(C)$ ends at $A$, so $val(A)=val(C)\neq b$.
 
@@ -87,7 +87,7 @@ For some $j$, $val(D_{j-1})\neq val(D_j)$. Let $q=q_j$. Only $q$ receives differ
 
 $$val(D_{j-1}-q)=val(D_j-q).$$
 
-Choose $C'\in\{D_{j-1},D_j\}$ such that $val(C')\neq val(C'-q)$. In $C'$, any messages $p$ sent from $S$ through round $t$ to recipients outside the chosen prefix are still pending. For round $t+1$, take $q$ as the pivot and set $S=C'$. Note that all pending messages from $p$ arrive at the end of that round.
+Choose $C^{\prime}\in\lbrace D_{j-1},D_j\rbrace$ such that $val(C^{\prime})\neq val(C^{\prime}-q)$. In $C^{\prime}$, any messages $p$ sent from $S$ through round $t$ to recipients outside the chosen prefix are still pending. For round $t+1$, take $q$ as the pivot and set $S=C^{\prime}$. Note that all pending messages from $p$ arrive at the end of that round.
 
 Iterate Lemma 2 from the initial pivot given by Lemma 1. Every round starts at a pivot, so by the claim no party ever decides.
 

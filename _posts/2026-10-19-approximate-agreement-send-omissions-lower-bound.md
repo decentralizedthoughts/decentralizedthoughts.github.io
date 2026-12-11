@@ -49,7 +49,7 @@ At most $f$ parties are *send omission* faulty. Any of their outgoing messages m
 
 Each party starts with a rational input in $[0,1]$. For a common parameter $0<\epsilon\leq1$, every nonfaulty party must terminate with an output, and the span of these outputs must be less than $\epsilon$.
 
-Convex validity, whether defined using all inputs or only nonfaulty inputs, implies the **weak validity** needed for our lower bound: if all parties are nonfaulty and have the same input $v$, they must all output $v$. In this case, either input range is $\{v\}$.
+Convex validity, whether defined using all inputs or only nonfaulty inputs, implies the **weak validity** needed for our lower bound: if all parties are nonfaulty and have the same input $v$, they must all output $v$. In this case, either input range is $\lbrace v\rbrace$.
 
 ## Grouping messages by sending time
 
@@ -182,7 +182,7 @@ In the final round, we can use a weaker property: each edge only needs **one** n
 We will now take our construction until round $k-1$ and extend it one more round. Observe two neighboring worlds $W_{i-1},W_{i}$ and choose the partition set $V_j$ supplied for this edge by the preceding construction. Outside $V_j$, the worlds have the same nonfaulty parties, and these parties have identical views through round $k-1$. This follows from Claim 3, or from the initial construction when $k=1$.
 
 In total up until now, at most $(k-1)q$ parties have been made faulty, and $|V_j|\leq q$, so there are at least $n-kq\geq 2$ parties that are nonfaulty and currently have indistinguishable views.
-Choose two such parties, $p$ and $p'$.
+Choose two such parties, $p$ and $p^{\prime}$.
 
 We will now extend the path, into the worlds $W_{i,0},\ldots,W_{i,3}$. The two ends remain the same, $W_{i,0}=W_{i-1}$ and $W_{i,3}=W_i$. In the two middle worlds, we add $V_j$ to the set of faulty parties, and deliver their round $k$ messages only to $p$. 
 
@@ -198,7 +198,7 @@ $$
 
 **Proof.** On the edges $W_{i,0}\leftrightarrow W_{i,1}$ and $W_{i,2}\leftrightarrow W_{i,3}$ the worlds are indistinguishable to $p$ through round $k-1$, and $p$ receives the same messages in round $k$.
 
-On the edge $W_{i,1}\leftrightarrow W_{i,2}$, the worlds are indistinguishable to $p'$ through round $k-1$. It receives identical messages from every nonfaulty sender outside $V_j$ or the other faulty parties. 
+On the edge $W_{i,1}\leftrightarrow W_{i,2}$, the worlds are indistinguishable to $p^{\prime}$ through round $k-1$. It receives identical messages from every nonfaulty sender outside $V_j$ or the other faulty parties.
 
 ## Counting the path length
 

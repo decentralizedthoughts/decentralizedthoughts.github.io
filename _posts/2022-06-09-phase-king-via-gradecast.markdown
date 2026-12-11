@@ -18,11 +18,11 @@ In this post we present a **simple** unauthenticated synchronous Byzantine Agree
 
 Phase-King has optimal resilience of $n=3t+1$, runs in asymptotically optimal $3(t+1)$ rounds (recall that $t+1$ rounds is [optimal](https://decentralizedthoughts.github.io/2019-12-15-synchrony-uncommitted-lower-bound/)) and each message contains just a few bits for a total of $O(n^3)$ messages (recall that $\Omega(n^2)$ messages are [needed](https://decentralizedthoughts.github.io/2019-08-16-byzantine-agreement-needs-quadratic-messages/) and we will show how to get it in later posts).
 
-Each party has an input $v \in \{V\}$ and parties are ordered $P_1,\dots, P_n$. For simplicity, we describe the protocol in the lock step model.
+Each party has an input $v \in \lbrace V\rbrace$ and parties are ordered $P_1,\dots, P_n$. For simplicity, we describe the protocol in the lock step model.
 
 ### Gradecast and Graded Consensus
 
-Gradecast and Graded Consensus are key building blocks. In **Graded Consensus** each party has an input $v \in \{V\}$ and needs to output a $value \in \{V\}$ and a $grade \in \{0, 1,2\}$ with the following properties:
+Gradecast and Graded Consensus are key building blocks. In **Graded Consensus** each party has an input $v \in \lbrace V\rbrace$ and needs to output a $value \in \lbrace V\rbrace$ and a $grade \in \lbrace 0, 1,2\rbrace$ with the following properties:
 
 * **(Validity):** If all honest parties have the same input value, then all of them output this value with grade 2.
 * **(Knowledge of Agreement):** If an honest party outputs a value with grade 2, then all honest parties output this value and grade > 0.
@@ -50,7 +50,7 @@ End of round 2:
 To prove the Knowledge of Agreement property, we first prove a Weak Agreement property:
 
 **(Weak Agreement):** No two honest parties send conflicting round 2 messages.
-*Proof of Weak Agreement:* The intersection of any two sets of $n-t$ parties contains at least $t+1$ parties, of which at least one must be honest. But honest parties send only one value in round 1, so it cannot be the case that one honest party sees $n-t$ round 1 messages for $v$ and another honest party sees $n-t$ messages for $v' \neq v$.
+*Proof of Weak Agreement:* The intersection of any two sets of $n-t$ parties contains at least $t+1$ parties, of which at least one must be honest. But honest parties send only one value in round 1, so it cannot be the case that one honest party sees $n-t$ round 1 messages for $v$ and another honest party sees $n-t$ messages for $v^{\prime} \neq v$.
 
 *Proof of Knowledge of Agreement:* If an honest party has grade 2, it must have seen at least $n-t$ identical round 2 messages. Any other honest party will then see at least $(n-t)-t = n-2t = t+1$ identical messages, ensuring consistency. Moreover, from the Weak Agreement property, we know that there cannot be $t+1$ round 2 messages for any other value.
 
@@ -58,7 +58,7 @@ To prove the Knowledge of Agreement property, we first prove a Weak Agreement pr
 
 ### The Phase-King protocol in the lens of Graded Consensus
 
-In this protocol each party has an input $v \in \{V\}$ and needs to decide on a value such that:
+In this protocol each party has an input $v \in \lbrace V\rbrace$ and needs to decide on a value such that:
 
 * **(Validity):** If all honest parties have the same input value, then all of them decide this value.
 * **(Agreement):** All honest decide on the same value.

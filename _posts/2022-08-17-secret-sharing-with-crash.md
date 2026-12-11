@@ -34,7 +34,7 @@ See the last section of this post for a discussion on the strong termination pro
 
 TL;DR: **For an adversary controlling $f$ parties, use a degree $f$ polynomial and $n>2f$.**
 
-Parties are enumerated $N=\{1,2,3,\dots,n\}$. Given input $s \in \mathbb{F}_p$, the dealer chooses a uniformly random polynomial $p(x)$, conditioned on $p(0)=s$. The dealer then gives party $i$ the value $p(i)$ which we call its *share*.  
+Parties are enumerated $N=\lbrace 1,2,3,\dots,n\rbrace$. Given input $s \in \mathbb{F}_p$, the dealer chooses a uniformly random polynomial $p(x)$, conditioned on $p(0)=s$. The dealer then gives party $i$ the value $p(i)$ which we call its *share*.
 
 The adversary controls $f$ parties, hence gets to see $f$ shares and can also crash these parties. What degree should $p(x)$ be, and how many parties are needed to tolerate $f$ crash failures?
 

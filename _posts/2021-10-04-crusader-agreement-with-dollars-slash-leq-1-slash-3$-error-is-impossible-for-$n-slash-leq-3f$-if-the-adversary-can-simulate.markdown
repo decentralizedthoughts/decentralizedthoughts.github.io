@@ -22,7 +22,7 @@ The classic [FLM lower bound](https://groups.csail.mit.edu/tds/papers/Lynch/Fisc
 
 ### Crusader Agreement
 
-Consider $n$ parties in the synchronous model, where at most $f$ of them are Byzantine: each party $i$ has an input $b_i \in \{0,1\}$ and must output a value in $\{0,1,\bot\}$.
+Consider $n$ parties in the synchronous model, where at most $f$ of them are Byzantine: each party $i$ has an input $b_i \in \lbrace 0,1\rbrace$ and must output a value in $\lbrace 0,1,\bot\rbrace$.
 
 1. **(Validity)**: If all honest parties have the same input then this must be the output of all honest parties.
 2. **(Weak Agreement)**: It is never the case that one honest outputs 1 and another honest outputs 0.
@@ -50,22 +50,22 @@ Side note: one may wonder if *Crusader Agreement* is substantially weaker than A
 
 As an indication of the strength of the FLM covering technique, the proof is quite similar. Here we show the $n=3$ case.
 
-Six parties are connected in a cycle $A,B,C,A',B',C'$. Parties $A,B,C$ have input of 1 (shown in the blue color) and parties $A',B',C'$ have an input of 0 (shown in the red color). This is a great time to stop and ask: why is this setup well-formed? Why is it okay to take a protocol for three parties and wire it with six parties?
+Six parties are connected in a cycle $A,B,C,A^{\prime},B^{\prime},C^{\prime}$. Parties $A,B,C$ have input of 1 (shown in the blue color) and parties $A^{\prime},B^{\prime},C^{\prime}$ have an input of 0 (shown in the red color). This is a great time to stop and ask: why is this setup well-formed? Why is it okay to take a protocol for three parties and wire it with six parties?
 
 The beauty of the FLM proof is that this six node configuration is a valid, well-formed execution. Consider any two consecutive parties and examine the world where these two parties are honest and the adversary strategy is to simulate all the four remaining parties.
 
 ![World 1](https://i.imgur.com/Dx9ioKx.jpg)
 
 
-In World 1, parties $B$ and $C$ have an input of 1. Since $B$ and $C$ are honest, from the Validity property, with $epsilon$-error, $C$ must decide 1 with probability of at least $2/3$. The adversary (depicted in red) simulates the parties $A,C',B',A'$ with inputs $1,0,0,0$ and relays messages between $B$ and $A$ and between $C$ and $A'$.
+In World 1, parties $B$ and $C$ have an input of 1. Since $B$ and $C$ are honest, from the Validity property, with $epsilon$-error, $C$ must decide 1 with probability of at least $2/3$. The adversary (depicted in red) simulates the parties $A,C^{\prime},B^{\prime},A^{\prime}$ with inputs $1,0,0,0$ and relays messages between $B$ and $A$ and between $C$ and $A^{\prime}$.
 
 ![World 2](https://i.imgur.com/0X5HUio.jpg)
 
-In World 2, parties $A'$ and $B'$ have input of 0. From Validity, with $\epsilon$-error, $A'$ must decide 0 with probability at least $2/3$. The adversary (depicted in red) simulates the parties $A,C',B',A'$ with inputs $1,0,0,0$ and relays messages between $B$ and $A$ and between $C$ and $A'$.
+In World 2, parties $A^{\prime}$ and $B^{\prime}$ have input of 0. From Validity, with $\epsilon$-error, $A^{\prime}$ must decide 0 with probability at least $2/3$. The adversary (depicted in red) simulates the parties $A,C^{\prime},B^{\prime},A^{\prime}$ with inputs $1,0,0,0$ and relays messages between $B$ and $A$ and between $C$ and $A^{\prime}$.
 
 ![World 3](https://i.imgur.com/rtfI6zp.jpg)
 
-Finally, consider World 3, where $C$ and $A'$ are honest. Note that $C$'s view is indistinguishable from World 1, so it will decide 1 with probability $>2/3$. Similarly, $A'$'s view is indistinguishable from World 2, so it will decide 0 with probability $>2/3$. Hence with probability, $>1/3$ $C$ and $A'$ will disagree on a non-$\bot$ value. This is a contradiction to the Agreement with $1/3$-error property.
+Finally, consider World 3, where $C$ and $A^{\prime}$ are honest. Note that $C$'s view is indistinguishable from World 1, so it will decide 1 with probability $>2/3$. Similarly, $A^{\prime}$'s view is indistinguishable from World 2, so it will decide 0 with probability $>2/3$. Hence with probability, $>1/3$ $C$ and $A^{\prime}$ will disagree on a non-$\bot$ value. This is a contradiction to the Agreement with $1/3$-error property.
 
 ![Indistinguishability for C](https://imgur.com/xMuacm3.png)
 

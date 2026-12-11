@@ -60,10 +60,10 @@ A protocol solves the **crusader broadcast** problem:
 
 See [this post](https://decentralizedthoughts.github.io/2022-06-19-crusader-braodcast/) for Crusader Broadcast with $O(n^2)$ words and $O(1)$ rounds, for any $f<n$ given a PKI.
 
-[Feldman and Micali 1988, 1997](https://people.csail.mit.edu/silvio/Selected%20Scientific%20Papers/Distributed%20Computation/An%20Optimal%20Probabilistic%20Algorithm%20for%20Byzantine%20Agreement.pdf) strengthened the definition of crusader agreement so the output of the protocol is *both* a decision value and a $grade \in \{0,1,2\}$.
+[Feldman and Micali 1988, 1997](https://people.csail.mit.edu/silvio/Selected%20Scientific%20Papers/Distributed%20Computation/An%20Optimal%20Probabilistic%20Algorithm%20for%20Byzantine%20Agreement.pdf) strengthened the definition of crusader agreement so the output of the protocol is *both* a decision value and a $grade \in \lbrace 0,1,2\rbrace$.
 
 A protocol solves the **Gradecast** problem:
-1. **Knowledge of Agreement**: If an honest party outputs x with grade 2 then all honest parties output $x$ with $grade \in \{1,2\}$.
+1. **Knowledge of Agreement**: If an honest party outputs x with grade 2 then all honest parties output $x$ with $grade \in \lbrace 1,2\rbrace$.
 2. **Weak Agreement**: If an honest party outputs x, then all honest parties output either x or ⊥.
 3. **Validity with knowledge**: If the sender is honest, then all honest parties output the sender's value with grade $2$.
 

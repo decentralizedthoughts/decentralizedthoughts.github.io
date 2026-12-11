@@ -68,9 +68,9 @@ In *phase 1*, a designated proposer for ballot $b$ broadcasts $\textit{phase1a}(
 
 Once the proposer has received 1b responses from a majority of acceptors, it finds the greatest accepted ballot number, and within ballots with that ballot number selects the longest log.
 
-In *phase 2*, the proposer initially proposes the chosen log $l'$ from phase 1. It replicates this log to the acceptors by broadcasting $\textit{phase2a}(b, l')$.  When an acceptor, $a$, receives $\textit{phase2a}(b, l')$, it updates its greatest (and longest) accepted ballot, and responds $\textit{phase2b}(b, a, l')$. Once a proposer has received responses from a majority quorum of acceptors then it can commit $l'$. 
+In *phase 2*, the proposer initially proposes the chosen log $l^{\prime}$ from phase 1. It replicates this log to the acceptors by broadcasting $\textit{phase2a}(b, l^{\prime})$.  When an acceptor, $a$, receives $\textit{phase2a}(b, l^{\prime})$, it updates its greatest (and longest) accepted ballot, and responds $\textit{phase2b}(b, a, l^{\prime})$. Once a proposer has received responses from a majority quorum of acceptors then it can commit $l^{\prime}$.
 
-The proposer can now safely repeat *phase 2*, this time using the most recently proposed log, provided it always extends previously proposed logs. It replicates this log, appending any new values, to the acceptors by broadcasting $\textit{phase2a}(b, l')$. As before, when an acceptor, $a$, receives $\textit{phase2a}(b, l')$, it updates its greatest (and longest) accepted ballot, and responds $\textit{phase2b}(b, a, l')$.  This *phase 2* can be performed many times by a proposer for the same ballot number. 
+The proposer can now safely repeat *phase 2*, this time using the most recently proposed log, provided it always extends previously proposed logs. It replicates this log, appending any new values, to the acceptors by broadcasting $\textit{phase2a}(b, l^{\prime})$. As before, when an acceptor, $a$, receives $\textit{phase2a}(b, l^{\prime})$, it updates its greatest (and longest) accepted ballot, and responds $\textit{phase2b}(b, a, l^{\prime})$.  This *phase 2* can be performed many times by a proposer for the same ballot number.
 
 Once a proposer has received responses, from a majority quorum of acceptors, which all extend a log, then it can commit the log.
 
@@ -98,7 +98,7 @@ This invariant would mean that for any value decided in a round greater than $i$
 
 **Base case:** round $i$.
 
-We have assumed that in round $i$, that $v$ has been decided. Since the proposer only proposes a single value, for any broadcast $\textit{phase2a}(i,v')$, $v' = v$.
+We have assumed that in round $i$, that $v$ has been decided. Since the proposer only proposes a single value, for any broadcast $\textit{phase2a}(i,v^{\prime})$, $v^{\prime} = v$.
 
 **Inductive case:** round $j$.
 
@@ -114,7 +114,7 @@ $$
 j \geq b_{max} \geq b_{A1b} \geq i \implies b_{max} \in [i \dots j - 1]
 $$
 
-Since, by our inductive hypothesis, in rounds $i$ to $j-1$ only $v$ can have been proposed, and that selected ballot $(b_{max}, v_{max})$ must have been sent a *phase 2a* message in one of these rounds. Hence $v_{max} = v$. Since if a maximum ballot (by ballot number) exists in the *1b* responses the proposer re-proposes its value, then, if the proposer sends any $\textit{phase2a}(j, v')$, $v' = v_{max} = v$.
+Since, by our inductive hypothesis, in rounds $i$ to $j-1$ only $v$ can have been proposed, and that selected ballot $(b_{max}, v_{max})$ must have been sent a *phase 2a* message in one of these rounds. Hence $v_{max} = v$. Since if a maximum ballot (by ballot number) exists in the *1b* responses the proposer re-proposes its value, then, if the proposer sends any $\textit{phase2a}(j, v^{\prime})$, $v^{\prime} = v_{max} = v$.
 
 ### Log Paxos
 
@@ -122,7 +122,7 @@ Similar to Paxos, to show safety we use the invariant that if a log $l$ is decid
 
 **Base case:** round $i$.
 
-We have assumed that in round $i$, that $l$ has been decided. Since the proposer only proposes logs which extend previously proposed logs, then for any $\textit{phase2a}(i,l')$ sent after the one which proposed $l$, $l'\ \textit{extends}\ l$.
+We have assumed that in round $i$, that $l$ has been decided. Since the proposer only proposes logs which extend previously proposed logs, then for any $\textit{phase2a}(i,l^{\prime})$ sent after the one which proposed $l$, $l^{\prime}\ \textit{extends}\ l$.
 
 **Inductive case:** round $j$.
 
@@ -256,7 +256,7 @@ In the current form, this spec has several quirks. First, it only assigns a sing
 
 The key parts of the spec below are the `Spec` and various `Consistency`properties. 
 
-The `Spec` property defines what transitions between states are valid. In this case there is an initial state, satisfying `Init`, followed by the `Next` relation on all sequential pairs of states ($v$ for the current variable's value, $v'$ for its new value). Each option in the `Next` relation specifies a node performing some action.
+The `Spec` property defines what transitions between states are valid. In this case there is an initial state, satisfying `Init`, followed by the `Next` relation on all sequential pairs of states ($v$ for the current variable's value, $v^{\prime}$ for its new value). Each option in the `Next` relation specifies a node performing some action.
 
 One slight difference from the protocol above is that `ValueSelect` is explicitly separated from *phase1* and as well as `Commit` from *phase 2*.
 
@@ -266,7 +266,7 @@ The `Consistency` property is the key invariant that we want this spec to satisf
 
 The `ProposerConsistency` property simply ensures that a proposer can only commit a single value within a round.
 
-Both of these invariants have been exhaustively checked for: $\textit{BallotNumbers} \in \{1,2\}$, $\textit{Acceptors} \in \{a1,a2,a3\}$ and $\textit{Values} \in \{v1,v2\}$.
+Both of these invariants have been exhaustively checked for: $\textit{BallotNumbers} \in \lbrace 1,2\rbrace$, $\textit{Acceptors} \in \lbrace a1,a2,a3\rbrace$ and $\textit{Values} \in \lbrace v1,v2\rbrace$.
 
 ```diff=
 ------------------------------ MODULE Paxos -----------------------------
@@ -393,7 +393,7 @@ Both of these invariants have been exhaustively checked for: $\textit{BallotNumb
 
 Below is the code TLA+ code for Log Paxos. Compared to the Paxos specification, it replaces only 11 lines with 26 new ones, of which 10 deal with defining the Prefix relation. It is also available on [GitHub](https://github.com/cjen1/tlaplus-testing/tree/main/LogPaxos) if you'd like to play around with it yourself.
 
-Like, the Paxos spec, it has been model checked with $\textit{BallotNumbers} \in \{1,2\}$, $\textit{Values} \in \{v1, v2\}$ and $\textit{Acceptors} \in \{a1, a2, a3\}$.
+Like, the Paxos spec, it has been model checked with $\textit{BallotNumbers} \in \lbrace 1,2\rbrace$, $\textit{Values} \in \lbrace v1, v2\rbrace$ and $\textit{Acceptors} \in \lbrace a1, a2, a3\rbrace$.
 
 ```diff=
 +----------------------------- MODULE LogPaxos -----------------------------

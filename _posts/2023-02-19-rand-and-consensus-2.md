@@ -36,7 +36,7 @@ A weak common coin for round $j$ has the following properties:
 
 **Unpredictable**: The coin value for round $j$ cannot be predicted before seeing the round $j$ messages. 
 
-**$\epsilon$-correct**: for any $b \in \{0,1\}$, with probability at least $\epsilon$, all parties output $b$. In particular, here we will aim for $1/4$-correct.
+**$\epsilon$-correct**: for any $b \in \lbrace 0,1\rbrace$, with probability at least $\epsilon$, all parties output $b$. In particular, here we will aim for $1/4$-correct.
 
 The following one round protocol for $f<n/2$ omission faults is a $1/4$ correct weak coin:
 ```

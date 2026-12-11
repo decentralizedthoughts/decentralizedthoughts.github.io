@@ -39,7 +39,7 @@ The modern interpretation of these lower bounds highlights the importance of *ra
 ### Definitions
 
 #### The goal: Binary Agreement with crash failures
-There are $n$ parties. Each party is a state machine that has some *initial input* $\in \{0,1\}$. The state machine has a special *decide* action that irrevocably sets its *decision* $\in \{0,1\}$.
+There are $n$ parties. Each party is a state machine that has some *initial input* $\in \lbrace 0,1\rbrace$. The state machine has a special *decide* action that irrevocably sets its *decision* $\in \lbrace 0,1\rbrace$.
 
 We say that a protocol $\mathcal{P}$ solves *agreement against $t$ crash failures* if in any execution with at most $t$ crash failures:
 
@@ -78,28 +78,28 @@ We choose to use new names to these definitions, which we feel provide a more in
 
 #### Transitioning from one configuration to another
 
-We write **$C \rightarrow C'$**: If in configuration $C$ there exists a time interval $T$ and a pending message $e$ (or all undelivered messages $E$ in the synchronous model) such that configuration $C$ changes to configuration $C'$ by processing all local parties for $t$ time and then delivering $e$ (or delivering all $E$ in the synchronous model). 
+We write **$C \rightarrow C^{\prime}$**: If in configuration $C$ there exists a time interval $T$ and a pending message $e$ (or all undelivered messages $E$ in the synchronous model) such that configuration $C$ changes to configuration $C^{\prime}$ by processing all local parties for $t$ time and then delivering $e$ (or delivering all $E$ in the synchronous model).
 When a pending message $e=(m,p)$ is delivered, then party $p$ receives message $m$ in its incoming-messages queue.
 
 
-We write **$C \xrightarrow{T, e=(p,m)} C'$** when we are explicit about the event $e$ causing the transition, and write **$C \xrightarrow{e=(p,m)} C'$** when $T=0$ and **$C \xrightarrow{T} C'$** when only $T$ time passes.
+We write **$C \xrightarrow{T, e=(p,m)} C^{\prime}$** when we are explicit about the event $e$ causing the transition, and write **$C \xrightarrow{e=(p,m)} C^{\prime}$** when $T=0$ and **$C \xrightarrow{T} C^{\prime}$** when only $T$ time passes.
 
-The differences between $C$ and $C'$ are:
+The differences between $C$ and $C^{\prime}$ are:
 
 1. The local state of party $p$ includes the message $e$;
-2. The set of pending messages $C'_M$ of configuration $C'$:
-    1. $e$ is removed from $C'_M$; 
-    2. $C'_M$ may contain new messages that are sent by parties while processing for $T$ time.
+2. The set of pending messages $C^{\prime}_M$ of configuration $C^{\prime}$:
+    1. $e$ is removed from $C^{\prime}_M$;
+    2. $C^{\prime}_M$ may contain new messages that are sent by parties while processing for $T$ time.
 
-Observe that the local state of any party that is not $p$ is exactly the same in $C \xrightarrow{T} C''$ and in $C \xrightarrow{T,e=(p,m)} C'$.
-
-
-We write **$C \rightsquigarrow C'$**: If there exists a sequence $C = C_1 \rightarrow C_2 \rightarrow \dots \rightarrow C_k=C'$ ($\rightsquigarrow$ is the [transitive closure](https://en.wikipedia.org/wiki/Transitive_closure) of $\rightarrow$). 
-
-For a sequence of delays and events $\pi=T_1,e_1,\dots,T_{k}, e_{k}$ we write $C \stackrel{\pi}{\rightsquigarrow}  C'$.
+Observe that the local state of any party that is not $p$ is exactly the same in $C \xrightarrow{T} C^{\prime\prime}$ and in $C \xrightarrow{T,e=(p,m)} C^{\prime}$.
 
 
-**Discussion**: Note that in [FLP JACM 85](https://groups.csail.mit.edu/tds/papers/Lynch/jacm85.pdf) a step is defined as a receiving of an event $e$ and immediately sending a finite set of messages. This model does not explicitly allow using timeouts or sending an unbounded number of messages over time. We assume a global clock model and model a step as first an amount of global time $T$ that passes and then the receiving event $e$. This explicitly captures the use of timeouts. Note that this means that during a transition $C \xrightarrow{T} C''$ the state of all parties may change and the proof needs to take this into account when arguing for indistinguishability. 
+We write **$C \rightsquigarrow C^{\prime}$**: If there exists a sequence $C = C_1 \rightarrow C_2 \rightarrow \dots \rightarrow C_k=C^{\prime}$ ($\rightsquigarrow$ is the [transitive closure](https://en.wikipedia.org/wiki/Transitive_closure) of $\rightarrow$).
+
+For a sequence of delays and events $\pi=T_1,e_1,\dots,T_{k}, e_{k}$ we write $C \stackrel{\pi}{\rightsquigarrow}  C^{\prime}$.
+
+
+**Discussion**: Note that in [FLP JACM 85](https://groups.csail.mit.edu/tds/papers/Lynch/jacm85.pdf) a step is defined as a receiving of an event $e$ and immediately sending a finite set of messages. This model does not explicitly allow using timeouts or sending an unbounded number of messages over time. We assume a global clock model and model a step as first an amount of global time $T$ that passes and then the receiving event $e$. This explicitly captures the use of timeouts. Note that this means that during a transition $C \xrightarrow{T} C^{\prime\prime}$ the state of all parties may change and the proof needs to take this into account when arguing for indistinguishability.
 
 #### **Uncommitted Configuration**
 
@@ -137,14 +137,14 @@ Are all initial configurations either 1-committed or 0-committed? The following 
 A recurring  **proof pattern** for showing the existence of an uncommitted configuration will appear many times in these three posts. We start by stating it in an abstract manner:
 
 1. Proof by *contradiction*: assume all configurations are either 1-committed or 0-committed.
-2. Define a notion of *local adjacency* that differ by just one party. Find *two adjacent* configurations $C$ and $C'$ such that $C$ is 1-committed and $C'$ is 0-committed.
-3. Reach a contradiction due to an **indistinguishability** argument between the two adjacent configurations $C$ and $C'$. The adjacency allows the adversary to cause indistinguishability via *crashing of just one* party.
+2. Define a notion of *local adjacency* that differ by just one party. Find *two adjacent* configurations $C$ and $C^{\prime}$ such that $C$ is 1-committed and $C^{\prime}$ is 0-committed.
+3. Reach a contradiction due to an **indistinguishability** argument between the two adjacent configurations $C$ and $C^{\prime}$. The adjacency allows the adversary to cause indistinguishability via *crashing of just one* party.
 
 **Proof of the Lemma 1** follows the proof pattern above:
 
 1. Seeking a contradiction, assume there is no initial configuration that is uncommitted. So all initial configurations are either 1-committed or 0-committed.
-2. Define two initial configurations as *$i$-adjacent* if the initial value of all parties other than party $i$ are the same. Consider the sequence (or path) of $n+1$  initial configurations: $(1,\dots,1),(0,1,\dots,1),(0,0,1,\dots,1),\dots,(0,\dots,0,1), (0,\dots,0)$. By the validity property, the leftmost is 1-committed and the rightmost is 0-committed. So there must be some party $i$ such that the two $i$-adjacent configurations $C,C'$ are 1-committed and 0-committed, respectively.
-3. Now consider in both configurations $C$ and $C'$ the execution where party $i$ crashes right at the start of the protocol. We now have two configurations $\hat{C}, \hat{C'}$. Observe that these two configurations are indistinguishable for all non-faulty parties. So the non-faulty parties must decide the same value in any future of $\hat{C}$ and $\hat{C'}$. This is a contradiction to the assumption that $C$ is 1-committed and $C'$ is 0-committed.
+2. Define two initial configurations as *$i$-adjacent* if the initial value of all parties other than party $i$ are the same. Consider the sequence (or path) of $n+1$  initial configurations: $(1,\dots,1),(0,1,\dots,1),(0,0,1,\dots,1),\dots,(0,\dots,0,1), (0,\dots,0)$. By the validity property, the leftmost is 1-committed and the rightmost is 0-committed. So there must be some party $i$ such that the two $i$-adjacent configurations $C,C^{\prime}$ are 1-committed and 0-committed, respectively.
+3. Now consider in both configurations $C$ and $C^{\prime}$ the execution where party $i$ crashes right at the start of the protocol. We now have two configurations $\hat{C}, \hat{C^{\prime}}$. Observe that these two configurations are indistinguishable for all non-faulty parties. So the non-faulty parties must decide the same value in any future of $\hat{C}$ and $\hat{C^{\prime}}$. This is a contradiction to the assumption that $C$ is 1-committed and $C^{\prime}$ is 0-committed.
 
 This proves that any protocol $\mathcal{P}$ must have some initial uncommitted configuration. The next two posts will use the existence of an initial uncommitted configuration and extend it to more rounds!
 

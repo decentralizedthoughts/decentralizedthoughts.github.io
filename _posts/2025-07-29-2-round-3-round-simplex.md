@@ -196,22 +196,22 @@ Two important aspects of the merge:
 
 ## Safety and liveness proof sketches
 
-**Lemma 1**: If an honest party fast commits $x$ in view $k$, then X-Cert(k, x') for $x' \neq  x$ and $X \in \{Fast, Slow\}$ cannot form. Furthermore, Fast-Cert(k, ⊥) can not form.
+**Lemma 1**: If an honest party fast commits $x$ in view $k$, then X-Cert(k, x') for $x^{\prime} \neq  x$ and $X \in \lbrace Fast, Slow\rbrace$ cannot form. Furthermore, Fast-Cert(k, ⊥) can not form.
 
 *Proof sketch*: A fast commit requires $n-p$ votes for $x$, so no other value (including ⊥) can get $n-2f-p$ votes, because the $n-p$ votes needed for a fast commit already intersect with any other potential quorum. Note that a Slow-Cert for $x$ or for ⊥ will form, and both are fine.
 
-**Lemma 2**: If an honest party slow commits $x$ in view $k$, then Slow-Cert(k, ⊥) or Slow-Cert(k, x') for $x' \neq  x$  cannot form. 
+**Lemma 2**: If an honest party slow commits $x$ in view $k$, then Slow-Cert(k, ⊥) or Slow-Cert(k, x') for $x^{\prime} \neq  x$  cannot form.
 
 *Proof sketch*: A slow commit requires $n-f-p$ votes for $x$, so no other value can get $n-f-p$ votes by quorum intersection. In addition, a slow commit requires $n-f-p$ final for $x$, so no $n-f-p$ final for ⊥ by quorum intersection. Note that we don't care about Fast-Certs for this view because they are weaker.
 
 
 
-**Lemma 3**: If an honest party commits $x$ in view $k$, no honest party votes for $x' \neq x$ ($x' \neq ⊥$) in any view higher than $k$.
+**Lemma 3**: If an honest party commits $x$ in view $k$, no honest party votes for $x^{\prime} \neq x$ ($x^{\prime} \neq ⊥$) in any view higher than $k$.
 
 *Proof sketch:* Consider the leader's proposal in view $k+1$, with accompanying certificate X-Cert(k', x). There are two cases:
 
-1. $k'<k$: Lemma 1 and Lemma 2 imply that either Fast-Cert(k, ⊥) *or* Slow-Cert(k, ⊥) do not exist, and hence the proposal isn't valid.
-2. $k'=k$: Lemma 1 and Lemma 2 imply that the proposal must be for x.
+1. $k^{\prime}<k$: Lemma 1 and Lemma 2 imply that either Fast-Cert(k, ⊥) *or* Slow-Cert(k, ⊥) do not exist, and hence the proposal isn't valid.
+2. $k^{\prime}=k$: Lemma 1 and Lemma 2 imply that the proposal must be for x.
 
 This completes the proof for $k+1$, the proof for higher views follows by induction.
 
@@ -219,7 +219,7 @@ This completes the proof for $k+1$, the proof for higher views follows by induct
 
 Safety is straightforward from Lemma 3. Liveness follows from the lemmas below. 
 
-**Lemma 4**: If no honest party commits in views $k$ or lower, then every honest party eventually receives either X-Cert(k, x) for some $x \neq \bot$ or X-Cert(k, ⊥) for each $X \in \{Fast, Slow\}$. 
+**Lemma 4**: If no honest party commits in views $k$ or lower, then every honest party eventually receives either X-Cert(k, x) for some $x \neq \bot$ or X-Cert(k, ⊥) for each $X \in \lbrace Fast, Slow\rbrace$.
 
 *Proof sketch*: If any honest party gets Fast-Cert(k, x), it forwards the certificate. Otherwise, all honest parties eventually vote for ⊥ by Upon 5 of the protocol, so all honest parties eventually get a Fast-Cert(k, ⊥). Moreover, each party either gets a Slow-Cert(k, x) forwarded to it, or by definition, hold a Slow-Cert(k, ⊥).
 

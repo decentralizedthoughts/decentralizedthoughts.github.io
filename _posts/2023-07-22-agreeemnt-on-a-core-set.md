@@ -28,7 +28,7 @@ To formally model this, assume each party $i$ has access to an asynchronous vali
 
 An *asynchronous validity predicate* has the following properties:
 
-* **Finality:** If party $i$ is honest and $valid_i(j)=1$ at time $t$, then for any time $t'>t$, $valid_i(j)$ at time $t'$.
+* **Finality:** If party $i$ is honest and $valid_i(j)=1$ at time $t$, then for any time $t^{\prime}>t$, $valid_i(j)$ at time $t^{\prime}$.
 * **Eventual consistency:** If party $i$ is honest and $valid_i(j)=1$, then for any honest party $k$ eventually $valid_k(j)=1$ as well.
 * **Eventual liveness:** If party $j$ is honest, then for any honest party $i$ eventually $valid_i(j)=1$.
 
@@ -36,7 +36,7 @@ An *asynchronous validity predicate* has the following properties:
 
 Given an asynchronous validity predicate, $valid_i(j)$, a protocol solving ACS has each party $i$ output a set $S_i \subseteq [n]$ with the following properties:
 
-* **ACS Validity:** If an honest party $i$ outputs $S_i$, then $\|S_i\|\geq n-f$ and eventually $valid_i(j)=1$ for every $j\in S_i$.
+* **ACS Validity:** If an honest party $i$ outputs $S_i$, then $\lvert S_i\rvert\geq n-f$ and eventually $valid_i(j)=1$ for every $j\in S_i$.
 * **Agreement.** Honest parties output the same set $S$ from the protocol.
 * **Termination.** All honest parties eventually complete the protocol and output a set.
 
@@ -85,7 +85,7 @@ We note that this proof can be extended even to the case that the termination co
 **ACS Validity:**
 
 1. If an honest party $i$ outputs $1$ for $BA_j$, then from the validity property of the binary agreement it cannot be the case that all honest parties start $BA_j$ with input 0. Hence some honest party $k$ had $valid_k(j)$. From the eventual consistency property, party $i$ will eventually have $valid_i(j)$.
-2. To show $\|S_i\| \geq n-f$ consider the first party to set ```wait := 0``` (see termination for why this is not empty). At that point, there are at least $n-f$ BA instances that ended with 1. Hence from the agreement property of the binary agreement, all parties will see at least $n-f$ BA instances with 1.
+2. To show $\lvert S_i\rvert \geq n-f$ consider the first party to set ```wait := 0``` (see termination for why this is not empty). At that point, there are at least $n-f$ BA instances that ended with 1. Hence from the agreement property of the binary agreement, all parties will see at least $n-f$ BA instances with 1.
 
 Note on termination: it is easy to require a slightly stronger termination condition, where $valid_i(k)=1$ holds for every $k\in S_i$ at the time of termination by waiting for that event before outputting a value (follows from the eventual consistency property).
 
@@ -99,9 +99,9 @@ Recall that the number of rounds of an execution is the total time till terminat
 
 Ben-Or and El-Yaniv make the following observation in [their paper](https://csaws.cs.technion.ac.il/~rani/papers/interactive-consistency.pdf) from 2003:
 
-**Observation:** Let $X_1,X_2,\dots,X_n$ be independent random variables such that for every $i, \Pr[X_i > j] =q^j$ (for some $0<q<1$). If $Y=\max\{X_i\}$, then $E[Y]= \Theta(\log n)$.
+**Observation:** Let $X_1,X_2,\dots,X_n$ be independent random variables such that for every $i, \Pr[X_i > j] =q^j$ (for some $0<q<1$). If $Y=\max\lbrace X_i\rbrace$, then $E[Y]= \Theta(\log n)$.
 
-Indeed, the most efficient binary $BA$ protocols that we are aware of have round complexities distributed like the $X_i$ variables described above. While for each $i$, the expected round complexity is constant, $E(i)=O(1)$, the ACS protocol terminates only when the **last** BA instance terminates. This means, that the round complexity of the ACS protocol is $Y=\max\{X_i\}$, so the expected round complexity for all instances to terminate is $E[Y]= \Theta(\log n)$.
+Indeed, the most efficient binary $BA$ protocols that we are aware of have round complexities distributed like the $X_i$ variables described above. While for each $i$, the expected round complexity is constant, $E(i)=O(1)$, the ACS protocol terminates only when the **last** BA instance terminates. This means, that the round complexity of the ACS protocol is $Y=\max\lbrace X_i\rbrace$, so the expected round complexity for all instances to terminate is $E[Y]= \Theta(\log n)$.
 
 ### Message Complexity
 

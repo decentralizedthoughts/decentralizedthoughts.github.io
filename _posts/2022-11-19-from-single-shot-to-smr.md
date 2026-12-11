@@ -42,7 +42,7 @@ For a Write-Once Register there are two types of requests: ```write(v)``` which 
 
 **Termination**: If a non-faulty client issues a *request* then it eventually receives a *response*.
 
-**Write-Once Agreement**: If two requests return $x$ and $x'$ and  $x$ and $x'$ are both not $\bot$ then $x=x'$. Equivalently, $\|x \cup x' \setminus \{\bot \}\| \leq 1$. 
+**Write-Once Agreement**: If two requests return $x$ and $x^{\prime}$ and  $x$ and $x^{\prime}$ are both not $\bot$ then $x=x^{\prime}$. Equivalently, $\lvert x \cup x^{\prime} \setminus \lbrace \bot \rbrace\rvert \leq 1$.
 
 **Write-Once Validity**: If a request returns a non-$\bot$ value then there was some client write request with this value.
 
@@ -78,7 +78,7 @@ An alternative way to define Log Replication is that it abstracts an *ideal func
 
 ### State Machine Replication
 
-There is a state machine which is a function that takes input $cmd$ and current state $S$ and returns the output $out$ and the next state $S'$:
+There is a state machine which is a function that takes input $cmd$ and current state $S$ and returns the output $out$ and the next state $S^{\prime}$:
 
 $$
 SM(cmd, S)=(out,S')
@@ -112,6 +112,6 @@ There are two main ways to obtain Log Replication from Write-Once Registers:
 - **Array**: servers maintain an array consisting of separate write-once register instances for each position in the array. While each instance is independent, the view number of each instance is global and common to all instances. Once the write-once register instance at position $j$ in the array reaches agreement, the servers start the write-once register instance in the array at position $j+1$. This approach can be extended to use a sliding window of $c \geq 1$ pending write-once register instances. If all write-once register instances for positions  1 up to $x$ in the array are all committed, parties participate (in parallel) in write-once register instances for positions $x+1,\dots,x+c$ of the array. This allows running multiple write-once register instances in parallel. It also makes the reduction to SMR more delicate: must use the largest *consecutive* sequence in the array that is committed to define the actual committed log. As an example, this is the path PBFT takes.
 
 
-- **Linked list**: servers participate in a perpetual single instance of a write-once register. Each server stores its currently committed log as a linked list $L = c_j \rightarrow ... \rightarrow c_{1}$. Each server then sets its input (proposal) to be a new linked list whose head is an uncommitted client command $cmd$ that points to the committed log:  $L' = cmd \rightarrow c_j \rightarrow ... \rightarrow c_{1}$. Agreement is reached on the whole log and each time a new log is committed the servers continue to propose a larger log. While this does not allow parallel agreement instances, it does allow servers to *pipeline* consecutive agreement instances and also allows for optimistic execution in the SMR setting. For some underlying agreement protocols, pipelining and optimism can provide performance benefits. As an example, this is the path HotStuff takes.
+- **Linked list**: servers participate in a perpetual single instance of a write-once register. Each server stores its currently committed log as a linked list $L = c_j \rightarrow \ldots \rightarrow c_{1}$. Each server then sets its input (proposal) to be a new linked list whose head is an uncommitted client command $cmd$ that points to the committed log:  $L^{\prime} = cmd \rightarrow c_j \rightarrow \ldots \rightarrow c_{1}$. Agreement is reached on the whole log and each time a new log is committed the servers continue to propose a larger log. While this does not allow parallel agreement instances, it does allow servers to *pipeline* consecutive agreement instances and also allows for optimistic execution in the SMR setting. For some underlying agreement protocols, pipelining and optimism can provide performance benefits. As an example, this is the path HotStuff takes.
 
 Your comments on [Twitter](https://twitter.com/ittaia/status/1599895548416270338?s=20&t=RUTyrxNgaIvudyiV5O5IAA).

@@ -46,7 +46,7 @@ Let's first answer the question: in a world with abundant cryptography why shoul
 
 ## Graded dispersal with perfect security
 
-The core building block is a new **graded dispersal** protocol with **perfect security**. There are $n=3t+1$ parties that work over a field $\mathbb{F}$ with $n<\|\mathbb{F}\|$. Denote $w= \log \|\mathbb{F}\|$ and assume there are $t$ malicious parties. 
+The core building block is a new **graded dispersal** protocol with **perfect security**. There are $n=3t+1$ parties that work over a field $\mathbb{F}$ with $n<\lvert \mathbb{F}\rvert$. Denote $w= \log \lvert \mathbb{F}\rvert$ and assume there are $t$ malicious parties.
 
 In this ***Graded Dispersal*** parties start with an input value of size $(t/3) w$ bits and output a value and a grade $0,1,2$, with the following properties:
 
@@ -121,7 +121,7 @@ Seeking a contradiction, assume there are $t$ malicious parties, so there are 2t
 Let $B_i^1$ be the honest parties in $A_i^1$, so $\lvert B_i^1\rvert \geq t+1$:
 
 
-- Observe that  $\lvert B_i^1 \cap B_j^1\rvert \leq d$ for any $i,j \in \{1,2,3\}$ because we assume they all have a different degree at most $d$ inputs, so [can have at most $d$ points in common](https://decentralizedthoughts.github.io/2020-07-17-the-marvels-of-polynomials-over-a-field/).
+- Observe that  $\lvert B_i^1 \cap B_j^1\rvert \leq d$ for any $i,j \in \lbrace 1,2,3\rbrace$ because we assume they all have a different degree at most $d$ inputs, so [can have at most $d$ points in common](https://decentralizedthoughts.github.io/2020-07-17-the-marvels-of-polynomials-over-a-field/).
 - So by the [Inclusion-Exclusion Principle](https://en.wikipedia.org/wiki/Inclusion–exclusion_principle) we get $\lvert B_1^1 \cup B_2^1 \cup B_3^1\rvert \geq 3t+3 -3d$ but since $d=t/3$, this means there are more than $2t+1$ honest, creating a contradiction.
 
 So we conclude that there are at most two inputs that have honest parties that send $\text{OK}_1$.

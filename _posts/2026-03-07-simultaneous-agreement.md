@@ -90,7 +90,7 @@ This is no longer a classic agreement problem, as it introduces a timing constra
 
 ## Simultaneous agreement or strong early stopping
 
-Regular agreement has a worst case of $t+1$ rounds, but in executions with just $f$ faults, it can terminate in $\min\{f+2,t+1\}$ rounds. This is called **early stopping**; see the post on [$t+1$ lower bound](https://decentralizedthoughts.github.io/2019-12-15-synchrony-uncommitted-lower-bound/) and the post on [early stopping](https://decentralizedthoughts.github.io/2024-01-28-early-stopping-lower-bounds/).
+Regular agreement has a worst case of $t+1$ rounds, but in executions with just $f$ faults, it can terminate in $\min\lbrace f+2,t+1\rbrace$ rounds. This is called **early stopping**; see the post on [$t+1$ lower bound](https://decentralizedthoughts.github.io/2019-12-15-synchrony-uncommitted-lower-bound/) and the post on [early stopping](https://decentralizedthoughts.github.io/2024-01-28-early-stopping-lower-bounds/).
 
 
 But what if we want to also guarantee a *stronger notion of early stopping*: that all correct parties decide either at time $\le X$ or at time $>X$? This is the simultaneous agreement problem, for which we will show that this stronger notion of early stopping can only work for $X \ge t+1$, even in executions with no faults.
@@ -109,19 +109,19 @@ The idea is to observe that if everyone decides $\le X$ or everyone decides at $
 
 Seeking a contradiction, assume an agreement protocol $P$ that solves simultaneous agreement with time $X < t+1$ and has some execution that decides at or before $X$.
 
-Given $P$, define protocol $P'$ as follows: each party runs $P$, and when it decides in $P$ at round $r$, it outputs 0 iff $r \le X$, and outputs 1 otherwise.
+Given $P$, define protocol $P^{\prime}$ as follows: each party runs $P$, and when it decides in $P$ at round $r$, it outputs 0 iff $r \le X$, and outputs 1 otherwise.
 
-From simultaneous agreement with time $X$ of $P$, protocol $P'$ has agreement: in every execution, all correct parties are on the same side of threshold $X$. From termination of $P$, protocol $P'$ has termination.
+From simultaneous agreement with time $X$ of $P$, protocol $P^{\prime}$ has agreement: in every execution, all correct parties are on the same side of threshold $X$. From termination of $P$, protocol $P^{\prime}$ has termination.
 
 There are three cases:
 
-1. If $P'$ always decides 0, then $P$ (not $P'$) violates the classic $t+1$ lower bound as a consensus protocol. So this cannot be the case.
-2. If $P'$ always decides 1, this is a contradiction to the assumption above.
-3. So there is an initial configuration and adversary strategy that lead $P'$ to decision 0, and an initial configuration and adversary strategy that lead $P'$ to decision 1.
-    * Therefore, $P'$ has a bivalent initial configuration (otherwise, if all initial configurations were univalent for some bit $b$, then $P'$ would always decide $b$; and if some were univalent for $b$ and others for $1-b$, standard adjacency arguments imply the existence of a bivalent initial configuration).
-    * By the standard synchronous crash valency argument (as in the [$t+1$ lower bound](https://decentralizedthoughts.github.io/2019-12-15-synchrony-uncommitted-lower-bound/) and [early stopping](https://decentralizedthoughts.github.io/2024-01-28-early-stopping-lower-bounds/)), there exists an execution with at most $t$ crashes that starts from this bivalent initial configuration and reaches a bivalent configuration at the end of round $t$. From that configuration, there is an admissible continuation in which decision value 0 is reached only after round $t$ (that is, at round $t+1$ or later). Since $X < t+1$, this decision occurs strictly after time $X$, contradicting the definition of $P'$ (output 0 iff decision is by round $X$). This is a contradiction.
+1. If $P^{\prime}$ always decides 0, then $P$ (not $P^{\prime}$) violates the classic $t+1$ lower bound as a consensus protocol. So this cannot be the case.
+2. If $P^{\prime}$ always decides 1, this is a contradiction to the assumption above.
+3. So there is an initial configuration and adversary strategy that lead $P^{\prime}$ to decision 0, and an initial configuration and adversary strategy that lead $P^{\prime}$ to decision 1.
+    * Therefore, $P^{\prime}$ has a bivalent initial configuration (otherwise, if all initial configurations were univalent for some bit $b$, then $P^{\prime}$ would always decide $b$; and if some were univalent for $b$ and others for $1-b$, standard adjacency arguments imply the existence of a bivalent initial configuration).
+    * By the standard synchronous crash valency argument (as in the [$t+1$ lower bound](https://decentralizedthoughts.github.io/2019-12-15-synchrony-uncommitted-lower-bound/) and [early stopping](https://decentralizedthoughts.github.io/2024-01-28-early-stopping-lower-bounds/)), there exists an execution with at most $t$ crashes that starts from this bivalent initial configuration and reaches a bivalent configuration at the end of round $t$. From that configuration, there is an admissible continuation in which decision value 0 is reached only after round $t$ (that is, at round $t+1$ or later). Since $X < t+1$, this decision occurs strictly after time $X$, contradicting the definition of $P^{\prime}$ (output 0 iff decision is by round $X$). This is a contradiction.
 
-Note that since there is no explicit validity condition for $P'$, cases 1 and 2 are used to assume the existence of a bivalent initial configuration.
+Note that since there is no explicit validity condition for $P^{\prime}$, cases 1 and 2 are used to assume the existence of a bivalent initial configuration.
 
 
 ## Conclusion

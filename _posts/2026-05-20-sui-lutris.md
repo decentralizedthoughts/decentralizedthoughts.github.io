@@ -33,7 +33,7 @@ This post dissects how Lutris safely composes these protocols and solves the res
 To understand Lutris, start with its state model. Unlike the account-based model or the UTXO model, Lutris operates on **Versioned Objects**.
 
 - Every object has a unique ID and a version number $v$.
-- A transaction takes a set of input objects $\{O_1(v_a), O_2(v_b), \ldots\}$ and produces a set of output objects with strictly higher versions.
+- A transaction takes a set of input objects $\lbrace O_1(v_a), O_2(v_b), \ldots\rbrace$ and produces a set of output objects with strictly higher versions.
 - **Single-Writer Objects:** Objects owned by a specific address. Only that address can sign transactions mutating them.
 - **Shared Objects:** Objects that can be mutated by any user.
 

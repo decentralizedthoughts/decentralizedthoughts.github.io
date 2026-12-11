@@ -43,7 +43,7 @@ and a mobile crash budget of one:
   Crashes preserve local state and reveal no secrets to the adversary.
 * *Healing at time $t$*: The adversary can heal a crashed party and that immediately resumes it. At time $t+\Delta$, the adversary gets back one unit of both the mobile crash and the total budget. Messages arriving at a crashed replica are buffered and processed when it heals.
 
-We assume a partially synchronous network: a message sent at time $t$ arrives before $\max\{t,\mathrm{GST}\}+\Delta$. Replicas have synchronized clocks. View $v$ starts at $s_v=3v\Delta$.
+We assume a partially synchronous network: a message sent at time $t$ arrives before $\max\lbrace t,\mathrm{GST}\rbrace+\Delta$. Replicas have synchronized clocks. View $v$ starts at $s_v=3v\Delta$.
 
 Let $\mathrm{Leaders}(v)$ be the set of two distinct replicas that lead view $v$.
 Their identities are public by $s_v$.
@@ -86,7 +86,7 @@ to the same leader and block $x$, together with the verified beacon output
 and proof.
 
 If $\mathrm{rank}_v(j)<\mathrm{rank}_v(i)$, votes containing
-$\{B_i,B_j\}$ and $\{B_j\}$ both resolve to $(j,B_j)$, so the vote sets
+$\lbrace B_i,B_j\rbrace$ and $\lbrace B_j\rbrace$ both resolve to $(j,B_j)$, so the vote sets
 need not be identical to form a certificate.
 
 ## Multi-Leader Fixed-View Simplex
@@ -191,7 +191,7 @@ replicas Byzantine by the interval's end. At most $f$ replicas have these
 charges, leaving at least $n-f$ active and honest throughout.
 
 **Claim 2: Certificate catch up.** For every view $w$, an honest replica
-active at time $t\geq\max\{\mathrm{GST},s_w+2\Delta\}+\Delta$ has either
+active at time $t\geq\max\lbrace \mathrm{GST},s_w+2\Delta\rbrace+\Delta$ has either
 a vote certificate or a skip certificate for $w$.
 
 **Proof.** By Claim 1, a quorum stays active and honest throughout
@@ -218,7 +218,7 @@ fixed before the beacon is revealed, so the leader with the smallest rank in
 $\mathrm{Leaders}(v)$ is in that set with probability at least $1/2$.
 
 Condition on this event, and let $x$ be that leader's block. For
-$a\in\{0,1,2\}$, let $H_a$ be the replicas active and honest throughout
+$a\in\lbrace 0,1,2\rbrace$, let $H_a$ be the replicas active and honest throughout
 $(s_v+a\Delta,s_v+(a+1)\Delta]$. Each set has at least $n-f$ replicas by
 Claim 1.
 

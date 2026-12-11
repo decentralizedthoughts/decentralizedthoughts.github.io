@@ -17,7 +17,7 @@ In this series of posts, we explore the marvelous world of consensus in the [Asy
 We decompose Ben-Or's protocol into an outer protocol and an inner protocol (which we call *Graded Binding Crusader Agreement (GBCA)*). This decomposition allows us to reason more modularly and easily about each part. In particular, we show how to carefully reason about an adaptive adversary, by forcing the adversary to ***bind*** to a certain value so that its future options are limited by the protocol.
 
 ## Graded Binding Crusader Agreement (GBCA)
-Graded Binding Crusader agreement is similar to other agreement problems in that each party has an input value, and must eventually decide on an output value. There are two differences: First, in addition to deciding on an output value, each party also decides on a $grade \in \{0,1,2\}$. Second, while the input value is either 0 or 1, the output value can be either 0, or 1, or a special value $\bot$. GBCA has the following five properties:
+Graded Binding Crusader agreement is similar to other agreement problems in that each party has an input value, and must eventually decide on an output value. There are two differences: First, in addition to deciding on an output value, each party also decides on a $grade \in \lbrace 0,1,2\rbrace$. Second, while the input value is either 0 or 1, the output value can be either 0, or 1, or a special value $\bot$. GBCA has the following five properties:
 
 * **Weak Agreement**: If two parties output values $x$ and $y$, then either $x=y$ or at least one of the values is $\bot$.
 * **Validity**: If all parties have the same input $x$, then all outputs will be with value $x$ and grade 2.
@@ -29,7 +29,7 @@ The grade is used for the fourth property:
 
 It is critical to prevent the adversary from being able to pick the output value of a party *after* seeing the first non-faulty party output a value. We call this additional property ***Binding*** since the adversary is bound to a specific output value from each crusader agreement instance. We do so with the fifth property:
 
-* **Binding:** At the time at which the first party outputs a value, there is a value $b \in \{0,1\}$ such that no party outputs value $1−b$ in any extension of this execution.
+* **Binding:** At the time at which the first party outputs a value, there is a value $b \in \lbrace 0,1\rbrace$ such that no party outputs value $1−b$ in any extension of this execution.
 
 Intuitively, GBCA does two things useful for asynchronous agreement. First, it forces the adversary to choose either non-0 or non-1, before the adversary knows the coin values. Second, it lets a party decide if it sees a grade of 2. Given these properties it's easy to implement *Asynchronous Agreement*:
 

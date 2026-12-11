@@ -70,7 +70,7 @@ $$
 
 **Lemma 2 (many non-faulty in the committee):**
 
-* Condition on the event that $ \| C \| \in[\ell,h]$. Then, with probability at least $1-\delta_2$,
+* Condition on the event that $ \lvert  C \rvert \in[\ell,h]$. Then, with probability at least $1-\delta_2$,
 
 $$
 | C\setminus F | \ge q,$$  
@@ -79,7 +79,7 @@ where $\delta_2=\exp(-\Omega(\log^4 n))$.
 
 This means that in any round $j$, any party can wait for $q$ round $j$ messages.
 
-Moreover, since $q > \|C\|/2$ then any two sets of at least $q$ round $j$ messages must intersect. The proofs for both lemmas appear at the end of the post. 
+Moreover, since $q > \lvert C\rvert/2$ then any two sets of at least $q$ round $j$ messages must intersect. The proofs for both lemmas appear at the end of the post.
 
 Let $\delta=\delta_1+\delta_2$, and note that $\delta=n^{-O(\log n)}$. From now on, we will condition on the good event that both lemmas hold for all rounds of the protocol. Since we will apply this a polynomially bounded number of times, the overall error remains $\delta=n^{-O(\log n)}$.
 
@@ -97,7 +97,7 @@ A *near linear weak common coin* for round $j$ has the following properties agai
 
 **Unpredictable**: The coin value for round $j$ cannot be predicted before seeing the round $j$ messages. 
 
-**$\alpha$-correct**: for any $b \in \{0,1\}$, with probability at least $\alpha$, all parties output $b$. In particular, here we will aim for $\alpha =1/5$. Note that a totally fair coin is $\alpha=1/2$.
+**$\alpha$-correct**: for any $b \in \lbrace 0,1\rbrace$, with probability at least $\alpha$, all parties output $b$. In particular, here we will aim for $\alpha =1/5$. Note that a totally fair coin is $\alpha=1/2$.
 
 **Near linear**: the message complexity is $n \log^{O(1)} n$. 
 
@@ -126,9 +126,9 @@ For *$1/5$-correctness*: let $C_j$ be the set of parties with rank at most $k$ i
 
 Let $E$ be the event that $C_j \in [\ell,h]$, the minimum rank in $C_j$ is unique, and $p$ is not corrupted before round $j$. Since the adversary corrupts fewer than $n/(2+\epsilon)$ parties overall, we have $\Pr[p\ \text{is non-faulty before round}\ j] \ge 1-1/(2+\epsilon) > 1/2$. For sufficiently large $n$, the other two conditions fail with negligible probability, hence $\Pr[E] > 2/5$.
 
-On event $E$, party $p$ sends $(\text{rank},\text{bit})$ in round $j$, and since messages between non-faulty parties are delivered reliably, every non-faulty party receives this message. Because $p$ has the minimum rank, every non-faulty party outputs $p$'s bit. Therefore, for each $b\in\{0,1\}$, with probability at least $\Pr[E]/2 \ge 1/5$, all non-faulty parties output $b$.
+On event $E$, party $p$ sends $(\text{rank},\text{bit})$ in round $j$, and since messages between non-faulty parties are delivered reliably, every non-faulty party receives this message. Because $p$ has the minimum rank, every non-faulty party outputs $p$'s bit. Therefore, for each $b\in\lbrace 0,1\rbrace$, with probability at least $\Pr[E]/2 \ge 1/5$, all non-faulty parties output $b$.
 
-For *near linear*: by Lemma 1, in round $j$ only $\|C_j\|=O(\log^6 n)$ parties send, so the total number of messages in the coin round is $O(n\log^6 n)$.
+For *near linear*: by Lemma 1, in round $j$ only $\lvert C_j\rvert=O(\log^6 n)$ parties send, so the total number of messages in the coin round is $O(n\log^6 n)$.
 
 
 For *$\delta$ error liveness*: conditioned on Lemma 1 and 2, $C_j$ will contain at least $q$ non-faulty members.
@@ -189,16 +189,16 @@ Protocol in words: in the first round, a random subset of parties sends their va
 **Validity**: assume all parties start with input $b$. In round $1$, every non-faulty party receives at least $q$ messages, and all values received are $b$, so every non-faulty party sets its value to $b$. In round $2$, again every non-faulty party receives at least $q$ messages, all equal to $b$, so every non-faulty party outputs $b$.
 
 
-**No split values after round $3j-2$**: fix a phase $j$. Suppose some non-faulty party ends round $3j-2$ with value $b\in\{0,1\}$ (not $\bot$). Then it received at least $q$ messages in round $3j-2$, all equal to $b$. Any other non-faulty party that reaches the end of round $3j-2$ also received at least $q$ messages in that round. Since $q>\|C_{3j-2}\|/2$, the two size-$q$ sender sets intersect in at least one sender from $C_{3j-2}\setminus F$, and that sender sent value $b$ to all parties. Therefore the second party received at least one message with value $b$ and cannot end round $3j-2$ with value $1-b$.
+**No split values after round $3j-2$**: fix a phase $j$. Suppose some non-faulty party ends round $3j-2$ with value $b\in\lbrace 0,1\rbrace$ (not $\bot$). Then it received at least $q$ messages in round $3j-2$, all equal to $b$. Any other non-faulty party that reaches the end of round $3j-2$ also received at least $q$ messages in that round. Since $q>\lvert C_{3j-2}\rvert/2$, the two size-$q$ sender sets intersect in at least one sender from $C_{3j-2}\setminus F$, and that sender sent value $b$ to all parties. Therefore the second party received at least one message with value $b$ and cannot end round $3j-2$ with value $1-b$.
 
-We conclude that there exists a bit $b\in\{0,1\}$ such that every party that starts the coin round $3j$ has a value in $\{b,\bot\}$.
+We conclude that there exists a bit $b\in\lbrace 0,1\rbrace$ such that every party that starts the coin round $3j$ has a value in $\lbrace b,\bot\rbrace$.
 
-**Agreement**: let $j^\star$ be the first phase in which some non-faulty party outputs a value at the end of round $3j^\star-1$, and let this value be $b$. The deciding party received at least $q$ messages in round $3j^\star-1$, all equal to $b$. Any other non-faulty party that reaches the end of round $3j^\star-1$ also received at least $q$ messages in that round, and since $q>\|C_{3j^\star-1}\|/2$ their sender sets intersect in at least one sender from $C_{3j^\star-1}\setminus F$, so it received at least one message with value $b$. Hence any party that enters the next phase has value $b$. So an argument similar to the validity above implies that all non-faulty parties output $b$ by the end of round $3(j^\star+1)-1$.
+**Agreement**: let $j^\star$ be the first phase in which some non-faulty party outputs a value at the end of round $3j^\star-1$, and let this value be $b$. The deciding party received at least $q$ messages in round $3j^\star-1$, all equal to $b$. Any other non-faulty party that reaches the end of round $3j^\star-1$ also received at least $q$ messages in that round, and since $q>\lvert C_{3j^\star-1}\rvert/2$ their sender sets intersect in at least one sender from $C_{3j^\star-1}\setminus F$, so it received at least one message with value $b$. Hence any party that enters the next phase has value $b$. So an argument similar to the validity above implies that all non-faulty parties output $b$ by the end of round $3(j^\star+1)-1$.
 
 
-**Expected Termination**: fix a phase $j$. If no party outputs a value by the end of round $3j-1$, then by the previous claim there exists a bit $b$ such that every non-faulty party starts the coin round $3j$ with value in $\{b,\bot\}$. In the coin round, the weak coin is $\alpha$-correct with $\alpha\ge 1/5$, so for this particular bit $b$ we have that with probability at least $1/5$ all non-faulty parties output coin value $b$. Parties with value $\bot$ adopt the coin bit, so at the end of round $3j$ all non-faulty parties have value $b$. In the next phase, an argument similar to the validity above implies that all non-faulty parties output $b$ by the end of round $3(j+1)-1$. Therefore, each phase leads to a decision with constant probability, so the expected number of phases, and hence rounds, to decide is constant.
+**Expected Termination**: fix a phase $j$. If no party outputs a value by the end of round $3j-1$, then by the previous claim there exists a bit $b$ such that every non-faulty party starts the coin round $3j$ with value in $\lbrace b,\bot\rbrace$. In the coin round, the weak coin is $\alpha$-correct with $\alpha\ge 1/5$, so for this particular bit $b$ we have that with probability at least $1/5$ all non-faulty parties output coin value $b$. Parties with value $\bot$ adopt the coin bit, so at the end of round $3j$ all non-faulty parties have value $b$. In the next phase, an argument similar to the validity above implies that all non-faulty parties output $b$ by the end of round $3(j+1)-1$. Therefore, each phase leads to a decision with constant probability, so the expected number of phases, and hence rounds, to decide is constant.
 
-**Message complexity**: in each round $r$, only the committee $C_r$ sends messages, and each sender broadcasts to all $n$ parties, so the number of messages in round $r$ is $n\cdot \|C_r\|$. Lemma 1 gives $\|C_r\|\in[\ell,h]=\Theta(\log^6 n)$, hence the message complexity per round is $\Theta(n\log^6 n)$. In the agreement rounds, each message carries a constant size value, so the bit complexity per agreement round is $\Theta(n\log^6 n)$. In the coin round, each sender also includes a rank in $[1..n]$, which costs $\Theta(\log n)$ bits, so the bit complexity of the coin round is $\Theta(n\log^6 n\log n)$. Over a constant expected number of phases, the expected total communication is $O(n\log^\gamma n)$ for $\gamma=7$.
+**Message complexity**: in each round $r$, only the committee $C_r$ sends messages, and each sender broadcasts to all $n$ parties, so the number of messages in round $r$ is $n\cdot \lvert C_r\rvert$. Lemma 1 gives $\lvert C_r\rvert\in[\ell,h]=\Theta(\log^6 n)$, hence the message complexity per round is $\Theta(n\log^6 n)$. In the agreement rounds, each message carries a constant size value, so the bit complexity per agreement round is $\Theta(n\log^6 n)$. In the coin round, each sender also includes a rank in $[1..n]$, which costs $\Theta(\log n)$ bits, so the bit complexity of the coin round is $\Theta(n\log^6 n\log n)$. Over a constant expected number of phases, the expected total communication is $O(n\log^\gamma n)$ for $\gamma=7$.
 
 ### Proofs for measure concentration lemmas
 
@@ -225,10 +225,10 @@ We will apply this lemma a polynomially bounded number of times, so even when we
 
 **Proof of Lemma 2**: 
 
-Condition on $\|C\|=m\in[\ell,h]$ and on the set $F$ of parties corrupted before round $j$. Since ranks in round $j$ are fresh and independent, $C$ is a uniform size-$m$ subset of $[n]$.
+Condition on $\lvert C\rvert=m\in[\ell,h]$ and on the set $F$ of parties corrupted before round $j$. Since ranks in round $j$ are fresh and independent, $C$ is a uniform size-$m$ subset of $[n]$.
 
-Let $X=\|C\cap F\|$ be the number of faulty parties in $C$. Since $C$ is sampled uniformly without replacement, $X$ is hypergeometric with
-$\mu = E[X\mid m] = m\cdot\frac{\|F\|}{n} \le \frac{m}{2+\epsilon}$.
+Let $X=\lvert C\cap F\rvert$ be the number of faulty parties in $C$. Since $C$ is sampled uniformly without replacement, $X$ is hypergeometric with
+$\mu = E[X\mid m] = m\cdot\frac{\lvert F\rvert}{n} \le \frac{m}{2+\epsilon}$.
 
 We must show $X \le m-q$. The worst case is $m=\ell$, in which case
 $m-q = 3\ell/2-h = \frac{k}{2}-\frac{5}{2}\log^4 n =: T$.
@@ -238,7 +238,7 @@ $\mu \le \frac{\ell}{2+\epsilon} = \frac{k}{2}-\Theta(\log^5 n)$.
 Thus, $T=(1+\alpha)\mu$ for some $\alpha=\Theta(1/\log n)$. Using an upper-tail Chernoff bound,
 $\Pr[X\ge T] \le \exp(-\Omega(\mu\alpha^2)) = \exp(-\Omega(\log^4 n))$.
 
-Therefore, conditioned on $\|C\|\in[\ell,h]$, with probability at least $1-\delta_2$, we have $X\le m-q$, equivalently $\|C\setminus F\|\ge q$.
+Therefore, conditioned on $\lvert C\rvert\in[\ell,h]$, with probability at least $1-\delta_2$, we have $X\le m-q$, equivalently $\lvert C\setminus F\rvert\ge q$.
 
 ### Notes
 

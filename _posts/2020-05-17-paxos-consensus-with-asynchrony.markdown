@@ -18,7 +18,7 @@ To explain this idea, we start with the generalized Primary-Backup SMR with cras
 
 Recall that in a generalized primary-backup system, the primary behaves exactly like an ideal state machine until it crashes. If it does crash, the backup takes over the execution to continue serving the client. To provide the client with an interface of a single non-faulty server, the primary sends client commands to all backups before updating the state machine and responding to the client. The backups passively replicate all the commands sent by the primary. In case the primary fails, which is detected by the absence of a "heartbeat", the next designated backup replica j invokes a ("view change", $j$) to all replicas along with the last command sent by the primary in view $j-1$. It then becomes the primary.
 
-For completeness, we have repeated the generalized primary-backup pseudocode below. Assume $n$ replicas with identifiers $\{0,1,2,\dots,n-1\}$.
+For completeness, we have repeated the generalized primary-backup pseudocode below. Assume $n$ replicas with identifiers $\lbrace 0,1,2,\dots,n-1\rbrace$.
 
 ```
 // Replica j

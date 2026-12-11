@@ -65,7 +65,7 @@ So we have found an omission fault for $I$ that makes $p$ the pivot of round 2. 
 
 **Round 3: the pivot must be $E$.** Consider the interpolation on $p$'s round 2 messages, again placing $E$ last: start with $p$ sending to nobody (decides $\bot$) and introduce $p$'s round 2 messages one at a time. We claim $E$ is the first and only pivot of round 3.
 
-Seeking a contradiction: Prior to introducing $p$'s message to $E$, assume that after introducing $p$'s message to a party $q\neq E$, the failure free decision flips from $\bot$ to $v$. At this point, the adversary has used three omission failures, so from the [$\min \{f+2,t+1\}$ early stopping](https://decentralizedthoughts.github.io/2024-01-28-early-stopping-lower-bounds/) lower bound, by the early-stopping lower bound, $f=3$ crash faults require at least $f+2=5$ total rounds to decide, contradicting the good-case latency of $k=4$. So $E$ must be the only pivot of round 3.
+Seeking a contradiction: Prior to introducing $p$'s message to $E$, assume that after introducing $p$'s message to a party $q\neq E$, the failure free decision flips from $\bot$ to $v$. At this point, the adversary has used three omission failures, so from the [$\min \lbrace f+2,t+1\rbrace$ early stopping](https://decentralizedthoughts.github.io/2024-01-28-early-stopping-lower-bounds/) lower bound, by the early-stopping lower bound, $f=3$ crash faults require at least $f+2=5$ total rounds to decide, contradicting the good-case latency of $k=4$. So $E$ must be the only pivot of round 3.
 
 So we obtain the following **AS-FFD** pair:
 
@@ -76,22 +76,22 @@ Note that in $W^+$, $p$ is failure-free, and in $W^-$, $E$ is the only witness t
 
 ## Proof Part 2: Crash Augmentation
 
-The 3-round lower bound uses two validity worlds with different crash sets of $t'=t-1$ parties. We construct $W^{-,-}$ from $W^-$ by crashing $p$ and then $t'-1$ non-$E$ parties one by one to obtain a set $C$ of crashed parties. We construct $W^{+,+}$ from $W^+$ by crashing $t'$ non-$C$ and non-$E$ parties one by one.
+The 3-round lower bound uses two validity worlds with different crash sets of $t^{\prime}=t-1$ parties. We construct $W^{-,-}$ from $W^-$ by crashing $p$ and then $t^{\prime}-1$ non-$E$ parties one by one to obtain a set $C$ of crashed parties. We construct $W^{+,+}$ from $W^+$ by crashing $t^{\prime}$ non-$C$ and non-$E$ parties one by one.
 
 If crashing any such party in round 3 flips the decision, then we have a round 3 bivalent pair with non-$E$ pivot. This implies that a decision cannot be reached in round 4 because this round 3 pivot may have omission faults (decision cannot happen one round after a bivalent pivot).
 
 So the remaining case is that crashing any such party in round 3 does not flip the decision. In this case, we have the following two worlds:
 
-- **$W^{-,-}$**: crash a set of $t'$ validators that includes $p$. Decides $\bot$.
-- **$W^{+,+}$**: crash a different set of $t'$ validators. Decides $v$.
+- **$W^{-,-}$**: crash a set of $t^{\prime}$ validators that includes $p$. Decides $\bot$.
+- **$W^{+,+}$**: crash a different set of $t^{\prime}$ validators. Decides $v$.
 
 ## Proof Part 3: Three rounds are needed starting from round 3
 
-The [3-round lower bound](https://decentralizedthoughts.github.io/2025-11-22-three-round-BFT/) for Byzantine broadcast constructs 5 worlds. Two of them are the validity worlds $W^{-,-}$ and $W^{+,+}$ above. In all these worlds, $I$ is omission-faulted, so we have $t'=t-1$ faults to place. The other three worlds are essentially a mix of $W^{-,-}$ and $W^{+,+}$, obtained by a malicious $E$ and additional $t'-1$ Byzantine faults. So the total number of faults is $t$ ($t'-1=t-2$ plus one for $E$ and one for $I$); moreover, the number of parties is $n'=n-1$ as these worlds are obtained by crashing $I$.
+The [3-round lower bound](https://decentralizedthoughts.github.io/2025-11-22-three-round-BFT/) for Byzantine broadcast constructs 5 worlds. Two of them are the validity worlds $W^{-,-}$ and $W^{+,+}$ above. In all these worlds, $I$ is omission-faulted, so we have $t^{\prime}=t-1$ faults to place. The other three worlds are essentially a mix of $W^{-,-}$ and $W^{+,+}$, obtained by a malicious $E$ and additional $t^{\prime}-1$ Byzantine faults. So the total number of faults is $t$ ($t^{\prime}-1=t-2$ plus one for $E$ and one for $I$); moreover, the number of parties is $n^{\prime}=n-1$ as these worlds are obtained by crashing $I$.
 
 Since the 3-round lower bound shows that no decision can be reached in round 4 starting from $W^{-,-}$ and $W^{+,+}$, we have a contradiction to the good-case latency of 4.
 
-Finally, note that the 3-round lower bound requires $n' \leq 5t'-2$, which gives us $n-1 \leq 5(t-1)-2$, or $n \leq 5t-6$. For more details see our full version on the [latency cost of censorship resistance](https://eprint.iacr.org/2025/2136). 
+Finally, note that the 3-round lower bound requires $n^{\prime} \leq 5t^{\prime}-2$, which gives us $n-1 \leq 5(t-1)-2$, or $n \leq 5t-6$. For more details see our full version on the [latency cost of censorship resistance](https://eprint.iacr.org/2025/2136).
 
 ## Notes
 

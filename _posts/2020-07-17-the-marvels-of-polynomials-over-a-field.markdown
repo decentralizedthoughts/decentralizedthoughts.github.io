@@ -17,7 +17,7 @@ All this wonder and more can be traced back to a very useful fact about polynomi
 **Theorem: any non-trivial polynomial over a field of degree at most $d$ has at most $d$ roots**
 
 Let's unpack this statement.
-Let $K$ be a [field](https://en.wikipedia.org/wiki/Field_(mathematics)) and let $p_0,...,p_m \in K$ be *coefficients*.
+Let $K$ be a [field](https://en.wikipedia.org/wiki/Field_(mathematics)) and let $p_0,\ldots,p_m \in K$ be *coefficients*.
 A polynomial over $K$ is an element of $K[X]$. Here is an example of one:
 
 $$
@@ -26,11 +26,11 @@ $$
 
 Recall that a field supports both multiplication and division (i.e., every non-zero element has a unique multiplicative inverse). An important property of fields is that the additive and multiplicative inverses are *unique*.  Note that the set of [polynomials](https://en.wikipedia.org/wiki/Polynomial_ring) $K[X]$ is a [ring](https://en.wikipedia.org/wiki/Ring_(mathematics)), so it supports multiplication, but not every element has a multiplicative inverse (more on division in $K[X]$ later).
 
-A polynomial is *non-trivial* if some coefficient of it is non-zero. Then, we define the *degree* of $P$, denoted $deg(P)$, to be the maximal $i$ such that $p_i \neq 0$. Observe that $deg(P+Q)\leq \max\{deg(P),deg(Q)\}$. It is natural to define the degree of the trivial polynomial to be $- \infty$. This way $deg(P  Q) = \deg(P) + \deg(Q)$ always holds.
+A polynomial is *non-trivial* if some coefficient of it is non-zero. Then, we define the *degree* of $P$, denoted $deg(P)$, to be the maximal $i$ such that $p_i \neq 0$. Observe that $deg(P+Q)\leq \max\lbrace deg(P),deg(Q)\rbrace$. It is natural to define the degree of the trivial polynomial to be $- \infty$. This way $deg(P  Q) = \deg(P) + \deg(Q)$ always holds.
 
 We say that $a \in K$ is a *root* of $P \in K[X]$ if $P(a)=0$ and say that $P$ has *at most $d$ roots* if there are at most $d$ elements in $K$ that are a root of $P$. 
 
-For example, consider the polynomial $P=2X-4$. It is clearly a polynomial of degree one and we all know that, over the rational field $K=\mathbb{Q}$, it has just one root (at $2$).  Now, consider that same polynomial over the finite field $K=\mathbb{Z}_7$, which are just the integers modulo 7: i.e., $\\{0,1,2,\dots,6\\}$.
+For example, consider the polynomial $P=2X-4$. It is clearly a polynomial of degree one and we all know that, over the rational field $K=\mathbb{Q}$, it has just one root (at $2$).  Now, consider that same polynomial over the finite field $K=\mathbb{Z}_7$, which are just the integers modulo 7: i.e., $\lbrace 0,1,2,\dots,6\rbrace$.
 Then, a quick check shows that $2$ is still the only root of $P$. In other words, the equation $2X=4 \pmod 7$ has exactly one solution: $2$.
 
 Note that if instead of a field $K=\mathbb{Z}\_7$ we chose the _ring_ $K=\mathbb{Z}_{12}$, then the equation $2X=4 \pmod {12}$ would have 2 (!) solutions: $2$ (because $2\times 2 - 4 = 0$) and $8$ (because $2\times 8 - 4 = 16 - 4 = 12$, which is equal to 0 modulo 12). In other words, $P$ has more roots (two) than its degree (one)!
@@ -53,12 +53,12 @@ $$
 P' = P - p_d X^{d-1} (X-a),
 $$
 
-note that $p_d$ is the leading coefficient of $P$. Lets make a few observations about $P'$:
+note that $p_d$ is the leading coefficient of $P$. Lets make a few observations about $P^{\prime}$:
 
-1. The degree of $P'$ is smaller than $d$. This is because the $d$th coefficient of $p_d X^{d-1} (X-a)$ equals $p_d$, so it will cancel out.
-2. $a$ is a root of $P'$. This is because $P(a)=0$ and because $p_d X^{d-1} (X-a)$ also has a root at $a$.
+1. The degree of $P^{\prime}$ is smaller than $d$. This is because the $d$th coefficient of $p_d X^{d-1} (X-a)$ equals $p_d$, so it will cancel out.
+2. $a$ is a root of $P^{\prime}$. This is because $P(a)=0$ and because $p_d X^{d-1} (X-a)$ also has a root at $a$.
 
-Hence, we can apply the induction hypothesis on $P'$ to obtain that there exists $Q'$ such that $P'=(X-a)Q'$ and $deg(Q') < d-1$.
+Hence, we can apply the induction hypothesis on $P^{\prime}$ to obtain that there exists $Q^{\prime}$ such that $P^{\prime}=(X-a)Q^{\prime}$ and $deg(Q^{\prime}) < d-1$.
 
 Since:
 
@@ -66,7 +66,7 @@ $$
 P =P'+ p_d X^{d-1} (X-a)
 $$
 
-Then, we can substitute $P'=(X-a)Q'$ and get:
+Then, we can substitute $P^{\prime}=(X-a)Q^{\prime}$ and get:
 
 $$
 P= (X-a)Q' + (X-a) p_d X^{d-1}
@@ -78,7 +78,7 @@ $$
 P = (X-a)Q\ \text{with}\ Q=Q'+ p_d X^{d-1}
 $$
 
-Since $deg(Q) \leq \max \{ deg(Q'), deg(p_d X^{d-1})\}$ then $Q$ has degree at most $d-1$. This completes the proof of the claim.
+Since $deg(Q) \leq \max \lbrace  deg(Q^{\prime}), deg(p_d X^{d-1})\rbrace$ then $Q$ has degree at most $d-1$. This completes the proof of the claim.
 
 ### Proof of the Theorem from the claim
 
