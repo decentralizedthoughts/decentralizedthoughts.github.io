@@ -90,9 +90,9 @@ All that remains is to define  *Locked-Broadcast* and *Recover-Max-Lock*.
 [Locked-Broadcast](https://decentralizedthoughts.github.io/2022-09-10-provable-broadcast/) is the application of two provable broadcasts with an *external validity function*, $EV_{\text{LB}}$, which obtains the following properties:
 
 * **Termination**: If the sender is honest and has an *externally valid* input $x$, then after a constant number of rounds the sender will obtain a *delivery-certificate* of $x$. Note that the Termination property guarantees that only the sender holds the certificate (so we will need to propagate it via another round).
-* **Uniqueness**: If a  *delivery-certificate* exists for $x$  then there cannot exist a *delivery-certificate* for $x' \neq x$.
+* **Uniqueness**: If a  *delivery-certificate* exists for $x$  then there cannot exist a *delivery-certificate* for $x^{\prime} \neq x$.
 * **External Validity**: If there is a *delivery-certificate* on $x=(value, proof)$ then $x$ is *externally valid*. So $EV_{\text{LB}}(value, proof)=1$.
-* **Unique-Lock-Availability**: If a *delivery-certificate* exists for $x$ then: (1) there cannot exist a *lock-certificate* for $x' \neq x$; and (2) there are at least $n-2f\geq f+1$ honest parties that hold a *lock-certificate* for $x$.
+* **Unique-Lock-Availability**: If a *delivery-certificate* exists for $x$ then: (1) there cannot exist a *lock-certificate* for $x^{\prime} \neq x$; and (2) there are at least $n-2f\geq f+1$ honest parties that hold a *lock-certificate* for $x$.
 
 Note that Locked-Broadcast needs to define an external validity function $EV_{\text{LB}}$, which controls what outputs are allowed. $EV_{\text{LB}}$ is different from $EV_{\text{consensus}}$ (the external validity function of the underlying consensus protocol). 
 
@@ -162,13 +162,13 @@ This completes the description of the consensus protocol. The protocol is detail
 
 Let's prove the safety lemma, which is the essence of PBFT.
 
-*Proof of Safety Lemma*: Let $S$ (for Sentinels) be the set of **non-faulty** parties among the $n{-}f$ parties that sent a lock-certificate in the second round of locked broadcast of view $v^\star$. Note that $\|S\| \geq n{-}2f \geq f{+}1$.
+*Proof of Safety Lemma*: Let $S$ (for Sentinels) be the set of **non-faulty** parties among the $n{-}f$ parties that sent a lock-certificate in the second round of locked broadcast of view $v^\star$. Note that $\lvert S\rvert \geq n{-}2f \geq f{+}1$.
 
 Induction statement: for any view $v\geq v^\star$:
 
 1. If there is a lock-certificate for view $v$, then it has value $x$.
-2. For each party in $S$, in view $v$, its lock-certificate with the highest view $v'$ is such that: 
-    1. $v' \geq v^\star$; and
+2. For each party in $S$, in view $v$, its lock-certificate with the highest view $v^{\prime}$ is such that:
+    1. $v^{\prime} \geq v^\star$; and
     2. The value of this lock-certificate is $x$.
 
 For the base case, $v=v^\star$: (1.) follows from the *Uniqueness* property of locked broadcast of view $v^\star$ and (2.) follows from the *Unique-Lock-Availability* property of locked broadcast.

@@ -20,7 +20,7 @@ ARGV.each do |path|
   expected_tex = []
   protected_body = body.gsub(INLINE_MATH) do
     tex = Regexp.last_match(1)
-    expected_tex << tex.gsub(/\\([_*])/, '\\1')
+    expected_tex << CGI.unescapeHTML(tex.gsub(/\\([_*])/, '\\1'))
     "POSTMATHCHECKPLACEHOLDER#{expected_tex.length}END"
   end
   expected_html = render(protected_body).gsub(/POSTMATHCHECKPLACEHOLDER(\d+)END/) do

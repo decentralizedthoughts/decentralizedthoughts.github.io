@@ -27,7 +27,7 @@ A **VABA** (Validated Asynchronous Byzantine Agreement) is a **protocol** that i
 
 1. **External validity**: If $CV(cert) = true$, then $EV(cert.val) = true$. Any commit certificate accepted by the commit proof validity function has a value accepted by the external validity function.
 2. **Liveness**: In an expected constant number of rounds, all nonfaulty parties hold some $cert$ such that $CV(cert) = true$.
-3. **Safety**: If $CV(cert) = true$ and $CV(cert') = true$, then $cert.val = cert'.val$, where $CV(\cdot)$ is deterministic and globally agreed upon. There cannot be two commit certificates on different values both accepted by the commit proof validity function.
+3. **Safety**: If $CV(cert) = true$ and $CV(cert^{\prime}) = true$, then $cert.val = cert^{\prime}.val$, where $CV(\cdot)$ is deterministic and globally agreed upon. There cannot be two commit certificates on different values both accepted by the commit proof validity function.
 
 ## How to solve Validated Asynchronous Byzantine Agreement?
 

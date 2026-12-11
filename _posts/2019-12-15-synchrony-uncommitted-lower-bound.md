@@ -38,8 +38,8 @@ To prove Theorem 1 above we prove the following two lemmas:
 Recall the **proof pattern** for showing the existence of an **uncommitted configuration**:
 
 1. Proof by *contradiction*: assume all configurations are either 1-committed or 0-committed.
-2. Define some notion of **adjacency**. Find *two adjacent* configurations $C$ and $C'$ such that $C$ is 1-committed and $C'$ is 0-committed.
-3. Reach a contradiction due to an **indistinguishability** argument between the two adjacent configurations, $C$ and $C'$. The adjacency allows the adversary to cause indistinguishability via *crashing of just one* party.
+2. Define some notion of **adjacency**. Find *two adjacent* configurations $C$ and $C^{\prime}$ such that $C$ is 1-committed and $C^{\prime}$ is 0-committed.
+3. Reach a contradiction due to an **indistinguishability** argument between the two adjacent configurations, $C$ and $C^{\prime}$. The adjacency allows the adversary to cause indistinguishability via *crashing of just one* party.
 
 
 **Proof of Lemma 2: Uncommitted configuration at end of round $(t{-}1)$**: The proof shows the existence of a sequence of **uncommitted configurations** $C_0 \rightarrow,\dots. \rightarrow C_{t-1}$, where for each $0 \leq k \leq t-1$, $C_k$ is an **uncommitted configuration** at the end of round $k$, where the adversary can crash at most one party each round. The proof is by induction on $k$. 
@@ -67,9 +67,9 @@ So we reached the end of round $t{-}1$ with an **uncommitted configuration**. Ca
 
 1. Seeking a contradiction, assume that with $\mathcal{P}$ all non-faulty parties decide after $t$ rounds (for any adversary strategy). So all round $t$ configurations $C_{t-1} \rightarrow C$ are either 0-deciding or 1-deciding.
 
-2. Define two round-$t$ configurations $C,C'$ as *$j,i$-adjacent* if the only difference is that in $C$ party $j$ crashes right before sending to non-crashed party $i$ and in $C'$ party $j$ crashes right after sending to party $i$ (and $j$ is the only new crash happening in round $k+1$).  By adjacency, we can construct two $j,i$-adjacent configurations in the end of round $t$ such that $C$ is 1-deciding and $C'$ is 0-deciding. Note that it cannot be that $j$ crashing at the end changes the decision value, because other players cannot distinguish this event.
+2. Define two round-$t$ configurations $C,C^{\prime}$ as *$j,i$-adjacent* if the only difference is that in $C$ party $j$ crashes right before sending to non-crashed party $i$ and in $C^{\prime}$ party $j$ crashes right after sending to party $i$ (and $j$ is the only new crash happening in round $k+1$).  By adjacency, we can construct two $j,i$-adjacent configurations in the end of round $t$ such that $C$ is 1-deciding and $C^{\prime}$ is 0-deciding. Note that it cannot be that $j$ crashing at the end changes the decision value, because other players cannot distinguish this event.
 
-3. Given $n>t+1$ there are at least two non-crashed parties in round $t$, so at least one of them is not $i$ or $j$. However, this non-faulty party has no way to distinguish between the two deciding configurations $C$ and $C'$. This is a contradiction.
+3. Given $n>t+1$ there are at least two non-crashed parties in round $t$, so at least one of them is not $i$ or $j$. However, this non-faulty party has no way to distinguish between the two deciding configurations $C$ and $C^{\prime}$. This is a contradiction.
 
 This concludes the proof of Lemma 3, which concludes the proof of the main Theorem.
 

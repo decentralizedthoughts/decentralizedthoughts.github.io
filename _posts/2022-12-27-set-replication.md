@@ -111,7 +111,7 @@ Finally, Correctness follows from the *Unique-Lock-Availability* property of loc
 
 ### From set replication to UTXO replication.
 
-A simple example for using set replication is to maintain a *UTXO* set (a set of unspent transactions). For a simple UTXO system, the system maintains a set of tokens where each token is a pair $tok=(id,pk)$: a unique identifier and a public key (here we omit using denominations for simplicity). A valid write value is of the form $Tx=(tok,tok', sig, lock{-}cert)$ where sig is a signature on $(tok,tok')$ that verifies under the public key $tok.pk$ and the $lock{-}cert$ is a proof that $tok$ is a valid token. The identifier $tok.id$ of the token is used to fix the session id of the locked broadcast instance (to avoid double spending). The External validity check of the lock broadcast checks the validity of the signature.
+A simple example for using set replication is to maintain a *UTXO* set (a set of unspent transactions). For a simple UTXO system, the system maintains a set of tokens where each token is a pair $tok=(id,pk)$: a unique identifier and a public key (here we omit using denominations for simplicity). A valid write value is of the form $Tx=(tok,tok^{\prime}, sig, lock{-}cert)$ where sig is a signature on $(tok,tok^{\prime})$ that verifies under the public key $tok.pk$ and the $lock{-}cert$ is a proof that $tok$ is a valid token. The identifier $tok.id$ of the token is used to fix the session id of the locked broadcast instance (to avoid double spending). The External validity check of the lock broadcast checks the validity of the signature.
 
 This means that each token is essentially a write-once object. A transaction marks an active token as spent and creates a new active token in the UTXO set.
 

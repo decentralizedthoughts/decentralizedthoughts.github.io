@@ -118,9 +118,9 @@ Consider the first of these honest parties to send $(\mathrm{Vote},k,\bot)$. It 
 
 **Claim 3. If an honest party commits $x$ in view $k$, no honest party votes for a different value other than $\bot$ in a higher view.**
 
-Consider the first view $\ell>k$ in which an honest party votes for $x'\ne x$, where $x'\ne\bot$. Its proposal includes a value certificate from some view $k'<\ell$.
+Consider the first view $\ell>k$ in which an honest party votes for $x^{\prime}\ne x$, where $x^{\prime}\ne\bot$. Its proposal includes a value certificate from some view $k^{\prime}<\ell$.
 
-If $k'<k$, the proposal requires both $\mathrm{Fast\text{-}Cert}(k,\bot)$ and $\mathrm{Slow\text{-}Cert}(k,\bot)$. By Claim 1 and Claim 2, at least one cannot form. If $k'=k$ and the commit used the one-round voting path, no value certificate for $x'$ can form. If the commit used the two-round voting path, $\mathrm{Slow\text{-}Cert}(k,x')$ cannot form. A proposal with $\mathrm{Fast\text{-}Cert}(k,x')$ requires $\mathrm{Slow\text{-}Cert}(k,\bot)$ because Fast < Slow, and that certificate cannot form either. Finally, if $k<k'<\ell$, the certificate requires an honest vote for $x'$ in view $k'$, contradicting the choice of $\ell$. Thus no such vote exists, and later commits must be for $x$.
+If $k^{\prime}<k$, the proposal requires both $\mathrm{Fast\text{-}Cert}(k,\bot)$ and $\mathrm{Slow\text{-}Cert}(k,\bot)$. By Claim 1 and Claim 2, at least one cannot form. If $k^{\prime}=k$ and the commit used the one-round voting path, no value certificate for $x^{\prime}$ can form. If the commit used the two-round voting path, $\mathrm{Slow\text{-}Cert}(k,x^{\prime})$ cannot form. A proposal with $\mathrm{Fast\text{-}Cert}(k,x^{\prime})$ requires $\mathrm{Slow\text{-}Cert}(k,\bot)$ because Fast < Slow, and that certificate cannot form either. Finally, if $k<k^{\prime}<\ell$, the certificate requires an honest vote for $x^{\prime}$ in view $k^{\prime}$, contradicting the choice of $\ell$. Thus no such vote exists, and later commits must be for $x$.
 
 ### Liveness
 

@@ -118,7 +118,7 @@ Do we have to assume a PKI to get to 2 rounds? This protocol decides in 2 rounds
 <!-- *Validity claim: When the broadcaster is honest, all honest parties decide broadcaster's value in 2 rounds.* -->
 
 
-**Agreement claim**: If an honest commits $v$, then no honest will see $n-2f$ ```<echo 0, v'>```, or send ```<echo 1, v'>``` or ```<echo 2, v'>``` for any $v' \neq v$. Moreover, eventually all honest will see $n-2f$ ```<echo 0, v>```, so eventually all honest will send ```<echo 1, v>```, so eventually all honest will send ```<echo 2, v>```.
+**Agreement claim**: If an honest commits $v$, then no honest will see $n-2f$ ```<echo 0, v'>```, or send ```<echo 1, v'>``` or ```<echo 2, v'>``` for any $v^{\prime} \neq v$. Moreover, eventually all honest will see $n-2f$ ```<echo 0, v>```, so eventually all honest will send ```<echo 1, v>```, so eventually all honest will send ```<echo 2, v>```.
 
 ***Proof***: 
 1. If the broadcaster is honest - trivial.
@@ -211,7 +211,7 @@ A similar protocol was shown by  [Imbs and Raynal](https://www.worldscientific.c
 
 Validity in two rounds follows since all $n-f$ non-faulty parties will echo the non-faulty broadcaster's value in the end of the second round.
 
-For Agreement, when the broadcaster is faulty, if a non-faulty party decides $v$, there are at least $n-2f$ non-faulty non-broadcasters that echo $v$. So from quorum intersection, no value $v' \neq v$ can receive $n-2f$ echoes. Hence all non-faulty will hear $n-2f$ echo $v$ and after at most one more round will send echo $v$. By the end of this round, all non-faulty parties will hear $n-f$ echoes and terminate.
+For Agreement, when the broadcaster is faulty, if a non-faulty party decides $v$, there are at least $n-2f$ non-faulty non-broadcasters that echo $v$. So from quorum intersection, no value $v^{\prime} \neq v$ can receive $n-2f$ echoes. Hence all non-faulty will hear $n-2f$ echo $v$ and after at most one more round will send echo $v$. By the end of this round, all non-faulty parties will hear $n-f$ echoes and terminate.
 
 
 For more results, check out our [good-case and bad-case latency paper](https://arxiv.org/pdf/2109.12454.pdf).

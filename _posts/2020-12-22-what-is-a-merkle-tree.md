@@ -30,8 +30,8 @@ By the end of the post, you'll be able to understand **key concepts** that, at t
  1. A verifier who only has the root hash $h$ can be given an $x\_i$ and an associated **Merkle proof** which convinces them that $x\_i$ was the $i$th input used to compute $h$.
     + In other words, convinces them that there exist other $x_j$'s such that $h=\mht(x\_1, \dots, x\_{i-1}, x\_i,x\_{i+1},\dots,x\_n)$.
     + This ability to verify that an $x_i$ is the element at the $i$th position against the root hash $h$ (i.e., without having to store all $n$ inputs) is the fundamental power of Merkle trees which we explore in this post.
- 1. If a Merkle proof says that $x_i$ was the $i$th input used to computed $h$, no attacker can come up with another Merkle proof that says a different $x_i'\ne x_i$ was the $i$th input.
-    - More formally, an attacker cannot come up with a Merkle root $h$ and two values $x_i\ne x_i'$ with proofs $\pi_i$ and $\pi_i'$ that both verify for position $i$ w.r.t. $h$.
+ 1. If a Merkle proof says that $x_i$ was the $i$th input used to computed $h$, no attacker can come up with another Merkle proof that says a different $x_i^{\prime}\ne x_i$ was the $i$th input.
+    - More formally, an attacker cannot come up with a Merkle root $h$ and two values $x_i\ne x_i^{\prime}$ with proofs $\pi_i$ and $\pi_i^{\prime}$ that both verify for position $i$ w.r.t. $h$.
 
 <!-- 1. Merkle tree are quite **versatile.** They can be used to hash sets, vectors, dictionaries, directed acyclic graphs (DAGs), and many other types of data.
     + Even better, when used to hash a set (or a dictionary), the Merkle tree can be "organized" carefully to allow for **non-membership proofs** of elements in the set (or of keys in the dictionary) -->
@@ -42,12 +42,12 @@ Merkle trees are built using an **underlying** _cryptographic hash functions_, w
 If not, just read [our post on hash functions][hashurl]!
 
 {: .box-note}
-**Definition:** A hash function $H$ is collision resistant if it is computationally-intractable[^handwave] for an adversary to find two different inputs $x$ and $x'$ with the same hash (i.e., with $H(x) = H(x')$).
+**Definition:** A hash function $H$ is collision resistant if it is computationally-intractable[^handwave] for an adversary to find two different inputs $x$ and $x^{\prime}$ with the same hash (i.e., with $H(x) = H(x^{\prime})$).
 
 **Notation:**
 
- - We often use $[k] = \\{1,2,\dots, k\\}$ and $[i,j] = \\{i, i+1,\dots,j-1,j\\}$.
- - Although a hash function $H(x)$ is formalized as taking a single input $x$, we often invoke it with two inputs as $H(x,y)$. Just think of this as $H(z)$, where $z=(x\ \|\ y)$ and $\|$ is a special delimiter character.
+ - We often use $[k] = \lbrace 1,2,\dots, k\rbrace$ and $[i,j] = \lbrace i, i+1,\dots,j-1,j\rbrace$.
+ - Although a hash function $H(x)$ is formalized as taking a single input $x$, we often invoke it with two inputs as $H(x,y)$. Just think of this as $H(z)$, where $z=(x\ \vert{}\ y)$ and $\vert{}$ is a special delimiter character.
 
 ## This is a Merkle tree!
 
@@ -165,7 +165,7 @@ So, to verify the proof, you simply "fill in the blanks" in the picture above by
     h_{1,8}' &= H(h_{1,4}', h_{5,8})
 \end{align\*}
 
-Lastly, you check that the Merkle root $h_{1,8}'$ you computed above is equal to the Merkle root $h_{1,8}$ you kept locally!
+Lastly, you check that the Merkle root $h_{1,8}^{\prime}$ you computed above is equal to the Merkle root $h_{1,8}$ you kept locally!
 If that's the case, then you can be sure you downloaded the correct $f_i$ (and we prove this later).
 
 <div style="height: 340px; background: url(/uploads/merkle-proof-verification.png) no-repeat bottom; background-size: 100% auto;"></div>
@@ -176,7 +176,7 @@ If that's the case, then you can be sure you downloaded the correct $f_i$ (and w
 But why does this check suffice as a proof that $f_i$ was downloaded correctly?
 Here's some intuition.
 Since the Merkle proof verified, this means you were able to recompute the root hash $h_{1,8}$ by using $f_i$ as the $i$th input and the Merkle proof as the remaining inputs.
-If the proof verification had yielded the same hash $h_{1,8}$ but with a different file $f_i' \ne f_i$ as the $i$th input, then this would yield a collision in the underlying hash function $H$ used to build the tree.
+If the proof verification had yielded the same hash $h_{1,8}$ but with a different file $f_i^{\prime} \ne f_i$ as the $i$th input, then this would yield a collision in the underlying hash function $H$ used to build the tree.
 This last observation is not trivial to see but we will help you see it later, when we argue security formally.
 <!-- in the Merkle tree, which is modelled as collision-resistant hash function $\mht$. -->
 <!-- This, in turn, can be turned into a collision-->
@@ -314,7 +314,7 @@ Specifically, you would re-compute the tree below, with the difference highlight
 <img src="/uploads/merkle-anti-entropy-2.png" />
 
 If all blocks were correct, you expect the root hash of the Merkle tree above to be $h_{1,8}$.
-However, the blocks you downloaded yielded a different root hash $h_{1,8}'$.
+However, the blocks you downloaded yielded a different root hash $h_{1,8}^{\prime}$.
 This tells you some of the blocks are corrupted!
 
 Even better, you realize that either:
@@ -327,7 +327,7 @@ And because you have the actual root hash $h_{1,8}$, you can actually tell which
 How?
 You simply ask for the children $(h_{1,4}, h_{5,8})$ of the root $h_{1,8}$ until you receive the correct ones that verify: i.e., the ones such that $h_{1,8} = H(h_{1,4}, h_{5,8})$.
 
-Once you have the correct children, you immediately notice that you computed the correct $h_{1,4}$ but computed a different $h_{5,8}'$ instead of $h_{5,8}$.
+Once you have the correct children, you immediately notice that you computed the correct $h_{1,4}$ but computed a different $h_{5,8}^{\prime}$ instead of $h_{5,8}$.
 This tells you the first 4 blocks were correct, but the last 4 were not. 
 As a result, you can now ignore the first (correct) half of the Merkle tree for blocks $f^1,\dots,f^4$ and focus on the second (corrupted) half for blocks $f^5,\dots,f^8$.
 
@@ -488,7 +488,7 @@ Then, you could read my three favorite Merkle tree papers, which I think are hig
 First, you should read the paper on **history trees** by Crosby and Wallach[^CW09].
 History trees are Merkle trees that "grow" from left to right, in the sense that one is only allowed to append new leaves to the right of the tree.
 
-Despite their simplicity, history trees are incredibly powerful since they support _append-only proofs_: given an older tree of $t$ leaves and a new tree of $t'=t+\Delta$ leaves, one can prove (using a succinct $O(\log{t'})$-sized proof) that the new tree includes all the leaves from the old tree.
+Despite their simplicity, history trees are incredibly powerful since they support _append-only proofs_: given an older tree of $t$ leaves and a new tree of $t^{\prime}=t+\Delta$ leaves, one can prove (using a succinct $O(\log{t^{\prime}})$-sized proof) that the new tree includes all the leaves from the old tree.
 This makes history trees very useful for building append-only logs such as [Certificate Transparency (CT)][ct], which is at the core of securing HTTPS.
 
 {: .box-note}
@@ -526,14 +526,14 @@ $$h = \mht(x_1,\dots,x_n)$$
 Here, $\lambda$ is a _security parameter_ typically set to 128, which implies Merkle root hashes are 256 bits.
 
 {: .box-warning}
-**Theorem (Merkle trees are collision-resistant)**: It is unfeasible to find two sets of leaves $\vect{x} = (x_1, \dots, x_n)$ and $\vect{x}' = (x_1', \dots, x_n')$ such that $\vect{x}\ne \vect{x}'$ but $\mht(\vect{x}) = \mht(\vect{x'})$.
+**Theorem (Merkle trees are collision-resistant)**: It is unfeasible to find two sets of leaves $\vect{x} = (x_1, \dots, x_n)$ and $\vect{x}^{\prime} = (x_1^{\prime}, \dots, x_n^{\prime})$ such that $\vect{x}\ne \vect{x}^{\prime}$ but $\mht(\vect{x}) = \mht(\vect{x^{\prime}})$.
 
 Instead of proving this theorem, we'll prove an even stronger one below, which implies this one.
 However, if you want to prove this theorem, all you have to do is show that the existence of these two "inconsistent" sets of leaves implies a collision in the underlying hash function $H$.
 In fact, in the proof, you will "search" for this collision much like the anti-entropy protocol described above searches for corrupted blocks!
 
 {: .box-warning}
-**Theorem (Merkle proof consistency):** It is unfeasible to output a Merkle root $h$ and two "inconsistent" proofs $\pi_i$ and $\pi_i'$ for two different inputs $x_i$ and $x_i'$ at the $i$th leaf in the tree of size $n$.
+**Theorem (Merkle proof consistency):** It is unfeasible to output a Merkle root $h$ and two "inconsistent" proofs $\pi_i$ and $\pi_i^{\prime}$ for two different inputs $x_i$ and $x_i^{\prime}$ at the $i$th leaf in the tree of size $n$.
 
 **Proof:**
 The Merkle proof for $x_i$ is $\pi_i = ((h_1, b_1), \dots, (h_k,b_k))$, where the $h_i$'s are **sibling hashes** and the $b_i$'s are **direction bits**.
@@ -562,37 +562,37 @@ Do not be intimidated by all the math above: we are merely generalizing the Merk
 
 <!--This is what is often referred to as _"hashing up the tree"_ from position $i$ when verifying the proof $\pi_i$.-->
 
-Similarly, the proof for $x_i'$ is $\pi_i' = ((h_1', b_1), \dots, (h_k', b_k))$.
-Note that the $h_i'$ hashes could differ from the $h_i$ hashes, but the direction bits are the same, since both proofs are for the $i$th leaf in the tree.
+Similarly, the proof for $x_i^{\prime}$ is $\pi_i^{\prime} = ((h_1^{\prime}, b_1), \dots, (h_k^{\prime}, b_k))$.
+Note that the $h_i^{\prime}$ hashes could differ from the $h_i$ hashes, but the direction bits are the same, since both proofs are for the $i$th leaf in the tree.
 
-Since both proofs verify, the verification of the second proof $\pi_i'$ for $x_i'$ will yield hashes $\\{z\_1',z\_2',\dots,z\_{k+1}'\\}$ along the same path from $x_i'$ to the root such that $z_{k+1}' = h$.
+Since both proofs verify, the verification of the second proof $\pi_i^{\prime}$ for $x_i^{\prime}$ will yield hashes $\lbrace z\_1^{\prime},z\_2^{\prime},\dots,z\_{k+1}^{\prime}\rbrace$ along the same path from $x_i^{\prime}$ to the root such that $z_{k+1}^{\prime} = h$.
 
 But recall from the verification of the first proof $\pi_i$ that we also have $z_{k+1} = h$.
-Thus, $z_{k+1} = z_{k+1}'$.
-This is merely saying that, since both proofs verify, they yield the same root hash $h = z_{k+1} = z'_{k+1}$.
+Thus, $z_{k+1} = z_{k+1}^{\prime}$.
+This is merely saying that, since both proofs verify, they yield the same root hash $h = z_{k+1} = z^{\prime}_{k+1}$.
 
-The next step is to reason about how the two different $x_i\ne x_i'$ could have possibly "hashed up" to the same root hash $h$.
+The next step is to reason about how the two different $x_i\ne x_i^{\prime}$ could have possibly "hashed up" to the same root hash $h$.
 (Spoiler alert: only by having a collision in the underlying hash function $H$.)
 I think this is best explained by considering a few extreme cases and then generalizing.
 (Note that these are not the _only_ two cases; just two particularly enlightening ones.)
 
 **Extreme case \#1**: 
-One way would have been for the proof verification to yield $z\_j \ne z\_j'$ for all $j\in[k]$ (but not for $j=k+1$ since that's the level of the Merkle root).
+One way would have been for the proof verification to yield $z\_j \ne z\_j^{\prime}$ for all $j\in[k]$ (but not for $j=k+1$ since that's the level of the Merkle root).
 In this case, without loss of generality, assume $b_k = 1$.
-Then, we would have $h = z\_{k+1} = H(z\_k, h\_k)$ and $h = z\_{k+1}' = H(z\_k', h\_k')$.
-But since $z\_k \ne z\_k'$, this gives a collision in $H$!
+Then, we would have $h = z\_{k+1} = H(z\_k, h\_k)$ and $h = z\_{k+1}^{\prime} = H(z\_k^{\prime}, h\_k^{\prime})$.
+But since $z\_k \ne z\_k^{\prime}$, this gives a collision in $H$!
 (Alternatively, if $b_k = 0$, just switch the inputs to the hash function.)
 
 **Extreme case \#2**: 
-Another way would have been for the proof verification to yield $z\_j = z\_j'$ for all $j\in[2, k+1]$ (but not for $j=1$ since that's the level of $x_i$ and $x_i'$ and they are not equal).
+Another way would have been for the proof verification to yield $z\_j = z\_j^{\prime}$ for all $j\in[2, k+1]$ (but not for $j=1$ since that's the level of $x_i$ and $x_i^{\prime}$ and they are not equal).
 In this case, without loss of generality, assume $b_1 = 1$.
-Then, we would have $z\_2 = H(x\_1, h\_1)$ and $z\_2' = H(x\_1', h\_1')$.
+Then, we would have $z\_2 = H(x\_1, h\_1)$ and $z\_2^{\prime} = H(x\_1^{\prime}, h\_1^{\prime})$.
 (Again, if $b_k = 0$, just switch $H$'s inputs.)
-But since $z\_2 = z\_2'$ and $x\_i\ne x\_i'$, this gives a collision in $H$!
+But since $z\_2 = z\_2^{\prime}$ and $x\_i\ne x\_i^{\prime}$, this gives a collision in $H$!
 
 The point here is to see that, no matter what the two inconsistent proofs are, one can always work their way back to a collision in $H$, whether that collision is at the top of the tree (extreme case #1), at the bottom of the tree (extreme case #2) or anywhere in between, which we discuss next.
 
-You should now be able to see more easily that, as long as $x_i\ne x_i'$ but the computed root hashes are the same (i.e., $z_{k+1} = z_{k+1}' = h$), then there must exist some level $j\in [k]$ where there is a collision:
+You should now be able to see more easily that, as long as $x_i\ne x_i^{\prime}$ but the computed root hashes are the same (i.e., $z_{k+1} = z_{k+1}^{\prime} = h$), then there must exist some level $j\in [k]$ where there is a collision:
 
 \begin{align\*}
 \exists\ \text{level}\ j\in [k]\ & \text{s.t.}\ 
@@ -605,7 +605,7 @@ H(h_{j-1}, z_{j-1}) = H(h_{j-1}', z_{j-1}'),\ \text{if}\ b_{j-1} = 0
 & \text{but with}\ z_{j-1}\ne z_{j-1}'\ \text{or}\ h_{j-1}\ne h_{j-1}'
 \end{align\*}
 
-(Again, recall that $z_1 = x_i$ and $z_1'=x_i'$.)
+(Again, recall that $z_1 = x_i$ and $z_1^{\prime}=x_i^{\prime}$.)
 But such a collision at level $j$ implies a break in the collision-resistance of $H$, which is a contradiction.
 QED.
 
@@ -617,16 +617,16 @@ It is best to draw yourself a Merkle proof together with the hashes computed dur
 Start at the root of the tree, at level $k+1$!
 Since both proofs verify and yield the same root hash, it could be that we either have a collision in $H$ at this level or we don't.
 If we do have a collision, we are done.
-If we do not, then we know that $z_k = z_k'$ and $h_k = h_k'$.
+If we do not, then we know that $z_k = z_k^{\prime}$ and $h_k = h_k^{\prime}$.
 <br />
 <br />
-Next, work your way down and continue on the subtree with root hash $z_k = z_k'$.
-Again, it must be that either there was a collision or that $z_{k-1} = z_{k-1}'$ and $h_{k-1} = h_{k-1}'$.
+Next, work your way down and continue on the subtree with root hash $z_k = z_k^{\prime}$.
+Again, it must be that either there was a collision or that $z_{k-1} = z_{k-1}^{\prime}$ and $h_{k-1} = h_{k-1}^{\prime}$.
 If there was a collision, we are done.
 Otherwise, we continue recursively.
 <br />
 <br />
-In the end, we will get to the bottom level which is guaranteed to have $z_1\ne z_1'$ (because $x_i\ne x_i'$) while $z_2 = z_2'$ from the previous level, which yields a collision.
+In the end, we will get to the bottom level which is guaranteed to have $z_1\ne z_1^{\prime}$ (because $x_i\ne x_i^{\prime}$) while $z_2 = z_2^{\prime}$ from the previous level, which yields a collision.
 This is actually the _extreme case \#2_ that we've handled above!
 No matter what, there will always be a collision!
 

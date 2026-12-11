@@ -28,9 +28,9 @@ The tricky case (for BFT in general) is that some party $p$ receives $n-f$ votes
 Given that $p$ has committed $x$, there were $n-f$ votes for $x$. If another party $q$ waits for a set of $n-f$ votes, it is guaranteed to see: 
 
 * At least $n-3f$ votes for $x$: at most $f$ honest parties’ votes may not have reached $p$, and up to $f$ Byzantine parties may equivocate; 
-* At most $2f$ votes for $x'\neq x$: $f$ honest parties may have legitimately voted for $x'$, and $f$ Byzantine parties may have pretended to support $x$ while equivocating. 
+* At most $2f$ votes for $x^{\prime}\neq x$: $f$ honest parties may have legitimately voted for $x^{\prime}$, and $f$ Byzantine parties may have pretended to support $x$ while equivocating.
 
-It is natural that parties "prefer" the most voted value. Therefore, we need $n-3f>2f$, i.e., $n \geq 5f+1$. Otherwise, parties have no reason to prefer $x$ over $x'$, and safety would be violated. (As it turns out, [$n \geq 5f-1$](https://decentralizedthoughts.github.io/2021-03-03-2-round-bft-smr-with-n-equals-4-f-equals-1/) would be sufficient and necessary to get 2-round commit. But we assume $n \geq 5f+1$ in this post for simplicity.) 
+It is natural that parties "prefer" the most voted value. Therefore, we need $n-3f>2f$, i.e., $n \geq 5f+1$. Otherwise, parties have no reason to prefer $x$ over $x^{\prime}$, and safety would be violated. (As it turns out, [$n \geq 5f-1$](https://decentralizedthoughts.github.io/2021-03-03-2-round-bft-smr-with-n-equals-4-f-equals-1/) would be sufficient and necessary to get 2-round commit. But we assume $n \geq 5f+1$ in this post for simplicity.)
 
 To our knowledge, [FaB](https://ieeexplore.ieee.org/document/1467815) (2005) was the first 2-round $n\ge 5f+1$ BFT protocol, building on an earlier work by [Kursawe](https://ieeexplore.ieee.org/abstract/document/1180196) (2002). In this post, we adapt Simplex to 2-round with $n\ge 5f+1$. 
 
@@ -83,13 +83,13 @@ We remark that the $n-f$ (Vote, k, \*) messages that contain no commit certifica
 
 ## Safety and liveness proof sketches
 
-**Lemma 1**: If an honest party commits $x$ in view $k$, then Cert(k, $\bot$) or Cert(k, x') for $x' \neq  x$ cannot form. 
+**Lemma 1**: If an honest party commits $x$ in view $k$, then Cert(k, $\bot$) or Cert(k, x') for $x^{\prime} \neq  x$ cannot form.
 
 Proof sketch: A commit requires n-f votes for x, at least n-2f of which are from honest parties that vote only once per view. The remaining parties are fewer than n-3f, so it is impossible for any other value (including bot) to collect enough votes to form a certificate in view k.
 
-**Lemma 2**: If an honest party commits $x$ in view $k$, no honest party votes for $x' \neq x$ ($x' \neq \bot$) in any view higher than $k$.
+**Lemma 2**: If an honest party commits $x$ in view $k$, no honest party votes for $x^{\prime} \neq x$ ($x^{\prime} \neq \bot$) in any view higher than $k$.
 
-*Proof sketch*: Since an honest commit of $x$ in view $k$ implies that every honest party eventually receives `Cert(k, x)`, it then inductively follows that in any higher view $k'>k$, any honest party only votes for $x$ or $\bot$, and only gets `Cert(k', ⊥)` or `Cert(k', x)`.
+*Proof sketch*: Since an honest commit of $x$ in view $k$ implies that every honest party eventually receives `Cert(k, x)`, it then inductively follows that in any higher view $k^{\prime}>k$, any honest party only votes for $x$ or $\bot$, and only gets `Cert(k', ⊥)` or `Cert(k', x)`.
 
 Safety is straightforward from Lemma 2. Liveness follows from the lemmas below. 
 

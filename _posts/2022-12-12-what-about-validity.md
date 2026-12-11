@@ -81,7 +81,7 @@ We solve consensus with honest input validity via a reduction from gradecast and
 2. In round two, let $S_i$ be the set of grade 2 values. Let $v$ be the [mode](https://en.wikipedia.org/wiki/Mode_(statistics)) (most frequent value), and break ties arbitrarily. Use $<v,S_i>$ as your proposal to a consensus protocol with external validity. 
 3. A proposal $<v,S_i>$ is valid if:
     1.  no party outside $S_i$ has grade 2; and
-    2.  $\|S_i\|\geq n-f$; and
+    2.  $\lvert S_i\rvert\geq n-f$; and
     3.  all parties in $S_i$ have grade at least 1; and
     4.  the mode of $S_i$ is $v$.
 
@@ -114,7 +114,7 @@ Again it's a reduction: from consensus with honest input validity to reliable br
 1. In round 1, each party sends its input to all parties via [reliable broadcast](https://decentralizedthoughts.github.io/2020-09-19-living-with-asynchrony-brachas-reliable-broadcast/).
 2. In round 2, each party waits for $n-f$ senders $S_i$, then takes the mode $v$ (most frequent value), breaking ties arbitrarily. Party $i$ uses $<v,S_i>$ as it’s proposal to an asynchronous consensus protocol with external validity.
 3. A proposal $<v,S_i>$ becomes valid if:
-    1. $\|S_i\| \geq n-f$; and
+    1. $\lvert S_i\rvert \geq n-f$; and
     2. all the Reliable Broadcasts in $S_i$ complete; and
     3. the mode of $S_i$ is $v$.
 
@@ -161,9 +161,9 @@ Consider the requirement to output the unique mode only if it has **at least $k$
 
 
 
-*Proof idea*: suppose $G_1$ honest parties have the value 1 and $G_0$  honest parties have the value 0 and $\|G_1\|=\|G_0\|+2f$, but $f$ parties in $G_1$ are slow and the adversaries uses the value 0 as input for the $f$ malicious parties.
+*Proof idea*: suppose $G_1$ honest parties have the value 1 and $G_0$  honest parties have the value 0 and $\lvert G_1\rvert=\lvert G_0\rvert+2f$, but $f$ parties in $G_1$ are slow and the adversaries uses the value 0 as input for the $f$ malicious parties.
 
-So parties will hear  $\|G_1\| -f$ parties with 1 and $\|G_0\|+f$ parties with 0.  The protocol may be randomized, so without loss of generality assume the decision will be 0 with probability at least 1/2. 
+So parties will hear  $\lvert G_1\rvert -f$ parties with 1 and $\lvert G_0\rvert+f$ parties with 0.  The protocol may be randomized, so without loss of generality assume the decision will be 0 with probability at least 1/2.
 
 A decision of 0 violates the $2f$-advantaged validity property.
 

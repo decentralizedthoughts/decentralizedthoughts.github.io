@@ -69,7 +69,7 @@ We make the following assumptions on the two opposing forces that shape this cho
 * **Latency risk.** Block propagation time increases linearly in size, $\Delta k_m$; a larger block takes longer to reach the network, raising the chance that it is overtaken and orphaned by a faster competitor.
 
 Importantly, the probability that miner $m$’s block is accepted depends not only on its own capacity choice but also on those chosen by all other miners. Let 
-$k_{-m} = (k_{1}, ..., k_{m-1}, k_{m+1}, ..., k_{M})$ denote the vector of competing capacities. The win probability is given by
+$k_{-m} = (k_{1}, \ldots{}, k_{m-1}, k_{m+1}, \ldots{}, k_{M})$ denote the vector of competing capacities. The win probability is given by
 
 $$
 P_m(k_m; k_{-m}) = \Pr[ T_m + \Delta k_m < \min_{j \neq m} \{ T_j + \Delta k_j \} ],

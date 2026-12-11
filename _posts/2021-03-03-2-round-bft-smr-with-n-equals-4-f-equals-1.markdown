@@ -25,7 +25,7 @@ Our protocol refutes the claim made in [Fast Byzantine Consensus (FaB)](https://
 
 ## [PBFT](http://pmg.csail.mit.edu/papers/osdi99.pdf): 3 rounds with $n=3f+1$
 
-PBFT may be the most well-known BFT SMR protocol for partial synchrony. Briefly, the protocol consists of two components, a steady state protocol that aims to commit decisions when the leader is honest, and a view-change protocol that replaces the leader if not enough progress is made. PBFT achieves the optimal resilience $n\geq 3f+1$ for partial synchrony, and let's assume $n=3f+1$ for simplicity. Now we describe a version of PBFT that has a commit latency of 3 rounds when the leader is honest and the network is synchronous. The protocol proceeds in views $k=1,2,...$ each with a leader.
+PBFT may be the most well-known BFT SMR protocol for partial synchrony. Briefly, the protocol consists of two components, a steady state protocol that aims to commit decisions when the leader is honest, and a view-change protocol that replaces the leader if not enough progress is made. PBFT achieves the optimal resilience $n\geq 3f+1$ for partial synchrony, and let's assume $n=3f+1$ for simplicity. Now we describe a version of PBFT that has a commit latency of 3 rounds when the leader is honest and the network is synchronous. The protocol proceeds in views $k=1,2,\ldots{}$ each with a leader.
 - In the steady state, PBFT has *1 round of proposing* plus *2 rounds of voting*, as follows. 
     - (Proposing) The leader of view k proposes a value `v` with a `proof`. 
     - (Voting 1) Upon receiving from the leader, parties multicast `<vote1, v, k>` for `v`, if `v` is the value of the highest `lock` in `proof`. 

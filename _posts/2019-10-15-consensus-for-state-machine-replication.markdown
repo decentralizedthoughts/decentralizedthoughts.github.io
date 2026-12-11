@@ -72,7 +72,7 @@ Let $\log_i[s]$ be the $s$-th entry in the log of replica $i$. Initially, $\log_
 
 **Validity:** There exists an injective mapping from non-$\bot$ log entries to inputs, meaning that each log entry originates from a valid input, and no input appears more than once. Many systems have additional *external validity* requirements (discussed soon).
   
-**Prefix completeness:** If a non-faulty replica $i$ has $log_i[s] \neq \bot$, then for all non-faulty replica $j$ and all indices $s' \le s$, eventually $log_j[s'] \neq \bot$. 
+**Prefix completeness:** If a non-faulty replica $i$ has $log_i[s] \neq \bot$, then for all non-faulty replica $j$ and all indices $s^{\prime} \le s$, eventually $log_j[s^{\prime}] \neq \bot$.
 
 #### Comparison to single-shot consensus, broadcast, and other notes
 

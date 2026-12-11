@@ -150,7 +150,7 @@ By Claim 5, there cannot be $n{-}f$ `<Vote, k, ⊥>`, hence the only way to acce
 
 An induction argument shows that this implies that the only `Vote` from an honest party is for a value $x$.
 
-Claim 6 implies that any $n{-}f$ `<Final, k', x'>` for $k'>k$ must be for $x'=x$ hence we get provable agreement.
+Claim 6 implies that any $n{-}f$ `<Final, k', x'>` for $k^{\prime}>k$ must be for $x^{\prime}=x$ hence we get provable agreement.
 
 ## Validity
 

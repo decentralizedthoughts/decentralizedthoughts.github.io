@@ -61,7 +61,7 @@ How does he do it?
 When he gets your input $x$, he initially ignores it!
 Then, he flips 256 coins, getting a sequence of 256 random bits (i.e., ones and zeros), denoted by $y=\langle y_1, y_2, \dots, y_{256}\rangle$.
 Next, he forever remembers that your input $x$ maps to output $y$ by writing down $(x,y)$ in his magic scroll.
-This way, if you ever give this "guy in the sky" the same input $x$, he will give you back the same output $y$ (rather than flip new coins and give you a new random 256-bit output $y'\ne y$).
+This way, if you ever give this "guy in the sky" the same input $x$, he will give you back the same output $y$ (rather than flip new coins and give you a new random 256-bit output $y^{\prime}\ne y$).
 
 **That's it!**
 The simplest way you can think of a hash function is as a "guy in the sky" who flips coins for each input you give him, remembering what coins he got for every input you gave him, just in case you give him that input again.
@@ -98,7 +98,7 @@ Kthxbye, end of post!
 Just kidding.
 Fortunately, in practice, we can circumvent this impossibility in a few ways.
 For example, in some applications, we settle for hash functions whose outputs are not random but have other useful properties that are implied by the random oracle model.
-One such property is **collision-resistance**, which says it is infeasible to find two inputs $x\ne x'$ such that their outputs $y$ and $y'$ are equal.
+One such property is **collision-resistance**, which says it is infeasible to find two inputs $x\ne x^{\prime}$ such that their outputs $y$ and $y^{\prime}$ are equal.
 (We'll touch upon this later.)
 In other applications, cryptographers simply "hope" that replacing the idealized random oracle with a concrete hash function like SHA256 will not lead to security breaks in practice.
 
@@ -108,10 +108,10 @@ We know that, for certain cryptosystems proven secure with a random oracle, repl
 
 ## Hash functions as mathematical functions
 
-We've established that a hash function can be thought of as a random oracle that, given some input $x\in \\{0,1\\}^*$ (i.e., an arbitrarily-sized sequence of bits) returns a "random," fixed-size output $y\in \\{0,1\\}^{256}$ (i.e., 256 bits) and will always return that same $y$ given that same $x$ as input.
+We've established that a hash function can be thought of as a random oracle that, given some input $x\in \lbrace 0,1\rbrace^*$ (i.e., an arbitrarily-sized sequence of bits) returns a "random," fixed-size output $y\in \lbrace 0,1\rbrace^{256}$ (i.e., 256 bits) and will always return that same $y$ given that same $x$ as input.
 (We assume the output size is 256 bits. We'll explain later why.)
 
-Formally, we can define a hash function as a [mathematical function](https://en.wikipedia.org/wiki/Function_(mathematics)) $H : \\{0,1\\}^\* \mapsto \\{0,1\\}^{256}$.
+Formally, we can define a hash function as a [mathematical function](https://en.wikipedia.org/wiki/Function_(mathematics)) $H : \lbrace 0,1\rbrace^\* \mapsto \lbrace 0,1\rbrace^{256}$.
 We use $H(x) = y$ to denote that $y$ is the output of $H$ on input $x$.
 
 <!-- TODO: I am not sure what "maps each input to a random, uniform 256-bit output" means when the input space is of infinite size (e.g., {0,1}^*) -->
@@ -121,14 +121,14 @@ We use $H(x) = y$ to denote that $y$ is the output of $H$ on input $x$.
 This definition brings one limitation of hash functions into light, which is worth discussing now.
 
 Note that a hash function maps the set of all arbitrarily-sized binary strings (which is of infinite size) to the set of binary strings of length 256 (which is of size $2^{256}$).
-For the mathematically-inclined, the ["pigeonhole principle"](https://en.wikipedia.org/wiki/Pigeonhole_principle) immediately tells us that, as a consequence, there must exist two inputs $x\ne x'$ such that $H(x)=H(x')$.
-Such a pair $(x,x')$ is called a **collision** and can be disastrous in many applications of hash functions, as we'll discuss later.
+For the mathematically-inclined, the ["pigeonhole principle"](https://en.wikipedia.org/wiki/Pigeonhole_principle) immediately tells us that, as a consequence, there must exist two inputs $x\ne x^{\prime}$ such that $H(x)=H(x^{\prime})$.
+Such a pair $(x,x^{\prime})$ is called a **collision** and can be disastrous in many applications of hash functions, as we'll discuss later.
 
 {: .box-note}
 _For the less mathematically-inclined:_ It's as if we have an infinite amount of puppies and $2^{256}$ people who want to pet them. This tells us that, if all puppies are to be petted by someone, then someone has to pet more than one puppy!
-In other words, there will be two puppies $x$ and $x'$ that are petted by the same person $y$[^bliss]$^,$[^ppp].
+In other words, there will be two puppies $x$ and $x^{\prime}$ that are petted by the same person $y$[^bliss]$^,$[^ppp].
 
-Restated formally, because the _domain_ $\\{0,1\\}^\*$ of $H$ is larger than the _range_ $\\{0,1\\}^{256}$ of $H$, there must exist two inputs $x\ne x'$ that map to the same output $y=H(x)=H(x')$.
+Restated formally, because the _domain_ $\lbrace 0,1\rbrace^\*$ of $H$ is larger than the _range_ $\lbrace 0,1\rbrace^{256}$ of $H$, there must exist two inputs $x\ne x^{\prime}$ that map to the same output $y=H(x)=H(x^{\prime})$.
 
 Fortunately, in the random oracle model, one can show that finding such a collision is infeasible, requiring on average $2^{128}$ hash function invocations, which is an astronomical number that is outside the realm of practicality.
 (We'll describe this collision-finding algorithm, which is called the _birthday attack_, in another post.)
@@ -167,31 +167,31 @@ Note that the attacker cannot maliciously modify the hash $h$, since the Apache 
 This way, the user is guaranteed to have the correct hash $h$ of the installer $f$ they are trying to download.
 
 Next, the user can download the installer file $f$ over the insecure FTP or HTTP channel.
-However, the attacker might replace $f$ with $f'$ by tampering with the channel.
-Fortunately, the user can easily check that $H(f') \ne h$, so they can detect the attack.
+However, the attacker might replace $f$ with $f^{\prime}$ by tampering with the channel.
+Fortunately, the user can easily check that $H(f^{\prime}) \ne h$, so they can detect the attack.
 
-But what if the user downloads $f'$ with $H(f') = h$?
-In other words, can the attacker come up with a file $f'\ne f$ but with $H(f') = H(f) = h$?
-This would trick the user into downloading the wrong file $f'$!
-The short answer is "no:" since the hash function is collision resistant, the user can be certain that $f' = f$, so he downloaded the file he intended to.
+But what if the user downloads $f^{\prime}$ with $H(f^{\prime}) = h$?
+In other words, can the attacker come up with a file $f^{\prime}\ne f$ but with $H(f^{\prime}) = H(f) = h$?
+This would trick the user into downloading the wrong file $f^{\prime}$!
+The short answer is "no:" since the hash function is collision resistant, the user can be certain that $f^{\prime} = f$, so he downloaded the file he intended to.
 We explain why below.
 
-#### Why the adversary can't replace $f$ with a different file $f'$
+#### Why the adversary can't replace $f$ with a different file $f^{\prime}$
 
-The adversary's goal is to trick the user, who has the hash $h$, and give him a different file $f'\ne f$ such that $H(f')=H(f)$.
+The adversary's goal is to trick the user, who has the hash $h$, and give him a different file $f^{\prime}\ne f$ such that $H(f^{\prime})=H(f)$.
 Let's see why he can't do this.
 
-If we think of $H$ as a random oracle, what can the adversary do to find such an $f'$?
+If we think of $H$ as a random oracle, what can the adversary do to find such an $f^{\prime}$?
 The adversary can only query $H$ at whatever points he might think will return $H(f)$.
-But since the random oracle $H$ returns random coin flips for whatever input the adversary provides, this means the adversary has no particular strategy other than brute-force for finding an $f'$ with $H(f')=H(f)$.
+But since the random oracle $H$ returns random coin flips for whatever input the adversary provides, this means the adversary has no particular strategy other than brute-force for finding an $f^{\prime}$ with $H(f^{\prime})=H(f)$.
 
-With a little probability theory, one can show that the adversary has to query $H$ around $2^{256}$ times to actually find such an $f'$.
+With a little probability theory, one can show that the adversary has to query $H$ around $2^{256}$ times to actually find such an $f^{\prime}$.
 Since this is outside the realm of practicality, our file downloading scheme is considered secure!
 
 {: .box-note}
-**Remark:** In the attack above, the attacker is trying to find a collision $f'$ w.r.t. a particular _fixed_ file $f$.
+**Remark:** In the attack above, the attacker is trying to find a collision $f^{\prime}$ w.r.t. a particular _fixed_ file $f$.
 However, depending on the application, the attacker might have more "freedom."
-Specifically, the attacker could try and find _any_ collision $(f,f')$ in the hash function.
+Specifically, the attacker could try and find _any_ collision $(f,f^{\prime})$ in the hash function.
 This would take him a smaller, but still astronomical, amount of time: $2^{128}$ rather than $2^{256}$ hash function invocations.
 If the attacker is successful, he could trick users who have the same $h$ into downloading different files.
 (As an exercise, try and think of application scenarios where that might be problematic!)
@@ -278,14 +278,14 @@ This "joint" coin will be "fair" as long as one of you flipped their coins fairl
 #### Committing to your coin flips
 
 The remaining question is how can we build such a **commitment scheme** that **hides** the coin flip and **binds** you to it.
-Note that if we simply hash the coin outcome as, say, $h = H(\text{"heads"})$ and let $h$ be the commitment, then this is **not** hiding.
-Specifically, if you give your friend the hash $h$, they can easily check if $h$ is equal to $H(\text{"heads"})$ or to $H(\text{"tails"})$, so they will know your coin flip.
-On the other hand, $h$ is binding since, once you've given $h = H(\text{"heads"})$ to your friend, you cannot later pretend that $h = H(\text{"tails"})$, since the probability of that happening is $1/2^{256}$.
+Note that if we simply hash the coin outcome as, say, $h = H(\text{“heads”})$ and let $h$ be the commitment, then this is **not** hiding.
+Specifically, if you give your friend the hash $h$, they can easily check if $h$ is equal to $H(\text{“heads”})$ or to $H(\text{“tails”})$, so they will know your coin flip.
+On the other hand, $h$ is binding since, once you've given $h = H(\text{“heads”})$ to your friend, you cannot later pretend that $h = H(\text{“tails”})$, since the probability of that happening is $1/2^{256}$.
 
-The next observation is we can get hiding by hashing as $h=H(\text{"heads"}\mid r)$ rather than as $h=H(\text{"heads"})$, where $r$ is a random 256-bit string.
+The next observation is we can get hiding by hashing as $h=H(\text{“heads”}\mid r)$ rather than as $h=H(\text{“heads”})$, where $r$ is a random 256-bit string.
 Now, your friend cannot easily check if $h$ is the hash of "heads" or "tails" because they do not know $r$.
 So this scheme hides the coin!
-Furthermore, this scheme remains binding since, to break binding, you would have to find $r_1, r_2$ such that $H(\text{"heads"}\mid r_1) = H(\text{"tails"} \mid r_2)$, which would be a collision in the hash function.
+Furthermore, this scheme remains binding since, to break binding, you would have to find $r_1, r_2$ such that $H(\text{“heads”}\mid r_1) = H(\text{“tails”} \mid r_2)$, which would be a collision in the hash function.
 Fortunately, we know collisions can be found with probability $1/2^{128}$.
 
 {: .box-note}
@@ -309,7 +309,7 @@ _Proof-of-work:_ You can convince me you've computed around $2^k$ hashes by givi
 
 _Commitments:_ You can compute a commitment $h = H(m\mid r)$ to a message $m$ using some randomness $r$ you generated.
 Anybody who receives the commitment $h$ does not learn anything about $m$ until you reveal $r$ to them.
-On the other hand, you cannot reveal a different $m'\ne m$, so you have bound yourself to $m$ by giving $h$ away.
+On the other hand, you cannot reveal a different $m^{\prime}\ne m$, so you have bound yourself to $m$ by giving $h$ away.
 This is the equivalent of a _digital lock box_ that stores the message $m$ while hiding it until you choose to open the box.
 A key application of commitments are coin-flipping protocols (with some caveats).
 

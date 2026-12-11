@@ -56,7 +56,7 @@ All blocks on the path from the genesis block to the commit marker can be safely
 However, in the following example commands A, B and C can be safely committed. 
 ![](https://i.imgur.com/Hky5LdI.png)
 
-If there is a path from a block $b$ to a block $b'$ then we say that block $b$ _extends_ block $b'$. All blocks therefore extend the genesis block.
+If there is a path from a block $b$ to a block $b^{\prime}$ then we say that block $b$ _extends_ block $b^{\prime}$. All blocks therefore extend the genesis block.
 
 As well as the current term, each server also stores the _last appended term_, which is the term the server was in when it last appended a block to its chain. To put it another way, this was the term when the current head was appended. The last appended term is initially 0 and increases over time. The last appended term is always equal to or less than the current term. The last appended term in Chained Raft serves the same function as the last log term in Raft.
 

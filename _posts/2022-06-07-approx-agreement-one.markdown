@@ -47,7 +47,7 @@ Each party i broadcasts its input v_i
 
 Assuming synchrony for now, we assume that all honest parties obtain the same multi-set $V$ by the end of the round. It contains every honest party's input (including one's own exactly once) and at most one rational number per Byzantine sender. Thus $V$ contains between $n-f$ and $n$ values. Having the same $V$ is essential for exact agreement. Receiving the same value for each broadcast does not ensure that everyone has collected the same broadcasts before deciding. The only question is how does a party extract a single decision value from this multi-set $V$?
 
-What can the adversary do? Intuitively, if the adversary chooses to send values inside the convex hull of the honest inputs, it wouldn't do us much harm. These values are roughly where they should be. However, it can cause the $f$ parties it controls to post very high or very low inputs. So it is very natural to *trim* (or remove) the $f$ smallest and $f$ largest values from the multi-set $V$. Given a representation of $V$ as an ordered sequence $V=\\{v_1,v_2,\dots, v_k\\}$, define the **trim** of $V$ by $f$ values as the sub-multi-set formed by removing the lowest $f$ values and the highest $f$ values from the sequence.
+What can the adversary do? Intuitively, if the adversary chooses to send values inside the convex hull of the honest inputs, it wouldn't do us much harm. These values are roughly where they should be. However, it can cause the $f$ parties it controls to post very high or very low inputs. So it is very natural to *trim* (or remove) the $f$ smallest and $f$ largest values from the multi-set $V$. Given a representation of $V$ as an ordered sequence $V=\lbrace v_1,v_2,\dots, v_k\rbrace$, define the **trim** of $V$ by $f$ values as the sub-multi-set formed by removing the lowest $f$ values and the highest $f$ values from the sequence.
 
 $$
 T=trim(V)=\{v_{f+1},\dots,v_{k-f}\}
@@ -100,7 +100,7 @@ Each honest party collects through the end of the round, rather than stopping af
 *Proof:* Termination is immediate at the end of the round. Convex validity follows by applying Claim 1 to each $T_i$. What about (approximate) agreement?
 
 
-For example with $n=4$, party A may see $V_A=\\{0,0,1,1\\}$ from parties A,B,C,D (so it outputs 1/2) and  party D may see $V_D = \\{0,1,1,1\\}$ from parties $A,B,C,D$ (so it outputs 1). We don't have agreement, did we make progress?
+For example with $n=4$, party A may see $V_A=\lbrace 0,0,1,1\rbrace$ from parties A,B,C,D (so it outputs 1/2) and  party D may see $V_D = \lbrace 0,1,1,1\rbrace$ from parties $A,B,C,D$ (so it outputs 1). We don't have agreement, did we make progress?
 
 Yes! It's time to introduce an important measure for a multi-set of values held by honest parties:
 
@@ -108,7 +108,7 @@ $$
 span(G_0) = \max(G_0)-\min(G_0)
 $$
 
-Let $G_0$ be the multi-set of input values of the honest parties and $G_1$ be the multi-set of output values of the honest parties from the protocol (so $G_1=\\{\frac{\min(T_i)+\max(T_i)}{2}\\}_{i\text{ honest}}$):
+Let $G_0$ be the multi-set of input values of the honest parties and $G_1$ be the multi-set of output values of the honest parties from the protocol (so $G_1=\lbrace \frac{\min(T_i)+\max(T_i)}{2}\rbrace_{i\text{ honest}}$):
 
 **Claim 2:** $span(G_1) \leq span(G_0)/2$.
 

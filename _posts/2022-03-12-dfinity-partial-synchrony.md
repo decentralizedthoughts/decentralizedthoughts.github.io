@@ -38,8 +38,8 @@ As explained in the previous paragraph, Invariant II holds when the leader is ho
 
 We can see how Invariants I and II together ensure liveness. Invariant I ensures that the protocol can commit to a chain of blocks once there is an honest leader and we have network synchrony. Invariant II ensures that we will move on from a Byzantine leader until we get an honest one while still certifying a block in an iteration.
 
-**III. At the end of an iteration $k$, if a block $B_k$ is uniquely certified according to $\geq t+1$ honest replicas, then no other block $B'_k$ can be committed at height $k$.**
-Observe that if $\geq t+1$ honest replicas observe $B_k$ being uniquely certified, they would send a commit message for $B_k$. More importantly, since a commit message is sent for at most one block in an iteration, they would not send a commit message for a different block $B'_k$. Thus, $B'_k$ will not be able to receive $n-t$ commit messages! This ensures the safety of $B_k$ if it is committed.
+**III. At the end of an iteration $k$, if a block $B_k$ is uniquely certified according to $\geq t+1$ honest replicas, then no other block $B^{\prime}_k$ can be committed at height $k$.**
+Observe that if $\geq t+1$ honest replicas observe $B_k$ being uniquely certified, they would send a commit message for $B_k$. More importantly, since a commit message is sent for at most one block in an iteration, they would not send a commit message for a different block $B^{\prime}_k$. Thus, $B^{\prime}_k$ will not be able to receive $n-t$ commit messages! This ensures the safety of $B_k$ if it is committed.
 
 Also, observe that as per Invariant I, when the leader is honest and the network is synchronous, a block $B_k$ will be uniquely certified at the end of iteration $k$ for *all $n-t$ honest replicas*. Since these $n-t$ honest replicas will send a commit message for $B_k$, $B_k$ will eventually be committed.
 

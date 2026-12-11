@@ -71,7 +71,7 @@ By its definition, $S^\star$ is fixed once the first nonfaulty completes the gat
 
 The proof concludes with the following two claims:
 
-**Claim 1:** $\|S^\star \| \geq n-f$.
+**Claim 1:** $\lvert S^\star \rvert \geq n-f$.
 
 **Claim 2:** Any nonfaulty output contains $S^\star$.
 

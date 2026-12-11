@@ -36,7 +36,7 @@ The first two properties seem well defined, but what about the hiding property? 
 
 ### Shamir's scheme
 
-We enumerate the parties via the integers $\\{1,2,3,\dots,n\\}$. We also assume there is a commonly known finite field $\mathbb{F}_p$ with $p>n$.
+We enumerate the parties via the integers $\lbrace 1,2,3,\dots,n\rbrace$. We also assume there is a commonly known finite field $\mathbb{F}_p$ with $p>n$.
 
 **Share protocol**: Given a secret $s$ as input, the Dealer _randomly_ chooses $f$ values $p_1,\dots,p_f \in_R \mathbb{F}_p$ and defines a degree $\le f$ polynomial
 
@@ -55,7 +55,7 @@ Each party receives all the shares $p(1),\dots,p(n)$ and outputs the Dealer's or
 $$s=p(0)=\sum_{i \in I} \lambda_i p(i)$$
 
 Here, $I$ is the subset of parties whose shares are used to reconstruct $s$.
-Specifically, $I$ can be any $(f+1)$-sized subset of $\\{1,2,\dots,n\\}$ but, for simplicity, let us stick to $I = \\{ 1,\dots,f+1 \\}$.
+Specifically, $I$ can be any $(f+1)$-sized subset of $\lbrace 1,2,\dots,n\rbrace$ but, for simplicity, let us stick to $I = \lbrace  1,\dots,f+1 \rbrace$.
 Furthermore:
 
 $$\lambda_i = \frac{\prod_{j \in I \setminus \{i\}} j}{\prod_{j \in I \setminus \{i\}} (j-i)}$$
@@ -69,9 +69,9 @@ We explain how this reconstruction of the secret $s$ from the parties' shares wo
 Lets dig deeper into how and why the values $\lambda_1,\dots,\lambda_{f+1}$ are defined. 
 As mentioned before, we could have used *any* set of $f+1$ shares to reconstruct the secret.
 
-For any set $Z=\\{z_1,\dots,z_{f+1}\\}$ of size $f+1$ we can define the *Lagrange basis* for degree-at-most-$f$ polynomials as follows:
+For any set $Z=\lbrace z_1,\dots,z_{f+1}\rbrace$ of size $f+1$ we can define the *Lagrange basis* for degree-at-most-$f$ polynomials as follows:
 
-For every $z \in Z$, let $\mathcal{L}_z:Z \mapsto \\{0,1\\}$ be the [indicator function](https://en.wikipedia.org/wiki/Indicator_function) such that:
+For every $z \in Z$, let $\mathcal{L}_z:Z \mapsto \lbrace 0,1\rbrace$ be the [indicator function](https://en.wikipedia.org/wiki/Indicator_function) such that:
 
 $$\mathcal{L}_z(x) = \begin{cases} 1,\ \text{if}\ x=z\\0,\ \text{if}\ x \neq z\end{cases}$$
 
@@ -80,7 +80,7 @@ We can then *extend* this function $\mathcal{L}_z(x)$ to a function $L_z : \math
 $$L_z(X)= \frac{\prod_{j \in Z \setminus \{z\}} (X-j)}{\prod_{j \in Z \setminus \{z\}} (z-j)}$$
 
 
-Take a moment to verify the equality on all $x\in Z$. This seemingly simple idea of [extending](http://people.cs.georgetown.edu/jthaler/IPsandextensions.pdf) a function from $Z \mapsto \\{0,1\\}$ to a low degree polynomial is a very powerful tool! It and its generalization to multivariate polynomials form the basis of [many](https://pdfs.semanticscholar.org/a87d/3febd2e02c41a9b0a4e423089b6677eaef3b.pdf) [results](https://eccc.weizmann.ac.il/report/2017/108/download/) in computer science. 
+Take a moment to verify the equality on all $x\in Z$. This seemingly simple idea of [extending](http://people.cs.georgetown.edu/jthaler/IPsandextensions.pdf) a function from $Z \mapsto \lbrace 0,1\rbrace$ to a low degree polynomial is a very powerful tool! It and its generalization to multivariate polynomials form the basis of [many](https://pdfs.semanticscholar.org/a87d/3febd2e02c41a9b0a4e423089b6677eaef3b.pdf) [results](https://eccc.weizmann.ac.il/report/2017/108/download/) in computer science.
 
 We can now claim that, for *any* degree $f$ polynomial $p$, we have:
 
@@ -91,30 +91,30 @@ It's because both $p(X)$ and $\sum_{z \in Z} L_z(X) p(z)$ are degree-at-most-$f$
 From the [main theorem in our previous post on polynomials](/2020-07-17-the-marvels-of-polynomials-over-a-field), this means that $p(X)-\sum_{z\in Z} L_z(X) p(z)$ must be the zero polynomial.
 Thus, $p(X)=\sum_{z \in Z} L_z(X) p(z)$ follows from the fact that non-trivial degree-at-most-$f$ polynomials have at most $f$ roots!
 
-This argument shows that there is a *unique representation* of $p=(p_0,\dots,p_f)$ for the Lagrange basis induced by $Z=\\{z_1,\dots,z_{f+1}\\}$.
+This argument shows that there is a *unique representation* of $p=(p_0,\dots,p_f)$ for the Lagrange basis induced by $Z=\lbrace z_1,\dots,z_{f+1}\rbrace$.
 Specifically, this representation is $\left(p(z_1),\dots,p(z_{f+1})\right)$.
 
-Let $\phi(p_0,\dots,p_f) = \left(p(z_1),\dots,p(z_{f+1})\right)$ for $Z=\\{ z_1,\dots,z_{f+1}\\}$. 
+Let $\phi(p_0,\dots,p_f) = \left(p(z_1),\dots,p(z_{f+1})\right)$ for $Z=\lbrace  z_1,\dots,z_{f+1}\rbrace$.
 
 
-**Claim:** $\phi$ is a bijective map from the set of degree-at-most-$f$ polynomials to their evaluations at the points in $Z$, where $\|Z\|=f+1$.
+**Claim:** $\phi$ is a bijective map from the set of degree-at-most-$f$ polynomials to their evaluations at the points in $Z$, where $\lvert Z\rvert=f+1$.
 
 **Proof.** To show that $\phi : \mathbb{F}_p^{f+1} \mapsto \mathbb{F}_p^{f+1}$ is [bijective](https://en.wikipedia.org/wiki/Bijection), it is enough to show that $\phi$'s domain and [image](https://en.wikipedia.org/wiki/Image_(mathematics)) are of the same size and that $\phi$ is [injective](https://en.wikipedia.org/wiki/Injective_function).
 
 
-Since $\phi$ takes as input degree-at-most-$f$ polynomials with coefficients over $\mathbb{F}\_p$, there are exactly $\|\mathbb{F\_p}\|^{f+1} = p^{f+1}$ such polynomials.
+Since $\phi$ takes as input degree-at-most-$f$ polynomials with coefficients over $\mathbb{F}\_p$, there are exactly $\lvert \mathbb{F\_p}\rvert^{f+1} = p^{f+1}$ such polynomials.
 In other words, $\phi$'s domain is $\mathbb{F}\_p^{f+1}$.
 Also, since its image is the set of all possible $f+1$ evaluations $(p(z_1),\dots,p(z_{f+1}))$, with each evaluation being an element of $\mathbb{F}\_p$, it follows that $\phi$'s image is exactly $\mathbb{F}\_p^{f+1}$.
 Thus, $\phi$'s domain is of the same size as its image.
 
 To show that $\phi$ is injective, assume the opposite.
-This means there exist two polynomials $p=(p_0,\dots,p_f)$ and $p'=(p'_0, \dots, p'_f)$ such that $p\ne p'$, but $\phi(p_0, \dots, p_f) = \phi(p'_0, \dots, p'_f)$ which means $p(z)=p'(z),\forall z \in Z$.
-Since $|Z|=f+1$, this implies that $p-p'$ is a degree-at-most-$f$ polynomial that has at least $f+1$ zeros.
-From the [main theorem of our previous post](/2020-07-17-the-marvels-of-polynomials-over-a-field), this means that $p-p'=0$ and hence $p=p'$.
+This means there exist two polynomials $p=(p_0,\dots,p_f)$ and $p^{\prime}=(p^{\prime}_0, \dots, p^{\prime}_f)$ such that $p\ne p^{\prime}$, but $\phi(p_0, \dots, p_f) = \phi(p^{\prime}_0, \dots, p^{\prime}_f)$ which means $p(z)=p^{\prime}(z),\forall z \in Z$.
+Since $|Z|=f+1$, this implies that $p-p^{\prime}$ is a degree-at-most-$f$ polynomial that has at least $f+1$ zeros.
+From the [main theorem of our previous post](/2020-07-17-the-marvels-of-polynomials-over-a-field), this means that $p-p^{\prime}=0$ and hence $p=p^{\prime}$.
 This is a contradiction.
 Therefore, $\phi$ is injective.
 
-We conclude that $\phi$ is bijective. In fact $\phi$ is a [linear isomorphism](https://en.wikipedia.org/wiki/Linear_map) and so $L_{z_1},\dots,L_{z_{f+1}}$ is a [basis](https://en.wikipedia.org/wiki/Basis_(linear_algebra)) for the set of degree-at-most-$f$ polynomials (for any set $Z=\\{z_1, \dots,z_{f+1}\\}$). 
+We conclude that $\phi$ is bijective. In fact $\phi$ is a [linear isomorphism](https://en.wikipedia.org/wiki/Linear_map) and so $L_{z_1},\dots,L_{z_{f+1}}$ is a [basis](https://en.wikipedia.org/wiki/Basis_(linear_algebra)) for the set of degree-at-most-$f$ polynomials (for any set $Z=\lbrace z_1, \dots,z_{f+1}\rbrace$).
 
 We can now use our new insights to prove the secret sharing properties. 
 
@@ -131,23 +131,23 @@ where
 $$\lambda_i = \frac{\prod_{j \in \{1,\dots,f+1\} \setminus \{i\}} j}{\prod_{j \in \{1,\dots,f+1\} \setminus \{i\}} (j-i)}$$
 
 {: .box-warning}
-Here, we are restricting ourselves to reconstructing from parties $1,2,\dots, f+1$, but this works for any set of parties $Z\subseteq \\{1,2,\dots,n\\}$ with $\|Z\|=f+1$.
+Here, we are restricting ourselves to reconstructing from parties $1,2,\dots, f+1$, but this works for any set of parties $Z\subseteq \lbrace 1,2,\dots,n\rbrace$ with $\lvert Z\rvert=f+1$.
 
 The proof follows directly from the fact that  $p(X)=\sum_{1\leq i \leq f+1} L_i(X) p(i)$ and so $p(0)= \sum_{1\leq i \leq f+1} L_i(0) p(i) = \sum_{1\leq i \leq f+1} \lambda_i p(i) = s$, where $p(i)$ is the share of party $i$.
 
 {: .box-warning}
-Recall that the Lagrange polynomial $L_i(X)$ is defined w.r.t. the set of parties $Z$ as $L_i(X)=\prod_{j\in Z\setminus\\{i\\}} \frac{X-j}{i-j}$ and that $\lambda_i = L_i(0)$.
+Recall that the Lagrange polynomial $L_i(X)$ is defined w.r.t. the set of parties $Z$ as $L_i(X)=\prod_{j\in Z\setminus\lbrace i\rbrace} \frac{X-j}{i-j}$ and that $\lambda_i = L_i(0)$.
 
 **Proof of Hiding**: 
 
-Let's define the *view* of an adversary that controls the parties $B=\\{b_1,\dots,b_f\\}$ as the messages that the adversary sees during the Share protocol.
-In our case, this is just $\\{ p(b_1),\dots,p(b_{f}) \\}$, which are the shares that the parties in $B$ receive from the Dealer during the Share protocol.
+Let's define the *view* of an adversary that controls the parties $B=\lbrace b_1,\dots,b_f\rbrace$ as the messages that the adversary sees during the Share protocol.
+In our case, this is just $\lbrace  p(b_1),\dots,p(b_{f}) \rbrace$, which are the shares that the parties in $B$ receive from the Dealer during the Share protocol.
 
 To prove the hiding property, we will show that, no matter what the secret $s$ is, the distribution of the view of the adversary is a [uniform distribution](https://en.wikipedia.org/wiki/Discrete_uniform_distribution).
 
-We have shown above that $\phi$ is a bijective mapping from $p_0,\dots,p_{f}$ to $p(z_1),\dots,p(z_{f+1})$ for any set $Z=\\{z_1,\dots,z_{f+1}\\}$. 
+We have shown above that $\phi$ is a bijective mapping from $p_0,\dots,p_{f}$ to $p(z_1),\dots,p(z_{f+1})$ for any set $Z=\lbrace z_1,\dots,z_{f+1}\rbrace$.
 
-**Claim:** For any $Z=\\{z_0, z_1, z_2,\dots,z_f\\}$, $\phi$ maps the uniform distribution $\mathcal{D}$ on $p=(p_0,p_1,\dots,p_{f})$ to the uniform distribution on $p(z_0),p(z_1),\dots, p(z_{f})$.
+**Claim:** For any $Z=\lbrace z_0, z_1, z_2,\dots,z_f\rbrace$, $\phi$ maps the uniform distribution $\mathcal{D}$ on $p=(p_0,p_1,\dots,p_{f})$ to the uniform distribution on $p(z_0),p(z_1),\dots, p(z_{f})$.
 
 **Proof:** For *any* $w_0,\dots,w_{f} \in \mathbb{F}\_{p}^{f+1}$, by definition of the uniform distribution we have:
 
@@ -173,10 +173,10 @@ We can apply the isomorphism $\phi^{-1}$ inside this probability and get:
 
 Here, $(a_0,a_1,\dots,a_f) = \phi^{-1}(y_0,y_1,\dots,y_f)$.
 
-Fortunately, we know from Equation $\ref{eq:uniform}$ that, for any $a_0,a_1,\dots,a_f \in \mathbb{F}_p$, $\Pr\_{\mathcal{p \sim D}}\big[(p_0,p_1\dots,p_f)=(a_0,a_1,\dots,a_f)\big] = 1/\|\mathbb{F}\|_p^{f+1}$.
+Fortunately, we know from Equation $\ref{eq:uniform}$ that, for any $a_0,a_1,\dots,a_f \in \mathbb{F}_p$, $\Pr\_{\mathcal{p \sim D}}\big[(p_0,p_1\dots,p_f)=(a_0,a_1,\dots,a_f)\big] = 1/\lvert \mathbb{F}\rvert_p^{f+1}$.
 It therefore follows that Equation $\ref{eq:claim}$ holds. 
 
-Now, consider the set $Z=\\{0\\} \cup B$, where $B=\\{b_1,\dots,b_f\\}$ is the set of parties controlled by the passive adversary.
+Now, consider the set $Z=\lbrace 0\rbrace \cup B$, where $B=\lbrace b_1,\dots,b_f\rbrace$ is the set of parties controlled by the passive adversary.
 (Here, we use the assumption that party identities start from 1.)
 
 Observe that, since $0 \in Z$, the first output of $\phi$ is $p(0)=p_0$, which matches the first input of $\phi$, which is $p_0$.

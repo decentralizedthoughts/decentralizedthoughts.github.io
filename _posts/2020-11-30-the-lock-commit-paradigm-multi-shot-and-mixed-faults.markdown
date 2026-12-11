@@ -69,7 +69,7 @@ For simplicity, we use a deterministic mapping from view to primary. Let $primar
 
 Note that as an optimization, we could have piggybacked the "commit" message with the next "propose" message.
 
-The **view change trigger** protocol is similar to the single-shot one, except that timer(i) is restarted each time a replica appends to commitLog (see "restart timer" above). This implements a *stable leader* variant where a primary can commit many entries and is replaced only when there are $f\+1$ "blame" messages. An alternative variant that replaces the primary every round will be explored in later posts.
+The **view change trigger** protocol is similar to the single-shot one, except that timer(i) is restarted each time a replica appends to commitLog (see "restart timer" above). This implements a *stable leader* variant where a primary can commit many entries and is replaced only when there are $f+1$ "blame" messages. An alternative variant that replaces the primary every round will be explored in later posts.
 
       on timer(v) expiring and view == v; or
       on receiving ("blame", v) from f+1 distinct replicas
@@ -106,9 +106,9 @@ Observe that when a primary proposes a message, as well as when replicas send th
 
 # Multi-shot Lock-Commit tolerating both omission and crash failures
 
-With both $f$ omission failures and $k$ crash failures the primary needs to guarantee that all non-crashed replicas receive a  "propose" message and lock. Just waiting for $n-(k\+f)$ "lock" messages may not be safe because it may be that the primary is omission faulty and these $n-(k\+f)=f\+1 \leq c$ parties all crash. The primary does not know if it is omission faulty!
+With both $f$ omission failures and $k$ crash failures the primary needs to guarantee that all non-crashed replicas receive a  "propose" message and lock. Just waiting for $n-(k+f)$ "lock" messages may not be safe because it may be that the primary is omission faulty and these $n-(k+f)=f+1 \leq c$ parties all crash. The primary does not know if it is omission faulty!
 
-Instead, the primary asks the replicas to "help" spread the "propose" message. Each helper sends the "propose" to everyone and then sends a "help done". This way, the primary can wait for $n-(k\+f)$ parties to acknowledge "help done" and know that at least one of the helpers was non-omission faulty. Since it received a "help done", then this non-omission faulty did not crash before sending the message to everyone!
+Instead, the primary asks the replicas to "help" spread the "propose" message. Each helper sends the "propose" to everyone and then sends a "help done". This way, the primary can wait for $n-(k+f)$ parties to acknowledge "help done" and know that at least one of the helpers was non-omission faulty. Since it received a "help done", then this non-omission faulty did not crash before sending the message to everyone!
 Here is the pseudocode for Replica $j$:
     
     state = init // the state of the state machine
@@ -159,23 +159,23 @@ Just like the previous post, we did not fully specify how the clients send comma
 ### Argument for Safety
 
 **Claim:** Fix any log position $j$, let $v$ be the first view where a party commits to value $cmd$.
-Then, no primary will propose $cmd' \\neq cmd$ at any view $v'\\geq v$ for the log position $j$.
+Then, no primary will propose $cmd^{\prime} \neq cmd$ at any view $v^{\prime}\geq v$ for the log position $j$.
 
 *Proof:*
 
-By induction on $v' \\geq v$. For $v'=v$, this follows since the primary sends just one "propose" value per view on a given log position. Assume the hypothesis holds for all view $\\leq v'$ and consider the view change of primary $v'\+1$.
+By induction on $v^{\prime} \geq v$. For $v^{\prime}=v$, this follows since the primary sends just one "propose" value per view on a given log position. Assume the hypothesis holds for all view $\leq v^{\prime}$ and consider the view change of primary $v^{\prime}+1$.
 
-Let $W$ be the parties that set $lock-view = v$ in view $v$ for log position $j$. Since primary $v$ had at least $f\+1$ helpers that did not crash, then at least one of them must have sent the proposal to all non-faulty parties.
+Let $W$ be the parties that set $lock-view = v$ in view $v$ for log position $j$. Since primary $v$ had at least $f+1$ helpers that did not crash, then at least one of them must have sent the proposal to all non-faulty parties.
 
-Let $R$ be the set of at least $n-(f\+k)$ parties that party $v'\+1$ received their $("highest lock", lock-value, lock-view, v'\+1)$ for view $v'\+1$ on log position $j$. 
+Let $R$ be the set of at least $n-(f+k)$ parties that party $v^{\prime}+1$ received their $(“highest lock”, lock-value, lock-view, v^{\prime}+1)$ for view $v^{\prime}+1$ on log position $j$.
 
-Since  $\vert N \\setminus W\vert  \\leq f$ and $\vert R\vert  \\geq f\+1$ it must be that $W \\cap R \\neq \\emptyset$. So the primary of $v'\+1$ must hear from a member of $R$ and, from the induction hypothesis, we know that this member's lock-view is at least $v$ and its lock-value must be $cmd$. In addition, from the induction hypothesis, we know that no other member of $W$ can have a lock-value for a value that has a lock-view of at least $v$ with a value $cmd' \\neq cmd$.
+Since  $\vert N \setminus W\vert  \leq f$ and $\vert R\vert  \geq f+1$ it must be that $W \cap R \neq \emptyset$. So the primary of $v^{\prime}+1$ must hear from a member of $R$ and, from the induction hypothesis, we know that this member's lock-view is at least $v$ and its lock-value must be $cmd$. In addition, from the induction hypothesis, we know that no other member of $W$ can have a lock-value for a value that has a lock-view of at least $v$ with a value $cmd^{\prime} \neq cmd$.
 
-Hence, during the view change of view $v'\+1$, the value with the maximum view in $W$ must be $cmd$ with a view $\\geq v$.
+Hence, during the view change of view $v^{\prime}+1$, the value with the maximum view in $W$ must be $cmd$ with a view $\geq v$.
 
 ### Argument for Liveness
 
-For liveness, we need to modify the blame threshold to $f\+1$ and the view change threshold to $n-(f\+k) \geq f+1$.
+For liveness, we need to modify the blame threshold to $f+1$ and the view change threshold to $n-(f+k) \geq f+1$.
 
 **Claim:** Fix some log position $j$. Let $v$ be the first view with a non-faulty primary.
 Then, all non-faulty parties will commit to the log position $j$ by the end of view $v$.
@@ -184,7 +184,7 @@ Then, all non-faulty parties will commit to the log position $j$ by the end of v
 
 Observe that in any view $<v$, either some non-faulty replica commits and hence all non-faulty replicas commit one round later; or otherwise, all non-faulty do not commit, and hence will send a "blame" and hence all non-faulty will send a "view change".
 
-If some non-faulty parties have not committed to log position $j$ before entering view $v$, then all non-faulty will enter view $v$ within one message delay. In view $v$, the non-faulty primary will gather $n-(f\+k)$ distinct "help done" messages and will send a commit message that will arrive to all the non-faulty parties before their $timer(v)$ expires (assuming the timer is larger than 6 message delays). Hence, even if all omission faulty send a "blame" message, there will not be a "view change" message.
+If some non-faulty parties have not committed to log position $j$ before entering view $v$, then all non-faulty will enter view $v$ within one message delay. In view $v$, the non-faulty primary will gather $n-(f+k)$ distinct "help done" messages and will send a commit message that will arrive to all the non-faulty parties before their $timer(v)$ expires (assuming the timer is larger than 6 message delays). Hence, even if all omission faulty send a "blame" message, there will not be a "view change" message.
 
 Hence the non-faulty primary of view $v$ will continue to append messages to the log and will eventually reach position $j$.
 

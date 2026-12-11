@@ -27,7 +27,7 @@ Let's define the notions of *transferable authentication* and *non-equivocation*
 Transferability captures the notion of a party being able to transfer a proof of a statement to another party, such that if $p_i$ is able to evaluate the validity of statement $s$ using proof $q$, then $p_j$, who receives the same $s$ and $q$ from $p_i$, can also evaluate $s$ and obtain the same result. For the purposes of this post, we use a more specific definition for transferable authentication. A message $m$ is said to be authenticated if it is accompanied by a proof, $\sigma_i$, that it was sent by party $p_i$. Any party that receives $m$ and $\sigma_i$ can verify that $m$ was sent by $p_i$ using the function $verify(m, \sigma_{i})$. Note that authentication should be unforgeable, meaning that if $verify(m,\sigma_{i})=true$, and $p_i$ is non-faulty, $m$ must have been sent by $p_i$. We then define transferable authentication as when correct parties $p_j$ and $p_k$ always obtain the same result from $verify(m,\sigma_{i})$ when $p_k$ receives $m$ and $\sigma_i$ from $p_j$.
 
 **Non-Equivocation**
-[Chun et al.](https://dl.acm.org/doi/pdf/10.1145/1323293.1294280?casa_token=ntow64zqPTIAAAAA:R1ogvwWbiSeQHRR3LTrXt1xzEz3u__dOe_c8pb6JcKiij8xHvgV3bNFt5r-bW_1PKcvNt7EqsdSD) first defined equivocation as the ability of a Byzantine party to lie in different ways to different parties (or clients). In order to distinguish between equivocation and transferable authentication, we present the following picture. Consider a network in which each party has a trusted hardware module that all of their messages must pass through. The trusted hardware module only allows a message to be sent if the sender is not equivocating. So, if the sender $p_i$ sends $m$ to a party, they cannot send $m'!=m$ to any party. Note that this definition of equivocation does not imply transferability. A party knows that $m$ was sent by $p_i$ only because they received $m$ on an authenticated channel from $p_i$. If they send $m$ to another party, they cannot prove that it was sent from $p_i$.
+[Chun et al.](https://dl.acm.org/doi/pdf/10.1145/1323293.1294280?casa_token=ntow64zqPTIAAAAA:R1ogvwWbiSeQHRR3LTrXt1xzEz3u__dOe_c8pb6JcKiij8xHvgV3bNFt5r-bW_1PKcvNt7EqsdSD) first defined equivocation as the ability of a Byzantine party to lie in different ways to different parties (or clients). In order to distinguish between equivocation and transferable authentication, we present the following picture. Consider a network in which each party has a trusted hardware module that all of their messages must pass through. The trusted hardware module only allows a message to be sent if the sender is not equivocating. So, if the sender $p_i$ sends $m$ to a party, they cannot send $m^{\prime}!=m$ to any party. Note that this definition of equivocation does not imply transferability. A party knows that $m$ was sent by $p_i$ only because they received $m$ on an authenticated channel from $p_i$. If they send $m$ to another party, they cannot prove that it was sent from $p_i$.
 ![](https://i.imgur.com/bJE1Iaa.png)
 In the image, there are 3 parties, each of which has a trusted hardware module. Each message sent by a party is passed through its trusted hardware module, enforcing that it does not equivocate.
 
@@ -56,12 +56,12 @@ A and C are correct. A sends $m$ to B and C. B crashes before sending anything t
 
 **World 2:** 
 ![](https://i.imgur.com/H5laWbd.png)
-A and B are correct. A sends $m'$ to B and C. C crashes before sending anything to B. By validity, B decides $m'$.
+A and B are correct. A sends $m^{\prime}$ to B and C. C crashes before sending anything to B. By validity, B decides $m^{\prime}$.
 
 
 **World 3:** 
 ![](https://i.imgur.com/gjfRiyw.png)
-B and C are correct, and A is Byzantine. A sends $m'$ to B and $m$ to C. C cannot distinguish between World 3 and World 1 and delivers $m$. Messages between B and C are delayed. B cannot distinguish between World 3 and World 2 and delivers $m'$. This scenario violates agreement, as two honest parties B and C deliver different values.
+B and C are correct, and A is Byzantine. A sends $m^{\prime}$ to B and $m$ to C. C cannot distinguish between World 3 and World 1 and delivers $m$. Messages between B and C are delayed. B cannot distinguish between World 3 and World 2 and delivers $m^{\prime}$. This scenario violates agreement, as two honest parties B and C deliver different values.
 
 **Claim 2:** *Non-Equivocation without Transferability is not enough.*
 
@@ -70,18 +70,18 @@ Roughly speaking, for $n=3$, if the leader is delayed then an honest party must 
 
 Again, imagine a network with three parties: A, B, and C such that A is always the leader.
 
-**World 1:** A, B, and C are all correct parties. A sends $m'$ to B and C, however its message to C is delayed until sometime $t'$. C receives $m'$ from B before $t'$. By validity, B delivers $m'$ before $t'$. By agreement (since B is deciding m'), C decides $m'$ before time $t'$ .
+**World 1:** A, B, and C are all correct parties. A sends $m^{\prime}$ to B and C, however its message to C is delayed until sometime $t^{\prime}$. C receives $m^{\prime}$ from B before $t^{\prime}$. By validity, B delivers $m^{\prime}$ before $t^{\prime}$. By agreement (since B is deciding m'), C decides $m^{\prime}$ before time $t^{\prime}$ .
 ![](https://i.imgur.com/Ob5gClu.png)
 
 
 
-**World 2:** A and C are correct, and B is Byzantine. A sends $m$ to B and C; however, A's message to C is delayed. C receives $m'$ from B prior to receiving a message from A. Since C cannot distinguish World 2 from World 1, it decides $m'$. By the property of validity, A decides $m$.
+**World 2:** A and C are correct, and B is Byzantine. A sends $m$ to B and C; however, A's message to C is delayed. C receives $m^{\prime}$ from B prior to receiving a message from A. Since C cannot distinguish World 2 from World 1, it decides $m^{\prime}$. By the property of validity, A decides $m$.
 ![](https://i.imgur.com/WNYZMbQ.png)
 
 
 This scenario violates agreement, as two correct parties A and C decided different values. Note that in none of the worlds did any party equivocate by sending different messages to different parties.
 
-This concludes the proof of the theorem. Note that the proof that non-equivocation alone is insufficient for Reliable Broadcast does not take into account the fact that A could have waited to hear from C that it heard the value $m'$. Although A and C delivering a value other than $m$ violates validity, they could still satisfy agreement. Perhaps a weaker primitive than Reliable Broadcast is possible with non-equivocation alone and $n\geq{2t+1}$. 
+This concludes the proof of the theorem. Note that the proof that non-equivocation alone is insufficient for Reliable Broadcast does not take into account the fact that A could have waited to hear from C that it heard the value $m^{\prime}$. Although A and C delivering a value other than $m$ violates validity, they could still satisfy agreement. Perhaps a weaker primitive than Reliable Broadcast is possible with non-equivocation alone and $n\geq{2t+1}$.
 
 On the positive side, [Clement, Junqueira, Kate, and Rodrigues](https://www.cs.purdue.edu/homes/akate/publications/Non-equivocation.pdf) prove that given both non-equivocation **and** transferability, Reliable Broadcast for any $n > 2f$ is possible. 
 

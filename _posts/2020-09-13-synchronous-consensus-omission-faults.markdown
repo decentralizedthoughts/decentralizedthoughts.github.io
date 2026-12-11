@@ -120,9 +120,9 @@ The steady-state protocol ensures the following:
 
 *Proof:* A primary, even if faulty, will not propose conflicting values since it is an omission fault. Hence, non-faulty replicas cannot commit to different values in the same view. By extension, two honest replicas cannot be notified of different values in the same view.
 
-**Claim 2:** *If a non-faulty replica commits a cmd at time $t$, then all non-faulty replicas $r'$ are notified by time $t+\Delta$. Moreover, if a replica $r'$ is still active in the view and has not committed to a value, it will commit to the same cmd.*
+**Claim 2:** *If a non-faulty replica commits a cmd at time $t$, then all non-faulty replicas $r^{\prime}$ are notified by time $t+\Delta$. Moreover, if a replica $r^{\prime}$ is still active in the view and has not committed to a value, it will commit to the same cmd.*
 
-*Proof:* The first statement follows from synchrony assumption. For the second statement, observe that a different value could not have been committed (due to Claim 1) and hence $r'$ will commit the same cmd if it is active in the view and has not committed a value.
+*Proof:* The first statement follows from synchrony assumption. For the second statement, observe that a different value could not have been committed (due to Claim 1) and hence $r^{\prime}$ will commit the same cmd if it is active in the view and has not committed a value.
 
 Now we need to detail the mechanism for changing views:
 
@@ -174,9 +174,9 @@ We begin the proof by observing that view changing of non-faulty replicas are at
 
 We are now ready for the key safety claim:
 
-**Commit-Notify Safety:** *If a non-faulty replica $r$ commits cmd in view $v$, then for any non-faulty replicas $r'$, for any view $v'\geq v$ we have that its $(highestCmd, highestView)$ is such that $highestCmd == cmd$ and $highestView \geq v$.*
+**Commit-Notify Safety:** *If a non-faulty replica $r$ commits cmd in view $v$, then for any non-faulty replicas $r^{\prime}$, for any view $v^{\prime}\geq v$ we have that its $(highestCmd, highestView)$ is such that $highestCmd == cmd$ and $highestView \geq v$.*
 
-*Proof:* We will show this in two parts. First, we will show that at the end of view $v$, all non-faulty replicas $r'$ will have $mycmd == cmd$. Then, we will show that for any view $v'>v$ we have that its $(highestCmd, highestView)$ is such that $highestCmd == cmd$ and $highestView \geq v$.*
+*Proof:* We will show this in two parts. First, we will show that at the end of view $v$, all non-faulty replicas $r^{\prime}$ will have $mycmd == cmd$. Then, we will show that for any view $v^{\prime}>v$ we have that its $(highestCmd, highestView)$ is such that $highestCmd == cmd$ and $highestView \geq v$.*
 
 Since $r$ is non-faulty it will send a notify message to all replicas. If $r$ commits at time $t$, then observe that all other non-faulty replicas must have been in view $v$ until time $t-\Delta$. Otherwise, by Claim 3, $r$ would have quit view by time $t$ and not committed cmd (since active == false). This also implies that no honest replica enters the next view before time $t+\Delta$ (due to the $2\Delta$ wait during view-change). This time suffices for all non-faulty replicas to receive $r$'s notification. Moreover, due to Claim 1, there can be no other value that can be notified. Hence, all non-faulty replicas must store $mycmd == cmd$ and send that in their status message. 
 

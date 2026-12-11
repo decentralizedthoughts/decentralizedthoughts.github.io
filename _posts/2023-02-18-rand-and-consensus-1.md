@@ -58,7 +58,7 @@ Once you see <decide value>,
 
 So we have shown that in expected 2 rounds there will be at least one party that outputs a value.
 
-Conditioned on a party outputting value $b$ in round $<j'$, we know from agreement and validity that all parties enter round $j'$ with the value $b$. With probability $1/2$ the coin in round $j'$ will be $b$ and all non-faulty parties will output their value in round $j'$. 
+Conditioned on a party outputting value $b$ in round $<j^{\prime}$, we know from agreement and validity that all parties enter round $j^{\prime}$ with the value $b$. With probability $1/2$ the coin in round $j^{\prime}$ will be $b$ and all non-faulty parties will output their value in round $j^{\prime}$.
 
 So we have shown that in expected 4 rounds all non-faulty parties output a value. So terminate in expected 5 rounds.
 

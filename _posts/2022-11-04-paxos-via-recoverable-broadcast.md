@@ -38,7 +38,7 @@ In Partial Synchrony, the parameter $\Delta$ (the maximum message delay after GS
 
 Each party has some *input value* and the goal is to *output a single value* with the following three properties:
 
-**Uniform Agreement**: if any two parties output $X$ and $X'$ then $X=X'$. Note that this is a strictly stronger property than **Agreement** which just requires that all *non-faulty* parties that output a value, output the same value.
+**Uniform Agreement**: if any two parties output $X$ and $X^{\prime}$ then $X=X^{\prime}$. Note that this is a strictly stronger property than **Agreement** which just requires that all *non-faulty* parties that output a value, output the same value.
 
 **Termination**: all non-faulty parties eventually output a value and terminate. This is a strictly stronger property than **Liveness** which just requires that all non-faulty parties eventually output a value. Note that we are in partial synchrony, and our protocol is deterministic, so obtaining this property will require reasoning about events after GST.
 
@@ -226,7 +226,7 @@ The agreement property follows from the safety lemma:
 
 Before we prove the lemma, let's see why it implies uniform agreement.
 
-*Proof of uniform agreement property given the safety lemma*: consider any party that outputs a value $X'$ in view $v'$.  It cannot be that $v' < v^\star$ because outputting a value requires seeing at least $n-f$ echo messages $(v',X')$, but by definition $v^{\star}$ is the first such view. So it must be that $v' \geq v^\star$ and hence $X'=W$ because the only values that are sent in recoverable-broadcast for these views is with the value $W$.
+*Proof of uniform agreement property given the safety lemma*: consider any party that outputs a value $X^{\prime}$ in view $v^{\prime}$.  It cannot be that $v^{\prime} < v^\star$ because outputting a value requires seeing at least $n-f$ echo messages $(v^{\prime},X^{\prime})$, but by definition $v^{\star}$ is the first such view. So it must be that $v^{\prime} \geq v^\star$ and hence $X^{\prime}=W$ because the only values that are sent in recoverable-broadcast for these views is with the value $W$.
 
 We now prove the lemma, which is the essence of Paxos safety.
 

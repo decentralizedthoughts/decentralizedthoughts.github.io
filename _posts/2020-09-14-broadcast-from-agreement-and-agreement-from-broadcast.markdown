@@ -81,7 +81,7 @@ Here we need to assume $f<n/2$. Suppose you have black-box access to a Broadcast
 
 **Exercise 2:** A different definition for consensus is that of interactive consistency (IC) first defined by Lamport, Shostak, and Pease. In this definition, each party $i$ has an input $v_i$. Each party $j$ commits an n-tuple $(v_1^{j}, v^j_2, \ldots, v^j_n)$. The definition requires the following properties to hold:
 
-**(agreement)**: For any two honest parties $P_j$ and $P_k$, $v^j_i = v^k_i, \forall i \in \[n\]$.
+**(agreement)**: For any two honest parties $P_j$ and $P_k$, $v^j_i = v^k_i, \forall i \in [n]$.
 
 **(validity)**: If party $P_i$ is honest, for every honest party $P_j$, $v^j_i = v_i$.
 

@@ -21,14 +21,14 @@ We exemplify the *Lock-Commit paradigm* with a simple single-shot [synchronous p
 
 Related posts:
 
-1. It is [impossible to solve consensus](/2019-11-02-primary-backup-for-2-servers-and-omission-failures-is-impossible/) with  $2f \geq n$ omission failures. As an exercise: extend this lower bound to show it is impossible to tolerate $k\+2f \\geq n$ for $k$ crash failures and $f$ omission failures.
+1. It is [impossible to solve consensus](/2019-11-02-primary-backup-for-2-servers-and-omission-failures-is-impossible/) with  $2f \geq n$ omission failures. As an exercise: extend this lower bound to show it is impossible to tolerate $k+2f \geq n$ for $k$ crash failures and $f$ omission failures.
 
 2. Using the [Commit-Notify paradigm](/2020-09-13-synchronous-consensus-omission-faults/) in synchrony, *non-uniform* consensus is possible for $t<n/2$ *omission* failures (recall that for omission failures, non-uniform consensus means that faulty replicas may commit on incorrect values).
 
 3. In synchrony, consensus is possible for $k$ [crash failures](/2019-11-01-primary-backup/), for any $k<n$.
 
 
-4. In a [follow-up post](/2020-11-30-the-lock-commit-paradigm-multi-shot-and-mixed-faults/), we extend the lock-commit paradigm to a multi-shot protocol that can tolerate both $f$ omission failures and $k$ [crash](/2019-06-07-modeling-the-adversary/) failures given $k\+2f<n$.
+4. In a [follow-up post](/2020-11-30-the-lock-commit-paradigm-multi-shot-and-mixed-faults/), we extend the lock-commit paradigm to a multi-shot protocol that can tolerate both $f$ omission failures and $k$ [crash](/2019-06-07-modeling-the-adversary/) failures given $k+2f<n$.
 
 5. Protocols in partial synchrony that use the lock-commit paradigm: [Streamlet](https://decentralizedthoughts.github.io/2020-05-14-streamlet/), [Benign Hotstuff](https://decentralizedthoughts.github.io/2021-04-02-benign-hotstuff/), [Raft with Chaining](https://decentralizedthoughts.github.io/2021-07-17-simplifying-raft-with-chaining/), [Information Theoretic HotStuff](https://decentralizedthoughts.github.io/2021-09-20-information-theoretic-hotstuff-it-hs-part-one/).
 
@@ -42,7 +42,7 @@ The main safety risk in Primary-Backup based consensus protocols is that a repli
 
 2. *Read a quorum before you Propose*. When a new primary starts a new view, it runs a *view change* protocol. In this protocol, the new primary of view $v$ needs to decide which value to propose (and eventually commit) in view $v$. The new Primary must read the locks of previous views from a **quorum** of replicas and must adopt the *lock-value* with the **highest** *lock-view* it sees.
 
-Intuitively, this approach is safe because *any two quorum sets must have a non-empty intersection, hence if the primary proposes the lock-value with the highest lock-view then this value must be the committed value* (see the proof below). In this post, we assume $n=2f+1$ and use majority quorums that consist of $n-f=f\+1$ replicas.
+Intuitively, this approach is safe because *any two quorum sets must have a non-empty intersection, hence if the primary proposes the lock-value with the highest lock-view then this value must be the committed value* (see the proof below). In this post, we assume $n=2f+1$ and use majority quorums that consist of $n-f=f+1$ replicas.
 
 This Lock-Commit paradigm is the core of Paxos. It is extended to many settings:
 
@@ -50,7 +50,7 @@ This Lock-Commit paradigm is the core of Paxos. It is extended to many settings:
 
 2. The Lock-Commit paradigm guarantees [uniform consensus](/2019-06-27-defining-consensus/) (so even omission-faulty replicas commit on the same value). In essence, it guarantees that a replica does not decide before the *system* is in a [committed](/2019-12-15-consensus-model-for-FLP/) state.
 
-3. The Lock-Commit paradigm can be extended to tolerate malicious adversaries. For $n>2f$, by using [signatures and synchrony](/2019-11-11-authenticated-synchronous-bft/); and for $n>3f$, by using a quorum system where every two sets intersect by at least $f\+1$ replicas.
+3. The Lock-Commit paradigm can be extended to tolerate malicious adversaries. For $n>2f$, by using [signatures and synchrony](/2019-11-11-authenticated-synchronous-bft/); and for $n>3f$, by using a quorum system where every two sets intersect by at least $f+1$ replicas.
 
 
 
@@ -126,24 +126,24 @@ The key intuition for safety is a quorum intersection argument between two quoru
 $W$: A set of replicas who sent a lock message on the committed value (and are hence locked on it).
 $R$: A set of replicas who send their highest locks to a primary in any higher view.
 
-If $\|W \cap R\| \geq 1$ replica, then the committed value is always passed on to the next leader as a lock-value whose lock-view is maximal. This argument thus holds for all subsequent views and is formalized using induction in the following claim.
+If $\lvert W \cap R\rvert \geq 1$ replica, then the committed value is always passed on to the next leader as a lock-value whose lock-view is maximal. This argument thus holds for all subsequent views and is formalized using induction in the following claim.
 
 **Claim:** Let $v$ be the first view where some replica commits to some value $cmd$.
-Then, no primary will propose $cmd' \\neq cmd$ at any view $v'\\geq v$.
+Then, no primary will propose $cmd^{\prime} \neq cmd$ at any view $v^{\prime}\geq v$.
 
 *Proof:*
 
-By induction on $v' \\geq v$. For view $v'=v$, this follows since the primary sends just one "propose" value per view. Assume the hypothesis holds for all views $\\leq v'$ and consider the view change of primary $v'\+1$ to view $v'\+1$.
+By induction on $v^{\prime} \geq v$. For view $v^{\prime}=v$, this follows since the primary sends just one "propose" value per view. Assume the hypothesis holds for all views $\leq v^{\prime}$ and consider the view change of primary $v^{\prime}+1$ to view $v^{\prime}+1$.
 
-Let $W$ be the set of $n-f$ distinct replicas that set $lock-view = v$ and sent $("lock", cmd, v)$ to the primary $v$ in view $v$.
+Let $W$ be the set of $n-f$ distinct replicas that set $lock-view = v$ and sent $(“lock”, cmd, v)$ to the primary $v$ in view $v$.
 
-Let $R$ be the $n-f$ replicas that the primary $v'\+1$ received their $("highest$ $lock", lock$-$val, lock$-$view, v'\+1)$ for view $v'\+1$.
+Let $R$ be the $n-f$ replicas that the primary $v^{\prime}+1$ received their $(“highest$ $lock”, lock$-$val, lock$-$view, v^{\prime}+1)$ for view $v^{\prime}+1$.
 
-Since $W \\cap R \\neq \\emptyset$, then the primary of $v'\+1$ must hear from a member of $R$. 
-Fix some $a \in W \\cap R$.
-By the definition of $R$ and from the induction hypothesis we know that for the view change to view $v'+1$, replica $a$'s lock-view is at least view $v$ and its lock-value must remain $cmd$. In addition, from the induction hypothesis, we know that no other member of $W$ can have a lock that has a lock-view that is at least $v$ with a lock-value $cmd' \\neq cmd$.
+Since $W \cap R \neq \emptyset$, then the primary of $v^{\prime}+1$ must hear from a member of $R$.
+Fix some $a \in W \cap R$.
+By the definition of $R$ and from the induction hypothesis we know that for the view change to view $v^{\prime}+1$, replica $a$'s lock-view is at least view $v$ and its lock-value must remain $cmd$. In addition, from the induction hypothesis, we know that no other member of $W$ can have a lock that has a lock-view that is at least $v$ with a lock-value $cmd^{\prime} \neq cmd$.
 
-Hence, during the view change of view $v'\+1$, the value with the maximum view in $W$ must have the value $cmd$ and be with a view $\\geq v$.
+Hence, during the view change of view $v^{\prime}+1$, the value with the maximum view in $W$ must have the value $cmd$ and be with a view $\geq v$.
 
 Observe that this argument did not rely on synchrony.
 
@@ -168,7 +168,7 @@ Again observe the use of synchrony.
 
 2. In this post, we do not talk about executing the commands (as discussed in a [state machine replication protocol](/2019-10-15-consensus-for-state-machine-replication/)) or running multiple consensus instances.
 
-3. The only requirement for Safety is that $\|W \cap R\| \geq 1$ (honest) replica. Thus, while we consider using quorums of size $n-f = f+1$, the sizes are flexible and do not have to be symmetric. This is the idea behind [Flexible Paxos](https://arxiv.org/pdf/1608.06696v1.pdf).
+3. The only requirement for Safety is that $\lvert W \cap R\rvert \geq 1$ (honest) replica. Thus, while we consider using quorums of size $n-f = f+1$, the sizes are flexible and do not have to be symmetric. This is the idea behind [Flexible Paxos](https://arxiv.org/pdf/1608.06696v1.pdf).
 
 4. This post is background for the [Simplex chapter](https://decentralizedthoughts.github.io/2026-05-25-chapter-simplex/), especially the contrast between lock-commit style protocols and Simplex's skip-certificate style.
 

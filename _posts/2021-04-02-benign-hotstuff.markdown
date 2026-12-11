@@ -121,7 +121,7 @@ By $t+\Delta$, the Primary of view $v$ will receive a message and will change to
 
 The Primary of view $v+1$ will get $n-f$ votes on the same block from view $v$ and hence will update its $commitMark$. All replicas will receive this $commitMark$ by time $t+6\Delta$.
 
-If some replicas crash, then consider the first two consecutive nonfaulty replicas at views $v<v'$. In the worst case, it may take $O(\Delta f)$ rounds to have two consecutive nonfaulty replicas.
+If some replicas crash, then consider the first two consecutive nonfaulty replicas at views $v<v^{\prime}$. In the worst case, it may take $O(\Delta f)$ rounds to have two consecutive nonfaulty replicas.
 
 
 ## Complexity analysis 
@@ -130,19 +130,19 @@ Benign HotStuff maintains a linear message complexity per view. In each round ei
 ## Adding a relaxed one chain rule
 The commit rule requires the view $v$ Primary to gather $n{-}f$ votes on a block from view $v-1$. Can we relax this and allow replicas to commit even if the votes are on a previous block?  This is a relaxed  "one chain" safety rule that allows the protocol to "skip" replicas that crashed.
 
-The core observation is that at view $v$ in order to commit a block of view $v'<v$ we need to say that we did not vote for any other block (other than $v'$) in all views $v'<u<v$. Note, this statement is trivial when $v'=v-1$.
+The core observation is that at view $v$ in order to commit a block of view $v^{\prime}<v$ we need to say that we did not vote for any other block (other than $v^{\prime}$) in all views $v^{\prime}<u<v$. Note, this statement is trivial when $v^{\prime}=v-1$.
 
 We make two changes, the first is to add a Boolean flag ```power``` in the vote message:
 
-*  **Vote with power**: Send ```<vote, v, highestBlock, power>``` to the primary of view $v$, where $highestBlock$ is the block with the highest view $v'$ that the replica has seen in a ```propose``` message, such that:
-    1. If any ```vote``` in the views between $v'+1$ and $v-1$ are for $highestBlock' \neq highestBlock$ then set ```power=weak```.
-    2. Otherwise (all votes in the views between $v'+1$ and view $v-1$ where for $highestBlock$ or were skipped), then set ```power=strong```.
+*  **Vote with power**: Send ```<vote, v, highestBlock, power>``` to the primary of view $v$, where $highestBlock$ is the block with the highest view $v^{\prime}$ that the replica has seen in a ```propose``` message, such that:
+    1. If any ```vote``` in the views between $v^{\prime}+1$ and $v-1$ are for $highestBlock^{\prime} \neq highestBlock$ then set ```power=weak```.
+    2. Otherwise (all votes in the views between $v^{\prime}+1$ and view $v-1$ where for $highestBlock$ or were skipped), then set ```power=strong```.
 
 The second change is for the commit rule to only use strong votes:
 
 * **Relaxed commit rule**: If $n-f$ ```vote``` messages for view $v$  have the same $highestBlock$ and ```power=strong```  then the Primary increments its $commitMark$ to be $highestBlock$.
 
-For safety observe that in all the views $v'<u<v$ there could not be any party that commits any block that does not extend $B$. Moreover, any proposal of $v'<u<v$ will be lower than the proposals from the member of $Q$ of view at least $v$.
+For safety observe that in all the views $v^{\prime}<u<v$ there could not be any party that commits any block that does not extend $B$. Moreover, any proposal of $v^{\prime}<u<v$ will be lower than the proposals from the member of $Q$ of view at least $v$.
 
 
 In the following posts, we will see how the Byzantine variants of HotStuff can be extended to these relaxed "two chain" (and "three chain") safety rules in order to add non-equivocation (and responsiveness).

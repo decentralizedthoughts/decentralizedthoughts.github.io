@@ -40,7 +40,7 @@ See [the original post](https://hackmd.io/@dabo/B1U4kx8XI) for a discussion on t
  - $\FF$ denotes polynomials in $\Fp[X]$ of degree less than $n$.
  - Assume $n$ divides $p-1$ so as to have _roots of unity_ in $\Fp$.
     + Specifically, $\exists$ a primitive root of unity $\omega \in \Fp$ of order $n$.
- - Let $H = \\{1,\omega,\omega^2,\ldots,\omega^{n-1}\\}$ denote the set of all $n$ $n$th roots of unity.
+ - Let $H = \lbrace 1,\omega,\omega^2,\ldots,\omega^{n-1}\rbrace$ denote the set of all $n$ $n$th roots of unity.
  - Let $\polycommit(f)$ denote a commitment to a polynomial $f\in \FF$ using the PCS
 
 ## Requirements for PCS
@@ -69,7 +69,7 @@ In BFGW, the verifier's commitment to $z$ is done via the PCS itself, rather tha
 
 Specifically, a polynomial $f \in \FF$ is picked such that $f(1) = z$ (e.g., $f(X) = z$ is good enough) and the commitment to $z$ is just $\polycommit(f)$
 
-Let $z_0, \ldots, z_{n-1} \in \\{0,1\\}$ be the binary digits of $z$, so that $z = \sum_{i=0}^{n-1} 2^{i} \cdot z_i$.
+Let $z_0, \ldots, z_{n-1} \in \lbrace 0,1\rbrace$ be the binary digits of $z$, so that $z = \sum_{i=0}^{n-1} 2^{i} \cdot z_i$.
 
 The prover "encodes" $z$ in a degree-$(n-1)$ polynomial $g \in \FF$ as follows:
 
@@ -98,8 +98,8 @@ The prover will send $\polycommit(g)$ to the verifier.
 Now, to prove $z$ is in range, the prover need only prove **three conditions** hold:
 
  1. $g(1) = f(1)$,
- 2. $g(\omega^{n-1}) \in \\{0,1\\}$,
- 3. $g(X) - 2 g(X \omega) \in \\{0,1\\}, \forall X \in H \setminus \\{\omega^{n-1}\\}$.
+ 2. $g(\omega^{n-1}) \in \lbrace 0,1\rbrace$,
+ 3. $g(X) - 2 g(X \omega) \in \lbrace 0,1\rbrace, \forall X \in H \setminus \lbrace \omega^{n-1}\rbrace$.
 
 As mentioned in [the original post](https://hackmd.io/@dabo/B1U4kx8XI), these three conditions are equivalent to $z$ being in range.
 Specifically:
@@ -109,7 +109,7 @@ Specifically:
  3. is equivalent to $z_i$ is a binary digit, for all $i\in [0, n-1)$  **and** $z = \sum_{i=0}^{n-1} z_i$
 
 {: .box-note}
-Note that condition 3 (i.e., $g(X) - 2 g(X \omega) \in \\{0,1\\}$) seems inherently difficult to prove, given just a commitment to $g(X)$.
+Note that condition 3 (i.e., $g(X) - 2 g(X \omega) \in \lbrace 0,1\rbrace$) seems inherently difficult to prove, given just a commitment to $g(X)$.
 
 Next, the prover will prove the three conditions hold by proving the following polynomials evaluate to zero for all $X\in H$:
 
@@ -136,18 +136,18 @@ $g(1) = f(1) \Leftrightarrow (g-f)\left(\frac{X^n - 1}{X-1}\right) = 0, \forall 
 Let $h=(g-f)\left(\frac{X^n - 1}{X-1}\right)$.
 
 Let's start with the "$g(1) = f(1) \Rightarrow h(X) = 0$" direction.
-Since the vanishing polynomial $\frac{X^n - 1}{X-1}$ is zero at all $X$ in $H\setminus\\{\omega^0\\}$, it follows that $h(X) = 0, \forall X \in H\setminus\\{\omega^{0}\\}$.
+Since the vanishing polynomial $\frac{X^n - 1}{X-1}$ is zero at all $X$ in $H\setminus\lbrace \omega^0\rbrace$, it follows that $h(X) = 0, \forall X \in H\setminus\lbrace \omega^{0}\rbrace$.
 Furthermore, since $g(1) = f(1)$, it follows that $h(X)=0$ for $X=1=\omega^0$.
 Thus, $h(X) = 0$ for all $X$ in $H$.
 
-For the "$\Leftarrow$" direction, note that since $h(X) = 0, \forall X\in H$ and the vanishing polynomial is zero only for all $X\in H\setminus\\{\omega^0\\}$, it follows that $g(X) - f(X)$ has to be zero at $X=\omega^0$.
+For the "$\Leftarrow$" direction, note that since $h(X) = 0, \forall X\in H$ and the vanishing polynomial is zero only for all $X\in H\setminus\lbrace \omega^0\rbrace$, it follows that $g(X) - f(X)$ has to be zero at $X=\omega^0$.
 So, it follows that $g(1) = f(1)$.
 
-Second, we need to show that $g(\omega^{n-1}) \in \\{0,1\\}\Leftrightarrow g \cdot (1 - g) \cdot \left(\frac{X^{n}-1}{X-\omega^{n-1}}\right) = 0, \forall X\in H$.
+Second, we need to show that $g(\omega^{n-1}) \in \lbrace 0,1\rbrace\Leftrightarrow g \cdot (1 - g) \cdot \left(\frac{X^{n}-1}{X-\omega^{n-1}}\right) = 0, \forall X\in H$.
 This follows from the same reasoning as above, except the vanishing polynomial $\frac{X^{n}-1}{X-\omega^{n-1}}$ vanishes everywhere but $\omega^{n-1}$.
 
 Third, we need to show that:
-$g(X) - 2 g(X \omega) \in \\{0,1\\}, \forall X \in H \setminus \\{\omega^{n-1}\\} \Leftrightarrow \big[g(X) - 2 g(X \omega)\big] \cdot \big[1 - g(X) + 2 g(X \omega)\big] \cdot (X - \omega^{n-1}) = 0, \forall X \in H$
+$g(X) - 2 g(X \omega) \in \lbrace 0,1\rbrace, \forall X \in H \setminus \lbrace \omega^{n-1}\rbrace \Leftrightarrow \big[g(X) - 2 g(X \omega)\big] \cdot \big[1 - g(X) + 2 g(X \omega)\big] \cdot (X - \omega^{n-1}) = 0, \forall X \in H$
 The same reasoning applies here too, except the vanishing polynomial $X-\omega^{n-1}$ only vanishes at $X = \omega^{n-1}$.
 
 ### Back to the BFGW protocol

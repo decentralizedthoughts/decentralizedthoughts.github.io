@@ -79,7 +79,7 @@ Delivery-Certificate for v:
 
 *External Validity*: since honest parties check $EV$ and at least $n-2f$ honest parties need to sign for a *delivery-certificate* to form.
 
-*Uniqueness* follows from quorum intersection - seeking a contradiction assume there are two values $v \neq v'$ with a *delivery-certificate*. Hence there are two sets of size $n-f$, and they must intersect in at least $n-2f$ parties. Since $n>3f$, this implies that at least $f+1$ parties signed both certificates, but we assume the adversary can corrupt up to $f$ parties. Hence contradiction.
+*Uniqueness* follows from quorum intersection - seeking a contradiction assume there are two values $v \neq v^{\prime}$ with a *delivery-certificate*. Hence there are two sets of size $n-f$, and they must intersect in at least $n-2f$ parties. Since $n>3f$, this implies that at least $f+1$ parties signed both certificates, but we assume the adversary can corrupt up to $f$ parties. Hence contradiction.
 
 *Termination* follows from the sender needing to wait for only $n-f$ signatures for a *delivery-certificate* to form.
 

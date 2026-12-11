@@ -96,7 +96,7 @@ As we'll see later, in some settings, RSA accumulators have the advantage of not
 
 ### Committing to sets
 
-The prover can commit to or **accumulate** any set $T=\\{e_1,e_2,\dots,e_n\\}$ where $e_i \in \mathbb{Z}_p$ and $n < \ell$.
+The prover can commit to or **accumulate** any set $T=\lbrace e_1,e_2,\dots,e_n\rbrace$ where $e_i \in \mathbb{Z}_p$ and $n < \ell$.
 First, the prover computes an **accumulator polynomial** $\alpha$ which has roots at all the $e_i$'s:
 
 \begin{align}
@@ -127,7 +127,7 @@ Depending on the types of algebraic groups used, this could be as small as 32 by
 You might wonder: "How do I compute the coefficients $a_i$ of $\alpha$ given its roots $e_i$?"
 The key idea is to start with monomials $(X-e_i)$ as leaves of a binary tree and multiply up the tree to obtain $\alpha(X)$'s coefficients at the root.
 
-Here's an example for a set $T=\\{e_1, e_2, \dots, e_8\\}$:
+Here's an example for a set $T=\lbrace e_1, e_2, \dots, e_8\rbrace$:
 
 ![subproduct-tree](/uploads/accumulator-subproduct-tree.png){:height="300px"}
 
@@ -149,12 +149,12 @@ To speed this up, a fast multi-exponentiation[^Henry10] algorithm should be used
 #### Updating commitments
 
 Unlike [MHTs][mht-post-link] and RSA accumulators, bilinear accumulators cannot be _efficiently updated_.
-Specifically, given an old accumulator $a=g^{\alpha(\tau)}$, the prover cannot _efficiently_ compute the new accumulator $a'=g^{\alpha'(\tau)}$, after a new element $e'$ has been added to the accumulator (i.e., $\alpha'(X) = \alpha(X) (X-e')$).
+Specifically, given an old accumulator $a=g^{\alpha(\tau)}$, the prover cannot _efficiently_ compute the new accumulator $a^{\prime}=g^{\alpha^{\prime}(\tau)}$, after a new element $e^{\prime}$ has been added to the accumulator (i.e., $\alpha^{\prime}(X) = \alpha(X) (X-e^{\prime})$).
 
 Instead, the prover has to:
 
- - Multiply $\alpha(X)$ by $(X-e')$ in $O(n)$ time to obtain $\alpha'(X)$,
- - Commit to $\alpha'(X)$ from scratch in $O(n)$ time.
+ - Multiply $\alpha(X)$ by $(X-e^{\prime})$ in $O(n)$ time to obtain $\alpha^{\prime}(X)$,
+ - Commit to $\alpha^{\prime}(X)$ from scratch in $O(n)$ time.
 
 Thus, if done naively, updates take $O(n)$ time, which is very expensive.
 (In an MHT, they take $O(\log{n})$ time and in RSA accumulators they take $O(1)$ time.)
@@ -232,7 +232,7 @@ If a new element $e_{n+1}$ is added to the accumulator, it seems like we would h
 This would take $O(n^2)$ time, which is impractical for large $n$.
 
 Fortunately, there is an efficient way to update all membership proofs after a _single_ element $e_{n+1}$ was added to the accumulator[^Nguyen05].
-The idea is to update each proof $\pi_i$ to $\pi'_i$ as:
+The idea is to update each proof $\pi_i$ to $\pi^{\prime}_i$ as:
 
 $$\pi'_i = a \cdot \pi_i^{e_{n+1}-e_i}$$
 
@@ -308,7 +308,7 @@ This can be done by just setting $T_1$ to be the set of those elements.
 Subset proofs are based on the observation that if $T_1 \subseteq T_2$, then $\alpha_1$ divides $\alpha_2$, where $\alpha_1$ and $\alpha_2$ are the accumulator polynomials of $T_1$ and $T_2$.
 
 {: .box-note}
-**Example:** If $T_1=\\{1,3\\}$ and $T_2=\\{1,3,4,10\\}$, then clearly $\alpha_1(X)=(X-1)(X-3)$ divides $\alpha_2(X)=(X-1)(X-3)(X-4)(X-10)$ and the quotient is $q(X)=(X-4)(X-10)$.
+**Example:** If $T_1=\lbrace 1,3\rbrace$ and $T_2=\lbrace 1,3,4,10\rbrace$, then clearly $\alpha_1(X)=(X-1)(X-3)$ divides $\alpha_2(X)=(X-1)(X-3)(X-4)(X-10)$ and the quotient is $q(X)=(X-4)(X-10)$.
 
 The subset proof is just a commitment to the quotient $q = \alpha_2 / \alpha_1$, which can be computed in $O(n\log{n})$ time using FFT-based division[^vG13ModernCh9], where $n$ is the max degree of the two polynomials.
 

@@ -88,7 +88,7 @@ Primary waits for:
         and LC(v',proposal) is the associated lock-certificate
 ```
 
-An ```<echoed-max(v, v', p, LC(v',p) )>_i``` is valid if it's the first message for view $v$ signed by $i$ and the lock-certificate $LC$ is valid for view $v'$ and value $p'$ ($LC$ implies $n-f$ unique signatures from view $v'$ on $p'$).
+An ```<echoed-max(v, v', p, LC(v',p) )>_i``` is valid if it's the first message for view $v$ signed by $i$ and the lock-certificate $LC$ is valid for view $v^{\prime}$ and value $p^{\prime}$ ($LC$ implies $n-f$ unique signatures from view $v^{\prime}$ on $p^{\prime}$).
 
 ### External Validity for the Locked-Broadcast of Tendermint-based protocols
 
@@ -107,9 +107,9 @@ For view $v>1$ there are two cases:
     1. Check that $view(my{-}lock) = 0$.
     2. Check that $EV_{\text{consensus}}(val, val{-}proof)=1$.
 2. Otherwise, given a 3-tuple $(v, p, p{-}proof)$:
-    1. Check that $p{-}proof$ is a valid lock-certificate $LC(v',p')$ for view $v'$ and value $p'$.
-    2. Check that $view(my{-}lock) \leq v'$ 
-    3. Check that $p=p'$.
+    1. Check that $p{-}proof$ is a valid lock-certificate $LC(v^{\prime},p^{\prime})$ for view $v^{\prime}$ and value $p^{\prime}$.
+    2. Check that $view(my{-}lock) \leq v^{\prime}$
+    3. Check that $p=p^{\prime}$.
 
     
 In words: the external validity check (inside the Locked-Broadcast) makes sure that the proposed value has a valid lock-certificate that has a view that is at least as high as the view of the lock-certificate this server currently holds.
@@ -118,12 +118,12 @@ The ```TNDRMNT-RML(v)```  and $EV_{\text{LB-TNDRMNT}}$ are defined. This fully d
 
 ### Agreement (accountable safety)
 
-**Accountable safety lemma**: Let $v^{\star}$ be the first view with a commit-certificate, say on $(v^\star, x)$, then for any view $v\geq v^\star$, if a lock-certificate forms for view $v$ with value $x' \neq x$ then at least $f+1$ parties can be detected as malicious.
+**Accountable safety lemma**: Let $v^{\star}$ be the first view with a commit-certificate, say on $(v^\star, x)$, then for any view $v\geq v^\star$, if a lock-certificate forms for view $v$ with value $x^{\prime} \neq x$ then at least $f+1$ parties can be detected as malicious.
 
 *Note: this is stronger than proving Agreement assuming at most $f$ corruptions. It also says that no matter how many corruptions the adversary can do, if it breaks Agreement then at least $f+1$ parties can be detected (and perhaps punished).*
 
 
-*Proof of accountable safety lemma*: Let $S_1$ be the set of $n-f$ parties that signed the lock-certificate for $v^\star$ and $S_2$ be the set of $n-f$ parties that signed the delivery-certificate for view $v^\star$. Let $v^-$ be the *first* view after view $v^\star$ for which there is a lock-certificate for a value $x' \neq x$. Let $L$ be the set of parties that signed this lock-certificate.
+*Proof of accountable safety lemma*: Let $S_1$ be the set of $n-f$ parties that signed the lock-certificate for $v^\star$ and $S_2$ be the set of $n-f$ parties that signed the delivery-certificate for view $v^\star$. Let $v^-$ be the *first* view after view $v^\star$ for which there is a lock-certificate for a value $x^{\prime} \neq x$. Let $L$ be the set of parties that signed this lock-certificate.
 
 The first case is if $v^- = v^\star$. In this case due to quorum intersection, there are at least $n-2f \geq f+1$ parties in the intersection of $S_1 \cap L$ that must have violated the protocol by signing two different values in the same view. The two lock-certificates from $S_1$ and $L$ contain irrefutable cryptographic evidence of their misbehavior.
 
@@ -171,9 +171,9 @@ A ```valid chain``` is a ```chain``` with a ```commit-cert``` and a ```lock-cert
 A ```commit-cert``` for a block $B=(cmd, view, pointer)$ on a ```valid chain``` that is not the genesis is:
 
 1. A ```block-cert``` for $B$; and
-2. A second block $B'=(cmd, view+1, pointer{-}to{-}B)$  with a ```block-cert``` for $B'$. 
+2. A second block $B^{\prime}=(cmd, view+1, pointer{-}to{-}B)$  with a ```block-cert``` for $B^{\prime}$.
 
-Importantly, $B'$ does not have to be part of the ```valid chain```, but its view must be exactly one more than $B$'s view. 
+Importantly, $B^{\prime}$ does not have to be part of the ```valid chain```, but its view must be exactly one more than $B$'s view.
 
 By default, if there is no explicit pair of consecutive block-certificates that forms a commit certificate, we say that the ```valid chain``` has a ```commit-cert``` on the  ```genesis block```. 
 
@@ -297,7 +297,7 @@ We prove this theorem via the following accountable safety lemma which is a stro
 
 *Proof of the accountable safety lemma:*
 
-Let $v^-$ be the *first* view after view $v^\star$ for which there is a block-cert for a block $B'$ such that $B_1$ is not a prefix of $B'$. Let $L$ be the set of $n-f$ parties that signed the block-cert for $B'$.
+Let $v^-$ be the *first* view after view $v^\star$ for which there is a block-cert for a block $B^{\prime}$ such that $B_1$ is not a prefix of $B^{\prime}$. Let $L$ be the set of $n-f$ parties that signed the block-cert for $B^{\prime}$.
 
 Let $S_1$ be the set of $n-f$ parties that signed the block-cert for $B_1$ and $S_2$ be the set of $n-f$ parties that signed the block-cert for $B_2$.
 
@@ -314,7 +314,7 @@ B' = Lock cert on (c4,2)
 ```
 
 
-The second case is if $v^- = v^\star +1$. This case is identical to the first case but with the sets $S2$ (signers of $B_2$) and $L$ (signers of $B'$). There are at least $n-2f \geq f+1$ parties in the intersection of $S_2 \cap L$ that must have violated the protocol by signing two different blocks in the same view $v^\star +1$.
+The second case is if $v^- = v^\star +1$. This case is identical to the first case but with the sets $S2$ (signers of $B_2$) and $L$ (signers of $B^{\prime}$). There are at least $n-2f \geq f+1$ parties in the intersection of $S_2 \cap L$ that must have violated the protocol by signing two different blocks in the same view $v^\star +1$.
 
 An example of this violation, members of $S_2 \cap L$ signed in view 3 on both $c3$ and $c4$.
 

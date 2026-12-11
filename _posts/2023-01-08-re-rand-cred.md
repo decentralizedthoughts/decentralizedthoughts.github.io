@@ -76,8 +76,8 @@ $$cm \gets \mathsf{Commit}([m_1,\dots,m_\ell]; r)$$
 
 Pedersen commitments have amazing properties: 
 * **Perfectly Hiding**: the commitment leaks no information about $\vec{\mathbf{m}}$, in fact it is uniformly distributed in $\mathbb{G}$.
-* **Computationally Binding**: under the hardness of the [discrete log](https://en.wikipedia.org/wiki/Discrete_logarithm) assumption you cannot find $\vec{\mathbf{m}} \neq  \vec{\mathbf{m}}'$ and $r,r'$ such that $\mathsf{Commit}(\vec{\mathbf{m}}; r) = \mathsf{Commit}(\vec{\mathbf{m}}'; r')$
-* **Re-randomizable**: given a commitment $cm$, anyone can generate a new commitment $cm'$ such that:
+* **Computationally Binding**: under the hardness of the [discrete log](https://en.wikipedia.org/wiki/Discrete_logarithm) assumption you cannot find $\vec{\mathbf{m}} \neq  \vec{\mathbf{m}}^{\prime}$ and $r,r^{\prime}$ such that $\mathsf{Commit}(\vec{\mathbf{m}}; r) = \mathsf{Commit}(\vec{\mathbf{m}}^{\prime}; r^{\prime})$
+* **Re-randomizable**: given a commitment $cm$, anyone can generate a new commitment $cm^{\prime}$ such that:
     * the new commitment is also bound to $\vec{\mathbf{m}}$
     * the new commitment is uniformly, independently distributed in $\mathbb{G}$ (in particular, independent of $cm$)
 
@@ -94,7 +94,7 @@ $$
 cm' \gets \mathsf{CM.Rerand}(cm; r')
 $$
 
-Observe that $cm'= \mathsf{Commit}(\vec{\mathbf{m}}; r+r')$ and the re-randomization above is a special case of a more general property:
+Observe that $cm^{\prime}= \mathsf{Commit}(\vec{\mathbf{m}}; r+r^{\prime})$ and the re-randomization above is a special case of a more general property:
 
 * **Homorphism**: given  $cm_1 = \mathsf{Commit}(\vec{\mathbf{m_1}}; r_1)$ and $cm_2 = \mathsf{Commit}(\vec{\mathbf{m_2}}; r_2)$, one can simply multiply them and get:
 
@@ -141,7 +141,7 @@ $$
 
 
 
-Clearly, any dual commitment $(cm,\widetilde{cm})$ can be *re-randomized* to $(cm',\widetilde{cm}')$:
+Clearly, any dual commitment $(cm,\widetilde{cm})$ can be *re-randomized* to $(cm^{\prime},\widetilde{cm}^{\prime})$:
 
 $$
 r' \gets \mathsf{Rand}(\mathbb{F})\\
@@ -211,9 +211,9 @@ It is crucial not to reuse the same value $u$ for two different signatures, whic
 
 ### 4. Re-randomizing a credential
 
-Given a credential $c$ that consists of a commitment $cm$ with a signature $\sigma$ we would like to re-randomize $c$ into a new credential $ c' $ that could not be linked back to $c$.
+Given a credential $c$ that consists of a commitment $cm$ with a signature $\sigma$ we would like to re-randomize $c$ into a new credential $ c^{\prime} $ that could not be linked back to $c$.
 
-This is done by *re-randomizing* $\sigma$ into a new signature $\sigma'$ on a re-randomized commitment $cm'$ defined below:
+This is done by *re-randomizing* $\sigma$ into a new signature $\sigma^{\prime}$ on a re-randomized commitment $cm^{\prime}$ defined below:
 
 $$
 cm'= \mathsf{CM.Rerand}(cm; r')
@@ -253,9 +253,9 @@ $$
 
 
 
-As a consequence, a signer cannot link the old, known credential $(cm,\sigma)$ with the fresh, re-randomized credential $(cm',\sigma')$.
+As a consequence, a signer cannot link the old, known credential $(cm,\sigma)$ with the fresh, re-randomized credential $(cm^{\prime},\sigma^{\prime})$.
 
-However, note that $(cm',\sigma')$ verifies for $\vec{\mathbf{m}}$ because $\mathsf{RS.Verify}_\mathbf{ck}(vk, (cm', \widetilde{cm}'), \sigma')$ still passes: 
+However, note that $(cm^{\prime},\sigma^{\prime})$ verifies for $\vec{\mathbf{m}}$ because $\mathsf{RS.Verify}_\mathbf{ck}(vk, (cm^{\prime}, \widetilde{cm}^{\prime}), \sigma^{\prime})$ still passes:
 
 $$ 
 e \left(\sigma_1', \widetilde{X}\cdot \widetilde{cm'}\right) 
@@ -272,7 +272,7 @@ $$
 
 Note that this last equation is exactly the verification equation of the original signature $\sigma$ on $(cm,\widetilde{cm})$ before re-randomization.
 
-In other words, we proved that the re-randomized $\sigma'$ verifiers if and only if the original $\sigma$ verifies:
+In other words, we proved that the re-randomized $\sigma^{\prime}$ verifiers if and only if the original $\sigma$ verifies:
 
 $$\mathsf{RS.Verify}_\mathbf{ck}(vk, (cm', \widetilde{cm}'), \sigma') = 1\Leftrightarrow \mathsf{RS.Verify}_\mathbf{ck}(vk, (cm, \widetilde{cm}), \sigma) = 1$$
 

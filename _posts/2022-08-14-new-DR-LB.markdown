@@ -42,12 +42,12 @@ Note the difference with the (modern view) of the classic Dolev-Reischuk Lower B
 
 ### Recap: Crusader Broadcast
 
-As a reminder, consider a network of $n$ parties with up to $f$ Byzantine faults. Let $s$ be a designated sender with some input $m$. Every party outputs either a message $m'$ from the protocol, or a special non-message value, $\bot$. This value is used to signify that either no message was received from the sender, or that conflicting messages were received.
+As a reminder, consider a network of $n$ parties with up to $f$ Byzantine faults. Let $s$ be a designated sender with some input $m$. Every party outputs either a message $m^{\prime}$ from the protocol, or a special non-message value, $\bot$. This value is used to signify that either no message was received from the sender, or that conflicting messages were received.
 
 A Crusader Broadcast protocol has the following properties:
 
 * **Validity.** If $s$ is nonfaulty, then all nonfaulty parties output $m$.
-* **Weak Agreement.** If two nonfaulty parties output $m,m'$ such that $m\neq \bot$ and $m'\neq \bot$, then $m=m'$.
+* **Weak Agreement.** If two nonfaulty parties output $m,m^{\prime}$ such that $m\neq \bot$ and $m^{\prime}\neq \bot$, then $m=m^{\prime}$.
 
 
 

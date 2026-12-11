@@ -49,7 +49,7 @@ The proof is by contradiction. Suppose there is a protocol that can achieve Byza
   <img src="/uploads/FLM-world1.png" width="256" title="FLM world 1">
 </p>
 
-In World 1, parties $A$ and $B$ start with input 1. Corrupt party $C$ simulates the execution of four players, $C, A', B', C'$ connected in a peculiar fashion as shown in the figure. $C$ starts with input 1 whereas, $A', B'$ and $C'$ start with input 0. So $B$ interacts with $C$ starting at 1, while $A$ interacts with $C'$ starting at 0. Intuitively, $C$ frames $A$ as starting with 0, and $C'$ frames $B$ as starting with 0. The connections in the peculiar order ensure that the simulated parties can send appropriate messages to $A$ and $B$.
+In World 1, parties $A$ and $B$ start with input 1. Corrupt party $C$ simulates the execution of four players, $C, A^{\prime}, B^{\prime}, C^{\prime}$ connected in a peculiar fashion as shown in the figure. $C$ starts with input 1 whereas, $A^{\prime}, B^{\prime}$ and $C^{\prime}$ start with input 0. So $B$ interacts with $C$ starting at 1, while $A$ interacts with $C^{\prime}$ starting at 0. Intuitively, $C$ frames $A$ as starting with 0, and $C^{\prime}$ frames $B$ as starting with 0. The connections in the peculiar order ensure that the simulated parties can send appropriate messages to $A$ and $B$.
 
 Now, since the validity property holds despite what the corrupt party $C$ does, $A$ and $B$ decide on 1.
 
@@ -58,14 +58,14 @@ Now, since the validity property holds despite what the corrupt party $C$ does, 
   <img src="/uploads/FLM-world2.png" width="256" title="FLM world 2">
 </p>
 
-In World 2, parties $B$ and $C$ start with input 0. Corrupt party $A$ simulates the execution of four players, $A$, $B'$, $C'$, and $A'$ connected as shown in the figure. The simulation is similar to World 1. Here, $A$ frames $C$ as sending 1, and $A'$ frames $B$. Again, since the validity property holds, $B$ and $C$ decide on 0.
+In World 2, parties $B$ and $C$ start with input 0. Corrupt party $A$ simulates the execution of four players, $A$, $B^{\prime}$, $C^{\prime}$, and $A^{\prime}$ connected as shown in the figure. The simulation is similar to World 1. Here, $A$ frames $C$ as sending 1, and $A^{\prime}$ frames $B$. Again, since the validity property holds, $B$ and $C$ decide on 0.
 
 **World 3:**
 <p align="center">
   <img src="/uploads/FLM-world3.png" width="256" title="FLM world 3">
 </p>
 
-In World 3, party $A$ starts with 1 and $C$ starts with 0. Corrupt party $B$ simulates the execution of four players, $B$, $C'$, $A'$, and $B'$ as shown in the figure. Parties $B$ and $C'$ start with input 1 whereas $A'$ and $B'$ start with input 0.
+In World 3, party $A$ starts with 1 and $C$ starts with 0. Corrupt party $B$ simulates the execution of four players, $B$, $C^{\prime}$, $A^{\prime}$, and $B^{\prime}$ as shown in the figure. Parties $B$ and $C^{\prime}$ start with input 1 whereas $A^{\prime}$ and $B^{\prime}$ start with input 0.
 
 The question is: what do $A$ and $C$ output?
 
@@ -75,7 +75,7 @@ We argue that $A$ outputs 1 and $C$ outputs 0. Why?
   <img src="/uploads/FLM-indistinguishability.png" width="512" title="Indistinguishability between World 1 and World 3 for A">
 </p>
 
-Observe that from party $A$'s perspective, World 3 is the same as World 1. From the figure, it can be seen that if we start from a double-circled $A$ and go clockwise, the connections and inputs from parties are exactly the same. Intuitively, in World 1, $C'$ started with 0 and framed $B$ as 0. However, $A$ decided to output 1 in World 1. Since party $A$ sees exactly the same set of messages in World 3, party $A$ outputs 1. By a similar argument, party $C$ outputs 0.
+Observe that from party $A$'s perspective, World 3 is the same as World 1. From the figure, it can be seen that if we start from a double-circled $A$ and go clockwise, the connections and inputs from parties are exactly the same. Intuitively, in World 1, $C^{\prime}$ started with 0 and framed $B$ as 0. However, $A$ decided to output 1 in World 1. Since party $A$ sees exactly the same set of messages in World 3, party $A$ outputs 1. By a similar argument, party $C$ outputs 0.
 
 Thus, if the validity property holds in Worlds 1 and 2, the agreement property cannot hold in World 3 (we cannot show absence of validity in World 3 since the honest parties started with different values).
 
