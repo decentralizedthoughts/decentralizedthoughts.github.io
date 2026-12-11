@@ -5,6 +5,8 @@ date: 2026-12-10 00:00:00 -0500
 tags:
   - cryptography
   - signatures
+continue_reading:
+  - /2026-12-11-hash-based-signatures-signing-a-message-once/
 ---
 
 Alice must decide whether to approve or reject a public proposal. Her decision may pass from person to person. How can we guarantee that the bit received is the one Alice decided on?
@@ -65,7 +67,7 @@ All that we can show in a proof of security for a scheme that is based on using 
 
 ## What comes next
 
-In this post, we showed a one time signature for a single bit. In the next post, we will show how to sign a large message. Later posts will use hash chains (aka Winternitz chains) to reduce signature sizes, and [Merkle trees][merkle] to authenticate many signing keys with one short public key.
+In this post, we showed a one time signature for a single bit. In the [next post](/2026-12-11-hash-based-signatures-signing-a-message-once/), we show how to sign a large message. Later posts will use hash chains (aka Winternitz chains) to reduce signature sizes, and [Merkle trees][merkle] to authenticate many signing keys with one short public key.
 
 ## Technical details
 
