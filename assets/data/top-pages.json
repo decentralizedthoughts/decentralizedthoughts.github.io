@@ -1,6 +1,6 @@
 {
   "source": "ga4",
-  "fetched_at": "2026-12-13T07:31:58Z",
+  "fetched_at": "2026-12-13T21:33:14Z",
   "items": [
     {
       "path": "/2026-11-27-chapter-bitcoin/",
@@ -8,7 +8,7 @@
     },
     {
       "path": "/2026-12-10-hash-based-signatures-signing-one-bit/",
-      "views": 167
+      "views": 168
     },
     {
       "path": "/2026-12-07-post-quantum-bitcoin-without-a-soft-fork/",
