@@ -1,34 +1,34 @@
 {
   "source": "ga4",
-  "fetched_at": "2026-12-12T22:09:23Z",
+  "fetched_at": "2026-12-13T07:31:58Z",
   "items": [
     {
       "path": "/2026-11-27-chapter-bitcoin/",
-      "views": 270
-    },
-    {
-      "path": "/2026-06-28-chapter-lower-bounds/",
-      "views": 110
+      "views": 214
     },
     {
       "path": "/2026-12-10-hash-based-signatures-signing-one-bit/",
-      "views": 100
+      "views": 167
     },
     {
       "path": "/2026-12-07-post-quantum-bitcoin-without-a-soft-fork/",
-      "views": 97
+      "views": 105
+    },
+    {
+      "path": "/2026-06-28-chapter-lower-bounds/",
+      "views": 85
+    },
+    {
+      "path": "/2020-12-22-what-is-a-merkle-tree/",
+      "views": 75
     },
     {
       "path": "/2026-05-25-chapter-simplex/",
       "views": 72
     },
     {
-      "path": "/2020-12-22-what-is-a-merkle-tree/",
-      "views": 70
-    },
-    {
       "path": "/2020-02-26-selfish-mining/",
-      "views": 68
+      "views": 65
     }
   ]
 }
