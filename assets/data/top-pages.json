@@ -1,30 +1,30 @@
 {
   "source": "ga4",
-  "fetched_at": "2026-12-15T01:40:34Z",
+  "fetched_at": "2026-12-15T13:53:19Z",
   "items": [
     {
       "path": "/2026-12-10-hash-based-signatures-signing-one-bit/",
-      "views": 178
+      "views": 184
     },
     {
       "path": "/2026-12-07-post-quantum-bitcoin-without-a-soft-fork/",
-      "views": 109
+      "views": 114
     },
     {
       "path": "/2020-12-22-what-is-a-merkle-tree/",
-      "views": 72
+      "views": 76
     },
     {
       "path": "/2020-02-26-selfish-mining/",
-      "views": 64
+      "views": 63
     },
     {
       "path": "/start-here/",
-      "views": 60
+      "views": 57
     },
     {
       "path": "/2019-06-01-2019-5-31-models/",
-      "views": 58
+      "views": 56
     }
   ]
 }
