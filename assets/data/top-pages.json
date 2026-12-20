@@ -1,30 +1,30 @@
 {
   "source": "ga4",
-  "fetched_at": "2026-12-19T21:14:43Z",
+  "fetched_at": "2026-12-20T12:14:40Z",
   "items": [
     {
       "path": "/2026-12-10-hash-based-signatures-signing-one-bit/",
-      "views": 208
+      "views": 222
     },
     {
       "path": "/2026-12-07-post-quantum-bitcoin-without-a-soft-fork/",
-      "views": 133
+      "views": 135
     },
     {
       "path": "/2020-12-22-what-is-a-merkle-tree/",
-      "views": 83
-    },
-    {
-      "path": "/start-here/",
-      "views": 80
-    },
-    {
-      "path": "/2020-02-26-selfish-mining/",
-      "views": 71
+      "views": 91
     },
     {
       "path": "/2019-06-25-on-the-impossibility-of-byzantine-agreement-for-n-equals-3f-in-partial-synchrony/",
-      "views": 70
+      "views": 77
+    },
+    {
+      "path": "/start-here/",
+      "views": 75
+    },
+    {
+      "path": "/2020-02-26-selfish-mining/",
+      "views": 47
     }
   ]
 }
