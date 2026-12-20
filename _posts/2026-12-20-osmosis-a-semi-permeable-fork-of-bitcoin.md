@@ -1,6 +1,6 @@
 ---
 title: "Osmosis: A Semi-Permeable Fork of Bitcoin"
-author: Ittay Eyal, Michael Mirkin
+author: Michael Mirkin, Ittay Eyal
 date: 2026-12-20 10:05:00 +02:00
 tags: [bitcoin, cryptography]
 ---
