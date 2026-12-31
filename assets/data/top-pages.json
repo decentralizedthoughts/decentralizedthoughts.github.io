@@ -1,22 +1,22 @@
 {
   "source": "ga4",
-  "fetched_at": "2026-12-30T23:36:38Z",
+  "fetched_at": "2026-12-31T14:30:28Z",
   "items": [
     {
       "path": "/2019-06-25-on-the-impossibility-of-byzantine-agreement-for-n-equals-3f-in-partial-synchrony/",
-      "views": 80
+      "views": 78
     },
     {
       "path": "/2026-12-10-hash-based-signatures-signing-one-bit/",
-      "views": 72
+      "views": 66
     },
     {
       "path": "/2020-12-22-what-is-a-merkle-tree/",
-      "views": 67
+      "views": 64
     },
     {
       "path": "/start-here/",
-      "views": 56
+      "views": 55
     },
     {
       "path": "/2026-12-20-bitcoins-quantum-dilemma/",
@@ -24,7 +24,11 @@
     },
     {
       "path": "/2021-03-03-2-round-bft-smr-with-n-equals-4-f-equals-1/",
-      "views": 48
+      "views": 47
+    },
+    {
+      "path": "/2026-12-20-osmosis-a-semi-permeable-fork-of-bitcoin/",
+      "views": 47
     }
   ]
 }
