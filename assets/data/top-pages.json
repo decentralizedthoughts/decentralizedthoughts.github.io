@@ -1,21 +1,21 @@
 {
   "source": "ga4",
-  "fetched_at": "2027-01-01T23:33:44Z",
+  "fetched_at": "2027-01-02T13:43:04Z",
   "items": [
     {
       "path": "/2019-06-25-on-the-impossibility-of-byzantine-agreement-for-n-equals-3f-in-partial-synchrony/",
-      "views": 67
-    },
-    {
-      "path": "/2026-12-10-hash-based-signatures-signing-one-bit/",
-      "views": 60
+      "views": 66
     },
     {
       "path": "/2020-12-22-what-is-a-merkle-tree/",
-      "views": 58
+      "views": 57
     },
     {
       "path": "/start-here/",
+      "views": 53
+    },
+    {
+      "path": "/2026-12-10-hash-based-signatures-signing-one-bit/",
       "views": 52
     },
     {
@@ -28,7 +28,7 @@
     },
     {
       "path": "/2020-02-26-selfish-mining/",
-      "views": 43
+      "views": 41
     }
   ]
 }
